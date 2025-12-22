@@ -107,13 +107,13 @@ SmartUsername is open-sourced software licensed under the [GPLv2 or later](LICEN
   <a href="https://github.com/DigitalPritam1" target="_blank">
     <img src="https://img.shields.io/badge/GitHub-%23121011.svg?style=flat&logo=github&logoColor=white" alt="GitHub" />
   </a>
-  <a href="https://twitter.com/digitalpritam" target="_blank">
+  <a href="https://twitter.com/digitalpritam_" target="_blank">
     <img src="https://img.shields.io/badge/Twitter-%231DA1F2.svg?style=flat&logo=twitter&logoColor=white" alt="Twitter" />
   </a>
-  <a href="https://www.linkedin.com/in/digitalpritam/" target="_blank">
+  <a href="https://www.linkedin.com/in/pritamsonone/" target="_blank">
     <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=flat&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
-  <a href="https://www.instagram.com/digitalpritam" target="_blank">
+  <a href="https://www.instagram.com/digitalpritam"_ target="_blank">
     <img src="https://img.shields.io/badge/Instagram-%23E4405F.svg?style=flat&logo=instagram&logoColor=white" alt="Instagram" />
   </a>
   <a href="https://www.youtube.com/@digitalpritam" target="_blank">

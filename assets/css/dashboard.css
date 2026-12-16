@@ -1,0 +1,65 @@
+/* SmartUsername "Login attacks caught" Dashboard widget. */
+.smartusername-trap-widget .smartusername-trap-total {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	margin: 0 0 12px;
+	color: #646970;
+}
+
+.smartusername-trap-widget .smartusername-trap-total strong {
+	font-size: 34px;
+	line-height: 1;
+	color: #7d3df2;
+}
+
+.smartusername-trap-bars {
+	display: flex;
+	align-items: flex-end;
+	gap: 2px;
+	height: 56px;
+	margin: 0 0 14px;
+	padding-bottom: 2px;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.smartusername-trap-bars span {
+	flex: 1 1 0;
+	min-width: 2px;
+	border-radius: 2px 2px 0 0;
+	background: linear-gradient(180deg, #9a6bff, #7d3df2);
+}
+
+.smartusername-trap-label {
+	margin: 0 0 6px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.smartusername-trap-names {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 12px;
+}
+
+.smartusername-trap-names li {
+	margin: 0;
+	padding: 2px 4px 2px 0;
+	border-radius: 4px;
+	background: #f6f7f7;
+}
+
+.smartusername-trap-names span {
+	color: #646970;
+}
+
+.smartusername-trap-foot {
+	margin: 0;
+	font-size: 12px;
+	color: #646970;
+}
+
+.smartusername-trap-foot a {
+	margin-left: 6px;
+}

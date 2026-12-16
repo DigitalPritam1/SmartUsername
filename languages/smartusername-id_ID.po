@@ -1,0 +1,1045 @@
+# Copyright (C) 2026 Pritam Sonone
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartUsername – Change Username & Admin Username Safely 1.5.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/smartusername\n"
+"POT-Creation-Date: 2026-10-29T18:12:55+00:00\n"
+"PO-Revision-Date: 2026-10-30 12:00+0530\n"
+"Last-Translator: Pritam Sonone <contact@digitalpritam.in>\n"
+"Language-Team: Indonesian\n"
+"Language: id_ID\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: smartusername\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: smartusername.php
+msgid "SmartUsername – Change Username & Admin Username Safely"
+msgstr "SmartUsername – Change Username & Admin Username Safely"
+
+#. Plugin URI of the plugin
+#: smartusername.php
+msgid "https://wordpress.org/plugins/smartusername/"
+msgstr "https://wordpress.org/plugins/smartusername/"
+
+#. Description of the plugin
+#: smartusername.php
+msgid ""
+"Change any WordPress username, including the admin username, and hide login "
+"names from attackers: rename any user, exposure check, login name "
+"protection, trap usernames, author slug redirects, self-service and WP-CLI."
+msgstr ""
+"Ubah nama pengguna WordPress apa pun, termasuk nama pengguna admin, dan "
+"sembunyikan nama login dari penyerang: ganti nama pengguna mana pun, "
+"pemeriksaan paparan, perlindungan nama login, nama pengguna jebakan, "
+"pengalihan slug penulis, layanan mandiri, dan WP-CLI."
+
+#. Author of the plugin
+#: smartusername.php
+msgid "Pritam Sonone"
+msgstr "Pritam Sonone"
+
+#. Author URI of the plugin
+#: smartusername.php
+msgid "https://profiles.wordpress.org/digitalpritam/"
+msgstr "https://profiles.wordpress.org/digitalpritam/"
+
+#: includes/class-smartusername-admin.php:61
+#: includes/class-smartusername-admin.php:62
+#: includes/class-smartusername-admin.php:594
+msgid "SmartUsername"
+msgstr "SmartUsername"
+
+#: includes/class-smartusername-admin.php:72
+#: includes/class-smartusername-admin.php:231
+#: includes/class-smartusername-self-service.php:110
+#: includes/class-smartusername-self-service.php:111
+#: includes/class-smartusername-self-service.php:178
+msgid "Change Username"
+msgstr "Ubah Nama Pengguna"
+
+#: includes/class-smartusername-admin.php:77
+#: includes/class-smartusername-admin.php:79
+#: includes/class-smartusername-admin.php:218
+#: includes/class-smartusername-admin.php:449
+msgid "SmartUsername Pro"
+msgstr "SmartUsername Pro"
+
+#: includes/class-smartusername-admin.php:77
+#: includes/class-smartusername-admin.php:594
+msgid "Pro"
+msgstr "Pro"
+
+#: includes/class-smartusername-admin.php:77
+msgid "Active"
+msgstr "Aktif"
+
+#: includes/class-smartusername-admin.php:79
+#: includes/class-smartusername-admin.php:631
+msgid "Pro add-on"
+msgstr "Add-on Pro"
+
+#. translators: 1: number of characters typed, 2: maximum allowed.
+#: includes/class-smartusername-admin.php:144
+#, php-format
+msgid "%1$d / %2$d characters"
+msgstr "%1$d / %2$d karakter"
+
+#: includes/class-smartusername-admin.php:145
+msgid "Checking availability..."
+msgstr "Memeriksa ketersediaan..."
+
+#: includes/class-smartusername-admin.php:146
+msgid ""
+"Could not check right now. The name will be checked again when you save."
+msgstr ""
+"Tidak dapat memeriksa saat ini. Nama akan diperiksa lagi saat Anda "
+"menyimpan."
+
+#: includes/class-smartusername-admin.php:147
+msgid "Clear the rename log? This cannot be undone."
+msgstr "Hapus log penggantian nama? Tindakan ini tidak dapat dibatalkan."
+
+#: includes/class-smartusername-admin.php:148
+msgid "Renaming..."
+msgstr "Mengganti nama..."
+
+#: includes/class-smartusername-admin.php:149
+msgid "Saving..."
+msgstr "Menyimpan..."
+
+#. translators: %s: username.
+#: includes/class-smartusername-admin.php:167
+#, php-format
+msgid "Change username of %s"
+msgstr "Ubah nama pengguna %s"
+
+#: includes/class-smartusername-admin.php:168
+#: includes/class-smartusername-admin.php:824
+#: includes/class-smartusername-self-service.php:230
+#: includes/class-smartusername-self-service.php:258
+#: includes/class-smartusername-self-service.php:260
+msgid "Change username"
+msgstr "Ubah nama pengguna"
+
+#: includes/class-smartusername-admin.php:216
+#: includes/class-smartusername-admin.php:649
+msgid "Docs"
+msgstr "Dokumen"
+
+#: includes/class-smartusername-admin.php:294
+#: includes/class-smartusername-admin.php:372
+#: includes/class-smartusername-admin.php:384
+#: includes/class-smartusername-renamer.php:44
+#: includes/class-smartusername-security.php:293
+msgid "You are not allowed to change usernames."
+msgstr "Anda tidak diizinkan mengubah nama pengguna."
+
+#: includes/class-smartusername-admin.php:315
+#: includes/class-smartusername-admin.php:404
+msgid "That user does not exist."
+msgstr "Pengguna itu tidak ada."
+
+#: includes/class-smartusername-admin.php:318
+msgid ""
+"You are renaming your own account. Tick the box to confirm that you will be "
+"signed out."
+msgstr ""
+"Anda sedang mengganti nama akun Anda sendiri. Centang kotak untuk "
+"mengonfirmasi bahwa Anda akan dikeluarkan."
+
+#. translators: %s: new username.
+#: includes/class-smartusername-admin.php:339
+#, php-format
+msgid "Your username is now %s."
+msgstr "Nama pengguna Anda sekarang adalah %s."
+
+#. translators: 1: old username, 2: new username.
+#: includes/class-smartusername-admin.php:349
+#, php-format
+msgid "Username changed from %1$s to %2$s. Their open sessions were ended."
+msgstr ""
+"Nama pengguna diubah dari %1$s menjadi %2$s. Sesi mereka yang terbuka telah "
+"diakhiri."
+
+#. translators: %s: new author slug.
+#: includes/class-smartusername-admin.php:352
+#, php-format
+msgid "Author slug is now %s and the old author URL redirects to it."
+msgstr "Slug penulis sekarang %s dan URL penulis lama dialihkan ke sana."
+
+#. translators: %s: old username.
+#: includes/class-smartusername-admin.php:356
+#, php-format
+msgid ""
+"%s is now a trap: logins with it are refused and counted on the Dashboard."
+msgstr ""
+"%s sekarang menjadi jebakan: login dengan nama ini ditolak dan dihitung di "
+"Dasbor."
+
+#: includes/class-smartusername-admin.php:359
+msgid "An email with the new username was sent to them."
+msgstr "Email berisi nama pengguna baru telah dikirim kepada mereka."
+
+#: includes/class-smartusername-admin.php:361
+msgid ""
+"The notification email could not be sent, so please tell them yourself."
+msgstr ""
+"Email pemberitahuan tidak dapat dikirim, jadi mohon beri tahu mereka "
+"sendiri."
+
+#: includes/class-smartusername-admin.php:375
+msgid "Rename log cleared."
+msgstr "Log penggantian nama dihapus."
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-admin.php:390
+#, php-format
+msgid "%d author URL no longer shows a login name."
+msgid_plural "%d author URLs no longer show a login name."
+msgstr[0] "%d URL penulis tidak lagi menampilkan nama login."
+
+#. translators: %s: username.
+#: includes/class-smartusername-admin.php:432
+#: includes/class-smartusername-cli.php:116
+#, php-format
+msgid "%s is available."
+msgstr "%s tersedia."
+
+#. translators: %s: author slug.
+#: includes/class-smartusername-admin.php:434
+#, php-format
+msgid "New slug: %s"
+msgstr "Slug baru: %s"
+
+#: includes/class-smartusername-admin.php:445
+#: includes/class-smartusername-admin.php:907
+msgid "Rename"
+msgstr "Ganti nama"
+
+#: includes/class-smartusername-admin.php:446
+#: includes/class-smartusername-admin.php:563
+#: includes/class-smartusername-admin.php:920
+msgid "Protection"
+msgstr "Perlindungan"
+
+#: includes/class-smartusername-admin.php:447
+msgid "History"
+msgstr "Riwayat"
+
+#: includes/class-smartusername-admin.php:448
+msgid "Settings"
+msgstr "Pengaturan"
+
+#: includes/class-smartusername-admin.php:460
+msgid ""
+"Pick a user, type the new name, done. Posts, roles and password stay the "
+"same."
+msgstr ""
+"Pilih pengguna, ketik nama baru, selesai. Tulisan, peran, dan kata sandi "
+"tetap sama."
+
+#: includes/class-smartusername-admin.php:461
+msgid "Where visitors can see login names, and the switches that hide them."
+msgstr ""
+"Tempat pengunjung dapat melihat nama login, beserta sakelar untuk "
+"menyembunyikannya."
+
+#: includes/class-smartusername-admin.php:462
+msgid "Every username change on this site."
+msgstr "Setiap perubahan nama pengguna di situs ini."
+
+#: includes/class-smartusername-admin.php:463
+msgid "Let chosen roles change their own username."
+msgstr "Izinkan peran tertentu mengubah nama pengguna mereka sendiri."
+
+#: includes/class-smartusername-admin.php:464
+msgid "An optional add-on. Everything in the free plugin stays free."
+msgstr "Add-on opsional. Semua yang ada di plugin gratis tetap gratis."
+
+#: includes/class-smartusername-admin.php:475
+msgid "Bulk rename"
+msgstr "Ganti nama massal"
+
+#: includes/class-smartusername-admin.php:475
+msgid "Rename many users from a CSV, with a preview before anything changes."
+msgstr ""
+"Ganti nama banyak pengguna dari CSV, dengan pratinjau sebelum ada yang "
+"berubah."
+
+#: includes/class-smartusername-admin.php:476
+msgid "Undo"
+msgstr "Urungkan"
+
+#: includes/class-smartusername-admin.php:476
+msgid "Reverse any rename in one click, with full searchable history."
+msgstr ""
+"Balikkan penggantian nama apa pun dengan satu klik, lengkap dengan riwayat "
+"yang dapat dicari."
+
+#: includes/class-smartusername-admin.php:477
+msgid "Monitor"
+msgstr "Pantau"
+
+#: includes/class-smartusername-admin.php:477
+msgid ""
+"Your site is checked from outside every week and after updates, with email "
+"alerts."
+msgstr ""
+"Situs Anda diperiksa dari luar setiap minggu dan setelah pembaruan, dengan "
+"peringatan email."
+
+#: includes/class-smartusername-admin.php:478
+msgid "Lockout"
+msgstr "Kunci"
+
+#: includes/class-smartusername-admin.php:478
+msgid "Block addresses that keep trying trap usernames."
+msgstr "Blokir alamat yang terus mencoba nama pengguna jebakan."
+
+#: includes/class-smartusername-admin.php:479
+msgid "Reports"
+msgstr "Laporan"
+
+#: includes/class-smartusername-admin.php:479
+msgid "A monthly attack report by email, and a PDF for clients."
+msgstr "Laporan serangan bulanan lewat email, dan PDF untuk klien."
+
+#: includes/class-smartusername-admin.php:480
+msgid "White label"
+msgstr "White label"
+
+#: includes/class-smartusername-admin.php:480
+msgid "Your agency brand on client sites."
+msgstr "Merek agensi Anda di situs klien."
+
+#: includes/class-smartusername-admin.php:551
+msgid "Renaming"
+msgstr "Penggantian nama"
+
+#: includes/class-smartusername-admin.php:553
+msgid ""
+"Posts, comments, roles and passwords stay the same. Only the login name "
+"changes."
+msgstr ""
+"Tulisan, komentar, peran, dan kata sandi tetap sama. Hanya nama login yang "
+"berubah."
+
+#: includes/class-smartusername-admin.php:554
+msgid ""
+"The user is signed out everywhere and logs in again with the new name. "
+"Logging in with the email address always works."
+msgstr ""
+"Pengguna dikeluarkan dari semua perangkat dan masuk lagi dengan nama baru. "
+"Masuk dengan alamat email selalu berfungsi."
+
+#: includes/class-smartusername-admin.php:555
+msgid ""
+"The author URL has its own slug. Update it only if you want the new name in "
+"public URLs; the old URL redirects with a 301."
+msgstr ""
+"URL penulis memiliki slug sendiri. Perbarui hanya jika Anda ingin nama baru "
+"muncul di URL publik; URL lama dialihkan dengan 301."
+
+#: includes/class-smartusername-admin.php:556
+msgid ""
+"The display name is not changed. Edit it on the user profile if needed."
+msgstr "Nama tampilan tidak diubah. Edit di profil pengguna jika perlu."
+
+#: includes/class-smartusername-admin.php:564
+msgid ""
+"Hiding login names closes the REST API users list to visitors, sends "
+"?author=1 lookups to the home page, drops the users sitemap, removes the "
+"author URL from embeds and shows one login error for any wrong username or "
+"password. Logged-in authors and editors keep the block editor tools."
+msgstr ""
+"Menyembunyikan nama login menutup daftar pengguna REST API bagi pengunjung, "
+"mengarahkan pencarian ?author=1 ke beranda, menghapus peta situs pengguna, "
+"menghapus URL penulis dari embed, dan menampilkan satu pesan galat login "
+"untuk nama pengguna atau kata sandi yang salah. Penulis dan editor yang "
+"sudah login tetap memiliki alat editor blok."
+
+#: includes/class-smartusername-admin.php:565
+msgid ""
+"Trap usernames are names nobody uses, like admin, plus old names you kept. "
+"Every login with one is refused and counted. No IP addresses are stored."
+msgstr ""
+"Nama pengguna jebakan adalah nama yang tidak dipakai siapa pun, seperti "
+"admin, ditambah nama lama yang Anda simpan. Setiap login dengan nama "
+"tersebut ditolak dan dihitung. Alamat IP tidak disimpan."
+
+#: includes/class-smartusername-admin.php:568
+msgid "Documentation"
+msgstr "Dokumentasi"
+
+#: includes/class-smartusername-admin.php:594
+msgid "Free"
+msgstr "Gratis"
+
+#: includes/class-smartusername-admin.php:595
+msgid "Rename any user safely and keep login names private."
+msgstr ""
+"Ganti nama pengguna mana pun dengan aman dan jaga nama login tetap privat."
+
+#. translators: %d: number of places where login names show.
+#: includes/class-smartusername-admin.php:603
+#, php-format
+msgid "Exposed in %d place"
+msgid_plural "Exposed in %d places"
+msgstr[0] "Terpapar di %d tempat"
+
+#: includes/class-smartusername-admin.php:605
+msgid "Login names hidden"
+msgstr "Nama login disembunyikan"
+
+#: includes/class-smartusername-admin.php:618
+msgid "SmartUsername sections"
+msgstr "Bagian SmartUsername"
+
+#: includes/class-smartusername-admin.php:624
+msgid "issues"
+msgstr "masalah"
+
+#: includes/class-smartusername-admin.php:643
+msgid "(Pro add-on)"
+msgstr "(Add-on Pro)"
+
+#: includes/class-smartusername-admin.php:649
+msgid "(opens in a new tab)"
+msgstr "(dibuka di tab baru)"
+
+#: includes/class-smartusername-admin.php:651
+msgid "Hide Pro items"
+msgstr "Sembunyikan item Pro"
+
+#: includes/class-smartusername-admin.php:669
+msgid "Did this save you time?"
+msgstr "Apakah ini menghemat waktu Anda?"
+
+#: includes/class-smartusername-admin.php:670
+msgid "Leave a quick review"
+msgstr "Tinggalkan ulasan singkat"
+
+#: includes/class-smartusername-admin.php:670
+msgid "(opens wordpress.org in a new tab)"
+msgstr "(membuka wordpress.org di tab baru)"
+
+#: includes/class-smartusername-admin.php:671
+msgid "Do not ask again"
+msgstr "Jangan tanya lagi"
+
+#. translators: %s: comma separated usernames.
+#: includes/class-smartusername-admin.php:730
+#, php-format
+msgid "%s is the first username bots try. Rename it."
+msgid_plural "%s are the first usernames bots try. Rename them."
+msgstr[0] "%s adalah nama pengguna pertama yang dicoba bot. Ganti namanya."
+
+#: includes/class-smartusername-admin.php:735
+msgid "Visitors can still see your login names."
+msgstr "Pengunjung masih dapat melihat nama login Anda."
+
+#. translators: %s: username.
+#: includes/class-smartusername-admin.php:744
+#: includes/class-smartusername-security.php:277
+#, php-format
+msgid "Rename %s"
+msgstr "Ganti nama %s"
+
+#: includes/class-smartusername-admin.php:750
+msgid "Fix exposure"
+msgstr "Perbaiki paparan"
+
+#: includes/class-smartusername-admin.php:760
+msgid "User"
+msgstr "Pengguna"
+
+#: includes/class-smartusername-admin.php:775
+#: includes/class-smartusername-self-service.php:206
+msgid "New username"
+msgstr "Nama pengguna baru"
+
+#: includes/class-smartusername-admin.php:777
+#: includes/class-smartusername-self-service.php:208
+msgid "Current username"
+msgstr "Nama pengguna saat ini"
+
+#: includes/class-smartusername-admin.php:782
+#: includes/class-smartusername-self-service.php:213
+msgid "Letters, numbers, spaces and . - _ @"
+msgstr "Huruf, angka, spasi, dan . - _ @"
+
+#: includes/class-smartusername-admin.php:787
+msgid "This is my own account. Sign me out after the change."
+msgstr "Ini akun saya sendiri. Keluarkan saya setelah perubahan."
+
+#: includes/class-smartusername-admin.php:791
+msgid "Options"
+msgstr "Opsi"
+
+#: includes/class-smartusername-admin.php:795
+msgid "Update the author URL"
+msgstr "Perbarui URL penulis"
+
+#. translators: %s: current author slug.
+#: includes/class-smartusername-admin.php:800
+#, php-format
+msgid "Now %s. The old URL redirects."
+msgstr "Sekarang %s. URL lama dialihkan."
+
+#: includes/class-smartusername-admin.php:811
+msgid "Block the old username"
+msgstr "Blokir nama pengguna lama"
+
+#: includes/class-smartusername-admin.php:812
+msgid "Logins with it are refused and counted as bots."
+msgstr "Login dengan nama ini ditolak dan dihitung sebagai bot."
+
+#: includes/class-smartusername-admin.php:818
+msgid "Email the user their new username"
+msgstr "Kirim email nama pengguna baru kepada pengguna"
+
+#: includes/class-smartusername-admin.php:825
+msgid "Posts, roles and password stay the same."
+msgstr "Tulisan, peran, dan kata sandi tetap sama."
+
+#. translators: %d: number of places.
+#: includes/class-smartusername-admin.php:854
+#, php-format
+msgid "Login names are visible in %d place"
+msgid_plural "Login names are visible in %d places"
+msgstr[0] "Nama login terlihat di %d tempat"
+
+#: includes/class-smartusername-admin.php:856
+msgid "Login names are hidden"
+msgstr "Nama login disembunyikan"
+
+#. translators: 1: places hidden, 2: places checked.
+#: includes/class-smartusername-admin.php:861
+#: includes/class-smartusername-admin.php:867
+#, php-format
+msgid "%1$d of %2$d places hidden"
+msgstr "%1$d dari %2$d tempat disembunyikan"
+
+#: includes/class-smartusername-admin.php:881
+msgid "Hide login names now"
+msgstr "Sembunyikan nama login sekarang"
+
+#. translators: %s: number of attempts.
+#: includes/class-smartusername-admin.php:888
+#, php-format
+msgid "%s bot login with a blocked username in the last 30 days."
+msgid_plural "%s bot logins with a blocked username in the last 30 days."
+msgstr[0] ""
+"%s login bot dengan nama pengguna terblokir dalam 30 hari terakhir."
+
+#: includes/class-smartusername-admin.php:899
+msgid "Visible:"
+msgstr "Terlihat:"
+
+#: includes/class-smartusername-admin.php:899
+msgid "Hidden:"
+msgstr "Tersembunyi:"
+
+#: includes/class-smartusername-admin.php:904
+msgid "Fix"
+msgstr "Perbaiki"
+
+#: includes/class-smartusername-admin.php:909
+msgid "Edit name"
+msgstr "Edit nama"
+
+#: includes/class-smartusername-admin.php:926
+msgid "Hide login names from visitors"
+msgstr "Sembunyikan nama login dari pengunjung"
+
+#: includes/class-smartusername-admin.php:927
+msgid ""
+"Closes the user list, author lookups, users sitemap and login hints. "
+"Recommended."
+msgstr ""
+"Menutup daftar pengguna, pencarian penulis, peta situs pengguna, dan "
+"petunjuk login. Disarankan."
+
+#: includes/class-smartusername-admin.php:933
+msgid "Turn off author pages"
+msgstr "Matikan halaman penulis"
+
+#: includes/class-smartusername-admin.php:934
+msgid "For sites that do not need them. Author links go to the home page."
+msgstr ""
+"Untuk situs yang tidak membutuhkannya. Tautan penulis diarahkan ke beranda."
+
+#: includes/class-smartusername-admin.php:940
+msgid "Count bot logins"
+msgstr "Hitung login bot"
+
+#: includes/class-smartusername-admin.php:941
+msgid ""
+"Logins with admin or a blocked old name are refused and counted. No IP "
+"addresses are stored."
+msgstr ""
+"Login dengan admin atau nama lama yang diblokir ditolak dan dihitung. Alamat"
+" IP tidak disimpan."
+
+#: includes/class-smartusername-admin.php:945
+#: includes/class-smartusername-admin.php:1105
+msgid "Save"
+msgstr "Simpan"
+
+#: includes/class-smartusername-admin.php:947
+msgid "Test from outside"
+msgstr "Uji dari luar"
+
+#: includes/class-smartusername-admin.php:947
+msgid ""
+"(opens the free Username Exposure Checker on digitalpritam.in in a new tab; "
+"nothing is sent until you click)"
+msgstr ""
+"(membuka Pemeriksa Paparan Nama Pengguna gratis di digitalpritam.in di tab "
+"baru; tidak ada yang dikirim sampai Anda mengklik)"
+
+#: includes/class-smartusername-admin.php:964
+msgid "Recent renames"
+msgstr "Penggantian nama terbaru"
+
+#: includes/class-smartusername-admin.php:969
+msgid "Clear"
+msgstr "Hapus"
+
+#: includes/class-smartusername-admin.php:974
+msgid "No usernames have been changed yet."
+msgstr "Belum ada nama pengguna yang diubah."
+
+#: includes/class-smartusername-admin.php:980
+msgid "Change"
+msgstr "Perubahan"
+
+#: includes/class-smartusername-admin.php:981
+msgid "Author URL"
+msgstr "URL penulis"
+
+#: includes/class-smartusername-admin.php:982
+msgid "By"
+msgstr "Oleh"
+
+#: includes/class-smartusername-admin.php:983
+msgid "Date"
+msgstr "Tanggal"
+
+#: includes/class-smartusername-admin.php:1004
+msgid "Deleted user"
+msgstr "Pengguna terhapus"
+
+#: includes/class-smartusername-admin.php:1006
+msgid "WP-CLI"
+msgstr "WP-CLI"
+
+#: includes/class-smartusername-admin.php:1008
+msgid "The user"
+msgstr "Pengguna"
+
+#: includes/class-smartusername-admin.php:1020
+msgid "Unchanged"
+msgstr "Tidak berubah"
+
+#: includes/class-smartusername-admin.php:1024
+msgid "(email failed)"
+msgstr "(email gagal)"
+
+#. translators: %d: number of entries kept.
+#: includes/class-smartusername-admin.php:1036
+#, php-format
+msgid "Keeps the latest %d change, on this site only."
+msgid_plural "Keeps the latest %d changes, on this site only."
+msgstr[0] "Menyimpan %d perubahan terbaru, hanya di situs ini."
+
+#: includes/class-smartusername-admin.php:1058
+msgid ""
+"Part of SmartUsername Pro, a separate paid add-on for agencies and busy "
+"sites. This free plugin keeps every feature it has today."
+msgstr ""
+"Bagian dari SmartUsername Pro, add-on berbayar terpisah untuk agensi dan "
+"situs yang sibuk. Plugin gratis ini mempertahankan semua fitur yang ada saat"
+" ini."
+
+#: includes/class-smartusername-admin.php:1059
+msgid "See Pro plans"
+msgstr "Lihat paket Pro"
+
+#: includes/class-smartusername-admin.php:1059
+msgid "(opens smartusername.com in a new tab)"
+msgstr "(membuka smartusername.com di tab baru)"
+
+#: includes/class-smartusername-admin.php:1078
+msgid "Let users rename themselves"
+msgstr "Izinkan pengguna mengganti nama sendiri"
+
+#: includes/class-smartusername-admin.php:1084
+msgid "Allow it"
+msgstr "Izinkan"
+
+#: includes/class-smartusername-admin.php:1085
+msgid "Adds Profile > Change Username for the roles below. Off by default."
+msgstr ""
+"Menambahkan Profil > Ubah Nama Pengguna untuk peran di bawah. Nonaktif "
+"secara default."
+
+#: includes/class-smartusername-admin.php:1089
+msgid "Roles"
+msgstr "Peran"
+
+#: includes/class-smartusername-admin.php:1100
+msgid "Days between changes"
+msgstr "Jeda hari antar perubahan"
+
+#: includes/class-smartusername-admin.php:1102
+msgid "0 means no limit."
+msgstr "0 berarti tanpa batas."
+
+#. translators: %s: user identifier.
+#: includes/class-smartusername-cli.php:41
+#, php-format
+msgid "User not found: %s"
+msgstr "Pengguna tidak ditemukan: %s"
+
+#. translators: 1: old author slug, 2: new author slug.
+#: includes/class-smartusername-cli.php:87
+#, php-format
+msgid "Author slug changed from %1$s to %2$s."
+msgstr "Slug penulis diubah dari %1$s menjadi %2$s."
+
+#: includes/class-smartusername-cli.php:90
+msgid "The notification email could not be sent."
+msgstr "Email pemberitahuan tidak dapat dikirim."
+
+#. translators: 1: old username, 2: new username.
+#: includes/class-smartusername-cli.php:93
+#, php-format
+msgid "Username changed from %1$s to %2$s."
+msgstr "Nama pengguna diubah dari %1$s menjadi %2$s."
+
+#. translators: %s: verdict.
+#: includes/class-smartusername-cli.php:159
+#, php-format
+msgid "Verdict: %s"
+msgstr "Hasil: %s"
+
+#. translators: Do not translate USERNAME, OLD_USERNAME, NEW_USERNAME,
+#. SITENAME, LOGINURL, ADMIN_EMAIL: those are placeholders.
+#: includes/class-smartusername-notifier.php:32
+msgid ""
+"Hi ###USERNAME###,\n"
+"\n"
+"The username for your account on ###SITENAME### was changed by an administrator.\n"
+"\n"
+"Old username: ###OLD_USERNAME###\n"
+"New username: ###NEW_USERNAME###\n"
+"\n"
+"Your password has not changed. You can log in with the new username or with your email address:\n"
+"###LOGINURL###\n"
+"\n"
+"If you did not expect this change, please contact the site administrator at ###ADMIN_EMAIL###.\n"
+"\n"
+"Regards,\n"
+"###SITENAME###"
+msgstr ""
+"Halo ###USERNAME###,\n"
+"\n"
+"Nama pengguna untuk akun Anda di ###SITENAME### telah diubah oleh administrator.\n"
+"\n"
+"Nama pengguna lama: ###OLD_USERNAME###\n"
+"Nama pengguna baru: ###NEW_USERNAME###\n"
+"\n"
+"Kata sandi Anda tidak berubah. Anda dapat masuk dengan nama pengguna baru atau dengan alamat email Anda:\n"
+"###LOGINURL###\n"
+"\n"
+"Jika Anda tidak mengharapkan perubahan ini, silakan hubungi administrator situs di ###ADMIN_EMAIL###.\n"
+"\n"
+"Salam,\n"
+"###SITENAME###"
+
+#. translators: %s: site title.
+#: includes/class-smartusername-notifier.php:59
+#, php-format
+msgid "[%s] Your username has been changed"
+msgstr "[%s] Nama pengguna Anda telah diubah"
+
+#: includes/class-smartusername-privacy.php:67
+msgid "Sorry, you are not allowed to list users."
+msgstr "Maaf, Anda tidak diizinkan melihat daftar pengguna."
+
+#. translators: %s: lost password URL.
+#: includes/class-smartusername-privacy.php:115
+#, php-format
+msgid ""
+"<strong>Error:</strong> The username, email address or password is "
+"incorrect. <a href=\"%s\">Lost your password?</a>"
+msgstr ""
+"<strong>Galat:</strong> Nama pengguna, alamat email, atau kata sandi salah. "
+"<a href=\"%s\">Lupa kata sandi?</a>"
+
+#: includes/class-smartusername-redirects.php:66
+msgid ""
+"Your username was changed. Please log in with your new username or your "
+"email address."
+msgstr ""
+"Nama pengguna Anda telah diubah. Silakan masuk dengan nama pengguna baru "
+"atau alamat email Anda."
+
+#: includes/class-smartusername-renamer.php:47
+msgid "You are not allowed to edit this user."
+msgstr "Anda tidak diizinkan mengedit pengguna ini."
+
+#: includes/class-smartusername-renamer.php:50
+#: includes/class-smartusername-renamer.php:176
+msgid "Network super admin usernames cannot be changed with this tool."
+msgstr ""
+"Nama pengguna super admin jaringan tidak dapat diubah dengan alat ini."
+
+#: includes/class-smartusername-renamer.php:67
+msgid "Please enter a new username."
+msgstr "Silakan masukkan nama pengguna baru."
+
+#: includes/class-smartusername-renamer.php:70
+msgid ""
+"The new username has no valid characters. Use letters, numbers, spaces and ."
+" - _ @ only."
+msgstr ""
+"Nama pengguna baru tidak memiliki karakter yang valid. Gunakan hanya huruf, "
+"angka, spasi, dan . - _ @."
+
+#: includes/class-smartusername-renamer.php:73
+msgid ""
+"The new username contains characters WordPress does not allow. Use letters, "
+"numbers, spaces and . - _ @ only."
+msgstr ""
+"Nama pengguna baru mengandung karakter yang tidak diizinkan WordPress. "
+"Gunakan hanya huruf, angka, spasi, dan . - _ @."
+
+#. translators: %d: maximum username length.
+#: includes/class-smartusername-renamer.php:79
+#, php-format
+msgid "The new username is too long. It can have at most %d characters."
+msgstr "Nama pengguna baru terlalu panjang. Maksimal %d karakter."
+
+#: includes/class-smartusername-renamer.php:86
+msgid "Sorry, that username is not allowed."
+msgstr "Maaf, nama pengguna itu tidak diizinkan."
+
+#: includes/class-smartusername-renamer.php:89
+msgid "The new username is the same as the current one."
+msgstr "Nama pengguna baru sama dengan yang sekarang."
+
+#: includes/class-smartusername-renamer.php:93
+msgid "Username already exists. Please choose a different username."
+msgstr "Nama pengguna sudah ada. Silakan pilih nama pengguna lain."
+
+#: includes/class-smartusername-renamer.php:246
+msgid "The username could not be saved. Nothing was changed."
+msgstr "Nama pengguna tidak dapat disimpan. Tidak ada yang diubah."
+
+#: includes/class-smartusername-security.php:147
+msgid "REST API users list"
+msgstr "Daftar pengguna REST API"
+
+#: includes/class-smartusername-security.php:149
+msgid "Closed to visitors."
+msgstr "Ditutup bagi pengunjung."
+
+#: includes/class-smartusername-security.php:149
+msgid "Anyone can read author slugs at /wp-json/wp/v2/users."
+msgstr "Siapa pun dapat membaca slug penulis di /wp-json/wp/v2/users."
+
+#: includes/class-smartusername-security.php:153
+msgid "Author lookups (?author=1)"
+msgstr "Pencarian penulis (?author=1)"
+
+#: includes/class-smartusername-security.php:155
+msgid "Lookups go to the home page."
+msgstr "Pencarian diarahkan ke beranda."
+
+#: includes/class-smartusername-security.php:155
+msgid "Each lookup redirects to an author URL that shows the slug."
+msgstr "Setiap pencarian dialihkan ke URL penulis yang menampilkan slug."
+
+#: includes/class-smartusername-security.php:159
+msgid "Users sitemap"
+msgstr "Peta situs pengguna"
+
+#: includes/class-smartusername-security.php:161
+msgid "Not published."
+msgstr "Tidak diterbitkan."
+
+#: includes/class-smartusername-security.php:161
+msgid "wp-sitemap-users-1.xml lists every author URL."
+msgstr "wp-sitemap-users-1.xml mencantumkan setiap URL penulis."
+
+#: includes/class-smartusername-security.php:165
+msgid "Embeds (oEmbed author)"
+msgstr "Embed (penulis oEmbed)"
+
+#: includes/class-smartusername-security.php:167
+msgid "Author URL removed from embeds."
+msgstr "URL penulis dihapus dari embed."
+
+#: includes/class-smartusername-security.php:167
+msgid "Embed data includes the author URL."
+msgstr "Data embed menyertakan URL penulis."
+
+#: includes/class-smartusername-security.php:171
+msgid "Public slugs that are logins"
+msgstr "Slug publik yang merupakan login"
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-security.php:175
+#, php-format
+msgid "%d author URL shows the login name."
+msgid_plural "%d author URLs show the login name."
+msgstr[0] "%d URL penulis menampilkan nama login."
+
+#: includes/class-smartusername-security.php:176
+msgid "Author URLs are public, but none is a login."
+msgstr "URL penulis bersifat publik, tetapi tidak ada yang merupakan login."
+
+#: includes/class-smartusername-security.php:176
+msgid "Author archives are off."
+msgstr "Arsip penulis nonaktif."
+
+#: includes/class-smartusername-security.php:181
+msgid "Login error messages"
+msgstr "Pesan galat login"
+
+#: includes/class-smartusername-security.php:183
+msgid "One message for any wrong username or password."
+msgstr "Satu pesan untuk nama pengguna atau kata sandi yang salah."
+
+#: includes/class-smartusername-security.php:183
+msgid "The login form confirms which usernames exist."
+msgstr "Formulir login mengonfirmasi nama pengguna mana yang ada."
+
+#: includes/class-smartusername-security.php:187
+msgid "Display names that are logins"
+msgstr "Nama tampilan yang merupakan login"
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-security.php:191
+#, php-format
+msgid "%d author shows the login as the public name on posts."
+msgid_plural "%d authors show the login as the public name on posts."
+msgstr[0] "%d penulis menampilkan login sebagai nama publik pada tulisan."
+
+#: includes/class-smartusername-security.php:192
+msgid "Bylines show real names."
+msgstr "Nama penulis menampilkan nama asli."
+
+#: includes/class-smartusername-security.php:197
+msgid "Usernames attacks guess first"
+msgstr "Nama pengguna yang pertama ditebak penyerang"
+
+#: includes/class-smartusername-security.php:199
+msgid "None in use."
+msgstr "Tidak ada yang dipakai."
+
+#: includes/class-smartusername-security.php:256
+msgid "SmartUsername security check:"
+msgstr "Pemeriksaan keamanan SmartUsername:"
+
+#. translators: %s: comma separated usernames.
+#: includes/class-smartusername-security.php:261
+#, php-format
+msgid ""
+"This account uses a username that login attacks try first: %s. Renaming it "
+"means attackers have to guess the username as well as the password."
+msgid_plural ""
+"These accounts use usernames that login attacks try first: %s. Renaming them"
+" means attackers have to guess the username as well as the password."
+msgstr[0] ""
+"Akun ini memakai nama pengguna yang pertama dicoba serangan login: %s. "
+"Dengan menggantinya, penyerang harus menebak nama pengguna selain kata "
+"sandi."
+
+#: includes/class-smartusername-security.php:281
+msgid "Dismiss"
+msgstr "Tutup"
+
+#: includes/class-smartusername-self-service.php:87
+msgid "You are not allowed to change your username."
+msgstr "Anda tidak diizinkan mengubah nama pengguna Anda."
+
+#. translators: %s: date.
+#: includes/class-smartusername-self-service.php:94
+#: includes/class-smartusername-self-service.php:195
+#, php-format
+msgid "You changed your username recently. You can change it again on %s."
+msgstr ""
+"Anda baru saja mengubah nama pengguna. Anda dapat mengubahnya lagi pada %s."
+
+#: includes/class-smartusername-self-service.php:130
+msgid "Tick the box to confirm that you will be signed out."
+msgstr "Centang kotak untuk mengonfirmasi bahwa Anda akan dikeluarkan."
+
+#: includes/class-smartusername-self-service.php:179
+msgid "Pick a new username for your account."
+msgstr "Pilih nama pengguna baru untuk akun Anda."
+
+#: includes/class-smartusername-self-service.php:219
+msgid ""
+"Sign me out after the change. I will log in with the new username or my "
+"email."
+msgstr ""
+"Keluarkan saya setelah perubahan. Saya akan masuk dengan nama pengguna baru "
+"atau email saya."
+
+#. translators: %d: number of days.
+#: includes/class-smartusername-self-service.php:223
+#, php-format
+msgid "Next change possible in %d day."
+msgid_plural "Next change possible in %d days."
+msgstr[0] "Perubahan berikutnya dapat dilakukan dalam %d hari."
+
+#: includes/class-smartusername-self-service.php:231
+msgid "Password, email and content stay the same."
+msgstr "Kata sandi, email, dan konten tetap sama."
+
+#: includes/class-smartusername-self-service.php:255
+msgid "Username"
+msgstr "Nama pengguna"
+
+#: includes/class-smartusername-trap.php:138
+msgid "Login attacks caught"
+msgstr "Serangan login yang tertangkap"
+
+#: includes/class-smartusername-trap.php:164
+msgid "login attempts used a trap username in the last 30 days"
+msgstr "percobaan login memakai nama pengguna jebakan dalam 30 hari terakhir"
+
+#: includes/class-smartusername-trap.php:167
+msgid "Attempts per day, last 30 days"
+msgstr "Percobaan per hari, 30 hari terakhir"
+
+#: includes/class-smartusername-trap.php:179
+msgid "Usernames bots tried"
+msgstr "Nama pengguna yang dicoba bot"
+
+#: includes/class-smartusername-trap.php:186
+msgid ""
+"No attempts yet. Every login with a trap name such as admin is refused and "
+"counted here."
+msgstr ""
+"Belum ada percobaan. Setiap login dengan nama jebakan seperti admin ditolak "
+"dan dihitung di sini."
+
+#. translators: %s: total attempts since the trap was switched on.
+#: includes/class-smartusername-trap.php:192
+#, php-format
+msgid "All time: %s. No IP addresses are stored."
+msgstr "Sepanjang waktu: %s. Alamat IP tidak disimpan."
+
+#: includes/class-smartusername-trap.php:196
+msgid "Exposure check"
+msgstr "Pemeriksaan paparan"

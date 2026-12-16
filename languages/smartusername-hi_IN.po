@@ -1,0 +1,1036 @@
+# Copyright (C) 2026 Pritam Sonone
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartUsername – Change Username & Admin Username Safely 1.5.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/smartusername\n"
+"POT-Creation-Date: 2026-10-29T18:12:55+00:00\n"
+"PO-Revision-Date: 2026-10-29 20:00+0530\n"
+"Last-Translator: Pritam Sonone <contact@digitalpritam.in>\n"
+"Language-Team: Hindi\n"
+"Language: hi_IN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: smartusername\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: smartusername.php
+msgid "SmartUsername – Change Username & Admin Username Safely"
+msgstr "SmartUsername – Change Username & Admin Username Safely"
+
+#. Plugin URI of the plugin
+#: smartusername.php
+msgid "https://wordpress.org/plugins/smartusername/"
+msgstr "https://wordpress.org/plugins/smartusername/"
+
+#. Description of the plugin
+#: smartusername.php
+msgid ""
+"Change any WordPress username, including the admin username, and hide login "
+"names from attackers: rename any user, exposure check, login name "
+"protection, trap usernames, author slug redirects, self-service and WP-CLI."
+msgstr ""
+"किसी भी WordPress यूज़रनाम को बदलें, एडमिन यूज़रनाम भी, और हमलावरों से लॉगिन"
+" नाम छुपाएँ: किसी भी यूज़र का नाम बदलें, एक्सपोज़र जाँच, लॉगिन नाम सुरक्षा, "
+"ट्रैप यूज़रनाम, लेखक स्लग रीडायरेक्ट, सेल्फ-सर्विस और WP-CLI।"
+
+#. Author of the plugin
+#: smartusername.php
+msgid "Pritam Sonone"
+msgstr "Pritam Sonone"
+
+#. Author URI of the plugin
+#: smartusername.php
+msgid "https://profiles.wordpress.org/digitalpritam/"
+msgstr "https://profiles.wordpress.org/digitalpritam/"
+
+#: includes/class-smartusername-admin.php:61
+#: includes/class-smartusername-admin.php:62
+#: includes/class-smartusername-admin.php:594
+msgid "SmartUsername"
+msgstr "SmartUsername"
+
+#: includes/class-smartusername-admin.php:72
+#: includes/class-smartusername-admin.php:231
+#: includes/class-smartusername-self-service.php:110
+#: includes/class-smartusername-self-service.php:111
+#: includes/class-smartusername-self-service.php:178
+msgid "Change Username"
+msgstr "यूज़रनाम बदलें"
+
+#: includes/class-smartusername-admin.php:77
+#: includes/class-smartusername-admin.php:79
+#: includes/class-smartusername-admin.php:218
+#: includes/class-smartusername-admin.php:449
+msgid "SmartUsername Pro"
+msgstr "SmartUsername Pro"
+
+#: includes/class-smartusername-admin.php:77
+#: includes/class-smartusername-admin.php:594
+msgid "Pro"
+msgstr "Pro"
+
+#: includes/class-smartusername-admin.php:77
+msgid "Active"
+msgstr "सक्रिय"
+
+#: includes/class-smartusername-admin.php:79
+#: includes/class-smartusername-admin.php:631
+msgid "Pro add-on"
+msgstr "Pro ऐड-ऑन"
+
+#. translators: 1: number of characters typed, 2: maximum allowed.
+#: includes/class-smartusername-admin.php:144
+#, php-format
+msgid "%1$d / %2$d characters"
+msgstr "%1$d / %2$d अक्षर"
+
+#: includes/class-smartusername-admin.php:145
+msgid "Checking availability..."
+msgstr "उपलब्धता जाँची जा रही है..."
+
+#: includes/class-smartusername-admin.php:146
+msgid ""
+"Could not check right now. The name will be checked again when you save."
+msgstr "अभी जाँच नहीं हो सकी। सेव करते समय नाम फिर से जाँचा जाएगा।"
+
+#: includes/class-smartusername-admin.php:147
+msgid "Clear the rename log? This cannot be undone."
+msgstr "क्या नाम बदलने का लॉग साफ़ करें? इसे वापस नहीं लाया जा सकता।"
+
+#: includes/class-smartusername-admin.php:148
+msgid "Renaming..."
+msgstr "नाम बदला जा रहा है..."
+
+#: includes/class-smartusername-admin.php:149
+msgid "Saving..."
+msgstr "सेव हो रहा है..."
+
+#. translators: %s: username.
+#: includes/class-smartusername-admin.php:167
+#, php-format
+msgid "Change username of %s"
+msgstr "%s का यूज़रनाम बदलें"
+
+#: includes/class-smartusername-admin.php:168
+#: includes/class-smartusername-admin.php:824
+#: includes/class-smartusername-self-service.php:230
+#: includes/class-smartusername-self-service.php:258
+#: includes/class-smartusername-self-service.php:260
+msgid "Change username"
+msgstr "यूज़रनाम बदलें"
+
+#: includes/class-smartusername-admin.php:216
+#: includes/class-smartusername-admin.php:649
+msgid "Docs"
+msgstr "डॉक्स"
+
+#: includes/class-smartusername-admin.php:294
+#: includes/class-smartusername-admin.php:372
+#: includes/class-smartusername-admin.php:384
+#: includes/class-smartusername-renamer.php:44
+#: includes/class-smartusername-security.php:293
+msgid "You are not allowed to change usernames."
+msgstr "आपको यूज़रनाम बदलने की अनुमति नहीं है।"
+
+#: includes/class-smartusername-admin.php:315
+#: includes/class-smartusername-admin.php:404
+msgid "That user does not exist."
+msgstr "यह यूज़र मौजूद नहीं है।"
+
+#: includes/class-smartusername-admin.php:318
+msgid ""
+"You are renaming your own account. Tick the box to confirm that you will be "
+"signed out."
+msgstr ""
+"आप अपना ही खाता बदल रहे हैं। साइन आउट होने की पुष्टि के लिए बॉक्स पर टिक "
+"करें।"
+
+#. translators: %s: new username.
+#: includes/class-smartusername-admin.php:339
+#, php-format
+msgid "Your username is now %s."
+msgstr "आपका यूज़रनाम अब %s है।"
+
+#. translators: 1: old username, 2: new username.
+#: includes/class-smartusername-admin.php:349
+#, php-format
+msgid "Username changed from %1$s to %2$s. Their open sessions were ended."
+msgstr "यूज़रनाम %1$s से बदलकर %2$s हो गया। उनके खुले सेशन खत्म कर दिए गए।"
+
+#. translators: %s: new author slug.
+#: includes/class-smartusername-admin.php:352
+#, php-format
+msgid "Author slug is now %s and the old author URL redirects to it."
+msgstr "लेखक स्लग अब %s है और पुराना लेखक URL उस पर रीडायरेक्ट होता है।"
+
+#. translators: %s: old username.
+#: includes/class-smartusername-admin.php:356
+#, php-format
+msgid ""
+"%s is now a trap: logins with it are refused and counted on the Dashboard."
+msgstr ""
+"%s अब एक ट्रैप है: इससे लॉगिन अस्वीकार किए जाते हैं और डैशबोर्ड पर गिने जाते"
+" हैं।"
+
+#: includes/class-smartusername-admin.php:359
+msgid "An email with the new username was sent to them."
+msgstr "नए यूज़रनाम के साथ उन्हें एक ईमेल भेजा गया।"
+
+#: includes/class-smartusername-admin.php:361
+msgid ""
+"The notification email could not be sent, so please tell them yourself."
+msgstr "सूचना ईमेल नहीं भेजा जा सका, इसलिए कृपया उन्हें खुद बताएँ।"
+
+#: includes/class-smartusername-admin.php:375
+msgid "Rename log cleared."
+msgstr "नाम बदलने का लॉग साफ़ कर दिया गया।"
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-admin.php:390
+#, php-format
+msgid "%d author URL no longer shows a login name."
+msgid_plural "%d author URLs no longer show a login name."
+msgstr[0] "%d लेखक URL अब लॉगिन नाम नहीं दिखाता।"
+msgstr[1] "%d लेखक URL अब लॉगिन नाम नहीं दिखाते।"
+
+#. translators: %s: username.
+#: includes/class-smartusername-admin.php:432
+#: includes/class-smartusername-cli.php:116
+#, php-format
+msgid "%s is available."
+msgstr "%s उपलब्ध है।"
+
+#. translators: %s: author slug.
+#: includes/class-smartusername-admin.php:434
+#, php-format
+msgid "New slug: %s"
+msgstr "नया स्लग: %s"
+
+#: includes/class-smartusername-admin.php:445
+#: includes/class-smartusername-admin.php:907
+msgid "Rename"
+msgstr "नाम बदलें"
+
+#: includes/class-smartusername-admin.php:446
+#: includes/class-smartusername-admin.php:563
+#: includes/class-smartusername-admin.php:920
+msgid "Protection"
+msgstr "सुरक्षा"
+
+#: includes/class-smartusername-admin.php:447
+msgid "History"
+msgstr "इतिहास"
+
+#: includes/class-smartusername-admin.php:448
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+#: includes/class-smartusername-admin.php:460
+msgid ""
+"Pick a user, type the new name, done. Posts, roles and password stay the "
+"same."
+msgstr ""
+"यूज़र चुनें, नया नाम लिखें, बस। पोस्ट, भूमिकाएँ और पासवर्ड वैसे ही रहते हैं।"
+
+#: includes/class-smartusername-admin.php:461
+msgid "Where visitors can see login names, and the switches that hide them."
+msgstr "जहाँ आगंतुक लॉगिन नाम देख सकते हैं, और उन्हें छुपाने वाले स्विच।"
+
+#: includes/class-smartusername-admin.php:462
+msgid "Every username change on this site."
+msgstr "इस साइट पर हुआ हर यूज़रनाम बदलाव।"
+
+#: includes/class-smartusername-admin.php:463
+msgid "Let chosen roles change their own username."
+msgstr "चुनी हुई भूमिकाओं को अपना यूज़रनाम खुद बदलने दें।"
+
+#: includes/class-smartusername-admin.php:464
+msgid "An optional add-on. Everything in the free plugin stays free."
+msgstr "एक वैकल्पिक ऐड-ऑन। मुफ़्त प्लगइन की हर सुविधा मुफ़्त ही रहेगी।"
+
+#: includes/class-smartusername-admin.php:475
+msgid "Bulk rename"
+msgstr "बल्क नाम बदलें"
+
+#: includes/class-smartusername-admin.php:475
+msgid "Rename many users from a CSV, with a preview before anything changes."
+msgstr "CSV से कई यूज़र का नाम बदलें, कुछ बदलने से पहले पूर्वावलोकन के साथ।"
+
+#: includes/class-smartusername-admin.php:476
+msgid "Undo"
+msgstr "पूर्ववत करें"
+
+#: includes/class-smartusername-admin.php:476
+msgid "Reverse any rename in one click, with full searchable history."
+msgstr ""
+"एक क्लिक में कोई भी नाम बदलाव वापस करें, पूरे खोजने योग्य इतिहास के साथ।"
+
+#: includes/class-smartusername-admin.php:477
+msgid "Monitor"
+msgstr "निगरानी"
+
+#: includes/class-smartusername-admin.php:477
+msgid ""
+"Your site is checked from outside every week and after updates, with email "
+"alerts."
+msgstr ""
+"आपकी साइट हर हफ्ते और अपडेट के बाद बाहर से जाँची जाती है, ईमेल अलर्ट के साथ।"
+
+#: includes/class-smartusername-admin.php:478
+msgid "Lockout"
+msgstr "लॉकआउट"
+
+#: includes/class-smartusername-admin.php:478
+msgid "Block addresses that keep trying trap usernames."
+msgstr "ट्रैप यूज़रनाम बार-बार आज़माने वाले पते ब्लॉक करें।"
+
+#: includes/class-smartusername-admin.php:479
+msgid "Reports"
+msgstr "रिपोर्ट"
+
+#: includes/class-smartusername-admin.php:479
+msgid "A monthly attack report by email, and a PDF for clients."
+msgstr "हर महीने ईमेल से हमलों की रिपोर्ट, और क्लाइंट के लिए PDF।"
+
+#: includes/class-smartusername-admin.php:480
+msgid "White label"
+msgstr "व्हाइट लेबल"
+
+#: includes/class-smartusername-admin.php:480
+msgid "Your agency brand on client sites."
+msgstr "क्लाइंट साइट्स पर आपकी एजेंसी का ब्रांड।"
+
+#: includes/class-smartusername-admin.php:551
+msgid "Renaming"
+msgstr "नाम बदलना"
+
+#: includes/class-smartusername-admin.php:553
+msgid ""
+"Posts, comments, roles and passwords stay the same. Only the login name "
+"changes."
+msgstr ""
+"पोस्ट, टिप्पणियाँ, भूमिकाएँ और पासवर्ड वैसे ही रहते हैं। सिर्फ़ लॉगिन नाम "
+"बदलता है।"
+
+#: includes/class-smartusername-admin.php:554
+msgid ""
+"The user is signed out everywhere and logs in again with the new name. "
+"Logging in with the email address always works."
+msgstr ""
+"यूज़र हर जगह साइन आउट हो जाता है और नए नाम से फिर लॉगिन करता है। ईमेल पते से"
+" लॉगिन हमेशा काम करता है।"
+
+#: includes/class-smartusername-admin.php:555
+msgid ""
+"The author URL has its own slug. Update it only if you want the new name in "
+"public URLs; the old URL redirects with a 301."
+msgstr ""
+"लेखक URL का अपना स्लग होता है। इसे तभी अपडेट करें जब सार्वजनिक URL में नया "
+"नाम चाहिए; पुराना URL 301 से रीडायरेक्ट होता है।"
+
+#: includes/class-smartusername-admin.php:556
+msgid ""
+"The display name is not changed. Edit it on the user profile if needed."
+msgstr "डिस्प्ले नेम नहीं बदलता। ज़रूरत हो तो यूज़र प्रोफ़ाइल में बदलें।"
+
+#: includes/class-smartusername-admin.php:564
+msgid ""
+"Hiding login names closes the REST API users list to visitors, sends "
+"?author=1 lookups to the home page, drops the users sitemap, removes the "
+"author URL from embeds and shows one login error for any wrong username or "
+"password. Logged-in authors and editors keep the block editor tools."
+msgstr ""
+"लॉगिन नाम छुपाने से REST API की यूज़र सूची आगंतुकों के लिए बंद हो जाती है, "
+"?author=1 खोजें होम पेज पर भेजी जाती हैं, यूज़र साइटमैप हट जाता है, एम्बेड "
+"से लेखक URL हट जाता है और गलत यूज़रनेम या पासवर्ड पर एक ही लॉगिन त्रुटि "
+"दिखती है। लॉग इन लेखक और संपादक ब्लॉक एडिटर के टूल इस्तेमाल करते रहते हैं।"
+
+#: includes/class-smartusername-admin.php:565
+msgid ""
+"Trap usernames are names nobody uses, like admin, plus old names you kept. "
+"Every login with one is refused and counted. No IP addresses are stored."
+msgstr ""
+"ट्रैप यूज़रनाम वे नाम हैं जो कोई इस्तेमाल नहीं करता, जैसे admin, और आपके रखे"
+" हुए पुराने नाम। इनसे हर लॉगिन अस्वीकार होता है और गिना जाता है। कोई IP पता "
+"सेव नहीं होता।"
+
+#: includes/class-smartusername-admin.php:568
+msgid "Documentation"
+msgstr "दस्तावेज़ीकरण"
+
+#: includes/class-smartusername-admin.php:594
+msgid "Free"
+msgstr "मुफ़्त"
+
+#: includes/class-smartusername-admin.php:595
+msgid "Rename any user safely and keep login names private."
+msgstr "किसी भी यूज़र का नाम सुरक्षित रूप से बदलें और लॉगिन नाम निजी रखें।"
+
+#. translators: %d: number of places where login names show.
+#: includes/class-smartusername-admin.php:603
+#, php-format
+msgid "Exposed in %d place"
+msgid_plural "Exposed in %d places"
+msgstr[0] "%d जगह उजागर"
+msgstr[1] "%d जगहों पर उजागर"
+
+#: includes/class-smartusername-admin.php:605
+msgid "Login names hidden"
+msgstr "लॉगिन नाम छुपे हैं"
+
+#: includes/class-smartusername-admin.php:618
+msgid "SmartUsername sections"
+msgstr "SmartUsername के भाग"
+
+#: includes/class-smartusername-admin.php:624
+msgid "issues"
+msgstr "समस्याएँ"
+
+#: includes/class-smartusername-admin.php:643
+msgid "(Pro add-on)"
+msgstr "(Pro ऐड-ऑन)"
+
+#: includes/class-smartusername-admin.php:649
+msgid "(opens in a new tab)"
+msgstr "(नए टैब में खुलता है)"
+
+#: includes/class-smartusername-admin.php:651
+msgid "Hide Pro items"
+msgstr "Pro आइटम छुपाएँ"
+
+#: includes/class-smartusername-admin.php:669
+msgid "Did this save you time?"
+msgstr "क्या इससे आपका समय बचा?"
+
+#: includes/class-smartusername-admin.php:670
+msgid "Leave a quick review"
+msgstr "एक छोटा रिव्यू दें"
+
+#: includes/class-smartusername-admin.php:670
+msgid "(opens wordpress.org in a new tab)"
+msgstr "(wordpress.org नए टैब में खुलता है)"
+
+#: includes/class-smartusername-admin.php:671
+msgid "Do not ask again"
+msgstr "दोबारा न पूछें"
+
+#. translators: %s: comma separated usernames.
+#: includes/class-smartusername-admin.php:730
+#, php-format
+msgid "%s is the first username bots try. Rename it."
+msgid_plural "%s are the first usernames bots try. Rename them."
+msgstr[0] "%s वह पहला यूज़रनाम है जो बॉट आज़माते हैं। इसका नाम बदलें।"
+msgstr[1] "%s वे पहले यूज़रनाम हैं जो बॉट आज़माते हैं। इनका नाम बदलें।"
+
+#: includes/class-smartusername-admin.php:735
+msgid "Visitors can still see your login names."
+msgstr "आगंतुक अब भी आपके लॉगिन नाम देख सकते हैं।"
+
+#. translators: %s: username.
+#: includes/class-smartusername-admin.php:744
+#: includes/class-smartusername-security.php:277
+#, php-format
+msgid "Rename %s"
+msgstr "%s का नाम बदलें"
+
+#: includes/class-smartusername-admin.php:750
+msgid "Fix exposure"
+msgstr "एक्सपोज़र ठीक करें"
+
+#: includes/class-smartusername-admin.php:760
+msgid "User"
+msgstr "यूज़र"
+
+#: includes/class-smartusername-admin.php:775
+#: includes/class-smartusername-self-service.php:206
+msgid "New username"
+msgstr "नया यूज़रनाम"
+
+#: includes/class-smartusername-admin.php:777
+#: includes/class-smartusername-self-service.php:208
+msgid "Current username"
+msgstr "मौजूदा यूज़रनाम"
+
+#: includes/class-smartusername-admin.php:782
+#: includes/class-smartusername-self-service.php:213
+msgid "Letters, numbers, spaces and . - _ @"
+msgstr "अक्षर, अंक, स्पेस और . - _ @"
+
+#: includes/class-smartusername-admin.php:787
+msgid "This is my own account. Sign me out after the change."
+msgstr "यह मेरा अपना खाता है। बदलाव के बाद मुझे साइन आउट करें।"
+
+#: includes/class-smartusername-admin.php:791
+msgid "Options"
+msgstr "विकल्प"
+
+#: includes/class-smartusername-admin.php:795
+msgid "Update the author URL"
+msgstr "लेखक URL अपडेट करें"
+
+#. translators: %s: current author slug.
+#: includes/class-smartusername-admin.php:800
+#, php-format
+msgid "Now %s. The old URL redirects."
+msgstr "अभी %s है। पुराना URL रीडायरेक्ट होता है।"
+
+#: includes/class-smartusername-admin.php:811
+msgid "Block the old username"
+msgstr "पुराने यूज़रनाम को ब्लॉक करें"
+
+#: includes/class-smartusername-admin.php:812
+msgid "Logins with it are refused and counted as bots."
+msgstr "इससे लॉगिन अस्वीकार होते हैं और बॉट के रूप में गिने जाते हैं।"
+
+#: includes/class-smartusername-admin.php:818
+msgid "Email the user their new username"
+msgstr "यूज़र को नया यूज़रनाम ईमेल करें"
+
+#: includes/class-smartusername-admin.php:825
+msgid "Posts, roles and password stay the same."
+msgstr "पोस्ट, भूमिकाएँ और पासवर्ड वैसे ही रहते हैं।"
+
+#. translators: %d: number of places.
+#: includes/class-smartusername-admin.php:854
+#, php-format
+msgid "Login names are visible in %d place"
+msgid_plural "Login names are visible in %d places"
+msgstr[0] "लॉगिन नाम %d जगह दिखते हैं"
+msgstr[1] "लॉगिन नाम %d जगहों पर दिखते हैं"
+
+#: includes/class-smartusername-admin.php:856
+msgid "Login names are hidden"
+msgstr "लॉगिन नाम छुपे हैं"
+
+#. translators: 1: places hidden, 2: places checked.
+#: includes/class-smartusername-admin.php:861
+#: includes/class-smartusername-admin.php:867
+#, php-format
+msgid "%1$d of %2$d places hidden"
+msgstr "%2$d में से %1$d जगह छुपी हैं"
+
+#: includes/class-smartusername-admin.php:881
+msgid "Hide login names now"
+msgstr "लॉगिन नाम अभी छुपाएँ"
+
+#. translators: %s: number of attempts.
+#: includes/class-smartusername-admin.php:888
+#, php-format
+msgid "%s bot login with a blocked username in the last 30 days."
+msgid_plural "%s bot logins with a blocked username in the last 30 days."
+msgstr[0] "पिछले 30 दिनों में ब्लॉक किए गए यूज़रनाम से %s बॉट लॉगिन।"
+msgstr[1] "पिछले 30 दिनों में ब्लॉक किए गए यूज़रनाम से %s बॉट लॉगिन।"
+
+#: includes/class-smartusername-admin.php:899
+msgid "Visible:"
+msgstr "दिखता है:"
+
+#: includes/class-smartusername-admin.php:899
+msgid "Hidden:"
+msgstr "छुपा है:"
+
+#: includes/class-smartusername-admin.php:904
+msgid "Fix"
+msgstr "ठीक करें"
+
+#: includes/class-smartusername-admin.php:909
+msgid "Edit name"
+msgstr "नाम बदलें"
+
+#: includes/class-smartusername-admin.php:926
+msgid "Hide login names from visitors"
+msgstr "आगंतुकों से लॉगिन नाम छुपाएँ"
+
+#: includes/class-smartusername-admin.php:927
+msgid ""
+"Closes the user list, author lookups, users sitemap and login hints. "
+"Recommended."
+msgstr ""
+"यूज़र सूची, लेखक खोज, यूज़र साइटमैप और लॉगिन संकेत बंद करता है। अनुशंसित।"
+
+#: includes/class-smartusername-admin.php:933
+msgid "Turn off author pages"
+msgstr "लेखक पेज बंद करें"
+
+#: includes/class-smartusername-admin.php:934
+msgid "For sites that do not need them. Author links go to the home page."
+msgstr ""
+"उन साइट्स के लिए जिन्हें इनकी ज़रूरत नहीं। लेखक लिंक होम पेज पर जाते हैं।"
+
+#: includes/class-smartusername-admin.php:940
+msgid "Count bot logins"
+msgstr "बॉट लॉगिन गिनें"
+
+#: includes/class-smartusername-admin.php:941
+msgid ""
+"Logins with admin or a blocked old name are refused and counted. No IP "
+"addresses are stored."
+msgstr ""
+"लॉगिन में admin या ब्लॉक किया गया पुराना नाम इस्तेमाल हो तो उसे अस्वीकार "
+"करके गिना जाता है। कोई IP पता सेव नहीं होता।"
+
+#: includes/class-smartusername-admin.php:945
+#: includes/class-smartusername-admin.php:1105
+msgid "Save"
+msgstr "सेव करें"
+
+#: includes/class-smartusername-admin.php:947
+msgid "Test from outside"
+msgstr "बाहर से जाँचें"
+
+#: includes/class-smartusername-admin.php:947
+msgid ""
+"(opens the free Username Exposure Checker on digitalpritam.in in a new tab; "
+"nothing is sent until you click)"
+msgstr ""
+"(digitalpritam.in का मुफ़्त Username Exposure Checker नए टैब में खुलता है; "
+"आपके क्लिक करने तक कुछ नहीं भेजा जाता)"
+
+#: includes/class-smartusername-admin.php:964
+msgid "Recent renames"
+msgstr "हाल के नाम बदलाव"
+
+#: includes/class-smartusername-admin.php:969
+msgid "Clear"
+msgstr "साफ़ करें"
+
+#: includes/class-smartusername-admin.php:974
+msgid "No usernames have been changed yet."
+msgstr "अभी तक कोई यूज़रनाम नहीं बदला गया।"
+
+#: includes/class-smartusername-admin.php:980
+msgid "Change"
+msgstr "बदलाव"
+
+#: includes/class-smartusername-admin.php:981
+msgid "Author URL"
+msgstr "लेखक URL"
+
+#: includes/class-smartusername-admin.php:982
+msgid "By"
+msgstr "किसने"
+
+#: includes/class-smartusername-admin.php:983
+msgid "Date"
+msgstr "तारीख"
+
+#: includes/class-smartusername-admin.php:1004
+msgid "Deleted user"
+msgstr "हटाया गया यूज़र"
+
+#: includes/class-smartusername-admin.php:1006
+msgid "WP-CLI"
+msgstr "WP-CLI"
+
+#: includes/class-smartusername-admin.php:1008
+msgid "The user"
+msgstr "यूज़र खुद"
+
+#: includes/class-smartusername-admin.php:1020
+msgid "Unchanged"
+msgstr "अपरिवर्तित"
+
+#: includes/class-smartusername-admin.php:1024
+msgid "(email failed)"
+msgstr "(ईमेल नहीं गया)"
+
+#. translators: %d: number of entries kept.
+#: includes/class-smartusername-admin.php:1036
+#, php-format
+msgid "Keeps the latest %d change, on this site only."
+msgid_plural "Keeps the latest %d changes, on this site only."
+msgstr[0] "केवल इसी साइट पर, नवीनतम %d बदलाव रखता है।"
+msgstr[1] "केवल इसी साइट पर, नवीनतम %d बदलाव रखता है।"
+
+#: includes/class-smartusername-admin.php:1058
+msgid ""
+"Part of SmartUsername Pro, a separate paid add-on for agencies and busy "
+"sites. This free plugin keeps every feature it has today."
+msgstr ""
+"SmartUsername Pro का हिस्सा, एजेंसियों और व्यस्त साइट्स के लिए एक अलग सशुल्क"
+" ऐड-ऑन। यह मुफ़्त प्लगइन अपनी आज की हर सुविधा बनाए रखता है।"
+
+#: includes/class-smartusername-admin.php:1059
+msgid "See Pro plans"
+msgstr "Pro प्लान देखें"
+
+#: includes/class-smartusername-admin.php:1059
+msgid "(opens smartusername.com in a new tab)"
+msgstr "(smartusername.com नए टैब में खुलता है)"
+
+#: includes/class-smartusername-admin.php:1078
+msgid "Let users rename themselves"
+msgstr "यूज़र को खुद नाम बदलने दें"
+
+#: includes/class-smartusername-admin.php:1084
+msgid "Allow it"
+msgstr "अनुमति दें"
+
+#: includes/class-smartusername-admin.php:1085
+msgid "Adds Profile > Change Username for the roles below. Off by default."
+msgstr ""
+"नीचे की भूमिकाओं के लिए प्रोफ़ाइल > यूज़रनाम बदलें जोड़ता है। डिफ़ॉल्ट रूप "
+"से बंद।"
+
+#: includes/class-smartusername-admin.php:1089
+msgid "Roles"
+msgstr "भूमिकाएँ"
+
+#: includes/class-smartusername-admin.php:1100
+msgid "Days between changes"
+msgstr "बदलावों के बीच दिन"
+
+#: includes/class-smartusername-admin.php:1102
+msgid "0 means no limit."
+msgstr "0 का मतलब कोई सीमा नहीं।"
+
+#. translators: %s: user identifier.
+#: includes/class-smartusername-cli.php:41
+#, php-format
+msgid "User not found: %s"
+msgstr "यूज़र नहीं मिला: %s"
+
+#. translators: 1: old author slug, 2: new author slug.
+#: includes/class-smartusername-cli.php:87
+#, php-format
+msgid "Author slug changed from %1$s to %2$s."
+msgstr "लेखक स्लग %1$s से बदलकर %2$s हो गया।"
+
+#: includes/class-smartusername-cli.php:90
+msgid "The notification email could not be sent."
+msgstr "सूचना ईमेल नहीं भेजा जा सका।"
+
+#. translators: 1: old username, 2: new username.
+#: includes/class-smartusername-cli.php:93
+#, php-format
+msgid "Username changed from %1$s to %2$s."
+msgstr "यूज़रनाम %1$s से बदलकर %2$s हो गया।"
+
+#. translators: %s: verdict.
+#: includes/class-smartusername-cli.php:159
+#, php-format
+msgid "Verdict: %s"
+msgstr "नतीजा: %s"
+
+#. translators: Do not translate USERNAME, OLD_USERNAME, NEW_USERNAME,
+#. SITENAME, LOGINURL, ADMIN_EMAIL: those are placeholders.
+#: includes/class-smartusername-notifier.php:32
+msgid ""
+"Hi ###USERNAME###,\n"
+"\n"
+"The username for your account on ###SITENAME### was changed by an administrator.\n"
+"\n"
+"Old username: ###OLD_USERNAME###\n"
+"New username: ###NEW_USERNAME###\n"
+"\n"
+"Your password has not changed. You can log in with the new username or with your email address:\n"
+"###LOGINURL###\n"
+"\n"
+"If you did not expect this change, please contact the site administrator at ###ADMIN_EMAIL###.\n"
+"\n"
+"Regards,\n"
+"###SITENAME###"
+msgstr ""
+"नमस्ते ###USERNAME###,\n"
+"\n"
+"###SITENAME### पर आपके खाते का यूज़रनाम एक एडमिनिस्ट्रेटर ने बदल दिया है।\n"
+"\n"
+"पुराना यूज़रनाम: ###OLD_USERNAME###\n"
+"नया यूज़रनाम: ###NEW_USERNAME###\n"
+"\n"
+"आपका पासवर्ड नहीं बदला है। आप नए यूज़रनाम या अपने ईमेल पते से लॉग इन कर सकते हैं:\n"
+"###LOGINURL###\n"
+"\n"
+"अगर आपको इस बदलाव की उम्मीद नहीं थी, तो कृपया साइट एडमिनिस्ट्रेटर से ###ADMIN_EMAIL### पर संपर्क करें।\n"
+"\n"
+"धन्यवाद,\n"
+"###SITENAME###"
+
+#. translators: %s: site title.
+#: includes/class-smartusername-notifier.php:59
+#, php-format
+msgid "[%s] Your username has been changed"
+msgstr "[%s] आपका यूज़रनाम बदल दिया गया है"
+
+#: includes/class-smartusername-privacy.php:67
+msgid "Sorry, you are not allowed to list users."
+msgstr "क्षमा करें, आपको यूज़र की सूची देखने की अनुमति नहीं है।"
+
+#. translators: %s: lost password URL.
+#: includes/class-smartusername-privacy.php:115
+#, php-format
+msgid ""
+"<strong>Error:</strong> The username, email address or password is "
+"incorrect. <a href=\"%s\">Lost your password?</a>"
+msgstr ""
+"<strong>त्रुटि:</strong> यूज़रनाम, ईमेल पता या पासवर्ड गलत है। <a "
+"href=\"%s\">पासवर्ड भूल गए?</a>"
+
+#: includes/class-smartusername-redirects.php:66
+msgid ""
+"Your username was changed. Please log in with your new username or your "
+"email address."
+msgstr ""
+"आपका यूज़रनाम बदल दिया गया था। कृपया अपने नए यूज़रनाम या ईमेल पते से लॉग इन "
+"करें।"
+
+#: includes/class-smartusername-renamer.php:47
+msgid "You are not allowed to edit this user."
+msgstr "आपको इस यूज़र को संपादित करने की अनुमति नहीं है।"
+
+#: includes/class-smartusername-renamer.php:50
+#: includes/class-smartusername-renamer.php:176
+msgid "Network super admin usernames cannot be changed with this tool."
+msgstr "नेटवर्क सुपर एडमिन के यूज़रनाम इस टूल से नहीं बदले जा सकते।"
+
+#: includes/class-smartusername-renamer.php:67
+msgid "Please enter a new username."
+msgstr "कृपया नया यूज़रनाम लिखें।"
+
+#: includes/class-smartusername-renamer.php:70
+msgid ""
+"The new username has no valid characters. Use letters, numbers, spaces and ."
+" - _ @ only."
+msgstr ""
+"नए यूज़रनाम में कोई मान्य अक्षर नहीं है। केवल अक्षर, अंक, स्पेस और . - _ @ "
+"इस्तेमाल करें।"
+
+#: includes/class-smartusername-renamer.php:73
+msgid ""
+"The new username contains characters WordPress does not allow. Use letters, "
+"numbers, spaces and . - _ @ only."
+msgstr ""
+"नए यूज़रनाम में ऐसे अक्षर हैं जिन्हें WordPress अनुमति नहीं देता। केवल "
+"अक्षर, अंक, स्पेस और . - _ @ इस्तेमाल करें।"
+
+#. translators: %d: maximum username length.
+#: includes/class-smartusername-renamer.php:79
+#, php-format
+msgid "The new username is too long. It can have at most %d characters."
+msgstr "नया यूज़रनाम बहुत लंबा है। इसमें अधिकतम %d अक्षर हो सकते हैं।"
+
+#: includes/class-smartusername-renamer.php:86
+msgid "Sorry, that username is not allowed."
+msgstr "क्षमा करें, यह यूज़रनाम अनुमत नहीं है।"
+
+#: includes/class-smartusername-renamer.php:89
+msgid "The new username is the same as the current one."
+msgstr "नया यूज़रनाम मौजूदा यूज़रनाम जैसा ही है।"
+
+#: includes/class-smartusername-renamer.php:93
+msgid "Username already exists. Please choose a different username."
+msgstr "यह यूज़रनाम पहले से मौजूद है। कृपया कोई दूसरा यूज़रनाम चुनें।"
+
+#: includes/class-smartusername-renamer.php:246
+msgid "The username could not be saved. Nothing was changed."
+msgstr "यूज़रनाम सेव नहीं हो सका। कुछ भी नहीं बदला गया।"
+
+#: includes/class-smartusername-security.php:147
+msgid "REST API users list"
+msgstr "REST API की यूज़र सूची"
+
+#: includes/class-smartusername-security.php:149
+msgid "Closed to visitors."
+msgstr "आगंतुकों के लिए बंद।"
+
+#: includes/class-smartusername-security.php:149
+msgid "Anyone can read author slugs at /wp-json/wp/v2/users."
+msgstr "कोई भी /wp-json/wp/v2/users पर लेखक स्लग पढ़ सकता है।"
+
+#: includes/class-smartusername-security.php:153
+msgid "Author lookups (?author=1)"
+msgstr "लेखक खोज (?author=1)"
+
+#: includes/class-smartusername-security.php:155
+msgid "Lookups go to the home page."
+msgstr "खोजें होम पेज पर जाती हैं।"
+
+#: includes/class-smartusername-security.php:155
+msgid "Each lookup redirects to an author URL that shows the slug."
+msgstr "हर खोज एक लेखक URL पर रीडायरेक्ट होती है जो स्लग दिखाता है।"
+
+#: includes/class-smartusername-security.php:159
+msgid "Users sitemap"
+msgstr "यूज़र साइटमैप"
+
+#: includes/class-smartusername-security.php:161
+msgid "Not published."
+msgstr "प्रकाशित नहीं।"
+
+#: includes/class-smartusername-security.php:161
+msgid "wp-sitemap-users-1.xml lists every author URL."
+msgstr "wp-sitemap-users-1.xml हर लेखक URL की सूची देता है।"
+
+#: includes/class-smartusername-security.php:165
+msgid "Embeds (oEmbed author)"
+msgstr "एम्बेड (oEmbed लेखक)"
+
+#: includes/class-smartusername-security.php:167
+msgid "Author URL removed from embeds."
+msgstr "एम्बेड से लेखक URL हटा दिया गया है।"
+
+#: includes/class-smartusername-security.php:167
+msgid "Embed data includes the author URL."
+msgstr "एम्बेड डेटा में लेखक URL शामिल है।"
+
+#: includes/class-smartusername-security.php:171
+msgid "Public slugs that are logins"
+msgstr "सार्वजनिक स्लग जो लॉगिन नाम हैं"
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-security.php:175
+#, php-format
+msgid "%d author URL shows the login name."
+msgid_plural "%d author URLs show the login name."
+msgstr[0] "%d लेखक URL लॉगिन नाम दिखाता है।"
+msgstr[1] "%d लेखक URL लॉगिन नाम दिखाते हैं।"
+
+#: includes/class-smartusername-security.php:176
+msgid "Author URLs are public, but none is a login."
+msgstr "लेखक URL सार्वजनिक हैं, पर कोई भी लॉगिन नाम नहीं है।"
+
+#: includes/class-smartusername-security.php:176
+msgid "Author archives are off."
+msgstr "लेखक आर्काइव बंद हैं।"
+
+#: includes/class-smartusername-security.php:181
+msgid "Login error messages"
+msgstr "लॉगिन त्रुटि संदेश"
+
+#: includes/class-smartusername-security.php:183
+msgid "One message for any wrong username or password."
+msgstr "गलत यूज़रनाम या पासवर्ड के लिए एक ही संदेश।"
+
+#: includes/class-smartusername-security.php:183
+msgid "The login form confirms which usernames exist."
+msgstr "लॉगिन फ़ॉर्म बताता है कि कौन से यूज़रनाम मौजूद हैं।"
+
+#: includes/class-smartusername-security.php:187
+msgid "Display names that are logins"
+msgstr "डिस्प्ले नेम जो लॉगिन नाम हैं"
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-security.php:191
+#, php-format
+msgid "%d author shows the login as the public name on posts."
+msgid_plural "%d authors show the login as the public name on posts."
+msgstr[0] "%d लेखक पोस्ट पर लॉगिन नाम को सार्वजनिक नाम के रूप में दिखाता है।"
+msgstr[1] "%d लेखक पोस्ट पर लॉगिन नाम को सार्वजनिक नाम के रूप में दिखाते हैं।"
+
+#: includes/class-smartusername-security.php:192
+msgid "Bylines show real names."
+msgstr "लेखक नाम असली नाम दिखाते हैं।"
+
+#: includes/class-smartusername-security.php:197
+msgid "Usernames attacks guess first"
+msgstr "यूज़रनाम जो हमले सबसे पहले आज़माते हैं"
+
+#: includes/class-smartusername-security.php:199
+msgid "None in use."
+msgstr "कोई इस्तेमाल में नहीं।"
+
+#: includes/class-smartusername-security.php:256
+msgid "SmartUsername security check:"
+msgstr "SmartUsername सुरक्षा जाँच:"
+
+#. translators: %s: comma separated usernames.
+#: includes/class-smartusername-security.php:261
+#, php-format
+msgid ""
+"This account uses a username that login attacks try first: %s. Renaming it "
+"means attackers have to guess the username as well as the password."
+msgid_plural ""
+"These accounts use usernames that login attacks try first: %s. Renaming them"
+" means attackers have to guess the username as well as the password."
+msgstr[0] ""
+"इस खाते में ऐसा यूज़रनाम है जिसे लॉगिन हमले सबसे पहले आज़माते हैं: %s। इसका "
+"नाम बदलने से हमलावरों को पासवर्ड के साथ यूज़रनाम भी अंदाज़ा लगाना पड़ेगा।"
+msgstr[1] ""
+"इन खातों में ऐसे यूज़रनाम हैं जिन्हें लॉगिन हमले सबसे पहले आज़माते हैं: %s। "
+"इनका नाम बदलने से हमलावरों को पासवर्ड के साथ यूज़रनाम भी अंदाज़ा लगाना "
+"पड़ेगा।"
+
+#: includes/class-smartusername-security.php:281
+msgid "Dismiss"
+msgstr "खारिज करें"
+
+#: includes/class-smartusername-self-service.php:87
+msgid "You are not allowed to change your username."
+msgstr "आपको अपना यूज़रनाम बदलने की अनुमति नहीं है।"
+
+#. translators: %s: date.
+#: includes/class-smartusername-self-service.php:94
+#: includes/class-smartusername-self-service.php:195
+#, php-format
+msgid "You changed your username recently. You can change it again on %s."
+msgstr "आपने हाल ही में अपना यूज़रनाम बदला है। आप इसे %s को फिर बदल सकते हैं।"
+
+#: includes/class-smartusername-self-service.php:130
+msgid "Tick the box to confirm that you will be signed out."
+msgstr "साइन आउट होने की पुष्टि के लिए बॉक्स पर टिक करें।"
+
+#: includes/class-smartusername-self-service.php:179
+msgid "Pick a new username for your account."
+msgstr "अपने खाते के लिए नया यूज़रनाम चुनें।"
+
+#: includes/class-smartusername-self-service.php:219
+msgid ""
+"Sign me out after the change. I will log in with the new username or my "
+"email."
+msgstr ""
+"बदलाव के बाद मुझे साइन आउट करें। मैं नए यूज़रनाम या अपने ईमेल से लॉग इन "
+"करूँगा।"
+
+#. translators: %d: number of days.
+#: includes/class-smartusername-self-service.php:223
+#, php-format
+msgid "Next change possible in %d day."
+msgid_plural "Next change possible in %d days."
+msgstr[0] "अगला बदलाव %d दिन में संभव है।"
+msgstr[1] "अगला बदलाव %d दिनों में संभव है।"
+
+#: includes/class-smartusername-self-service.php:231
+msgid "Password, email and content stay the same."
+msgstr "पासवर्ड, ईमेल और सामग्री वैसी ही रहती है।"
+
+#: includes/class-smartusername-self-service.php:255
+msgid "Username"
+msgstr "यूज़रनाम"
+
+#: includes/class-smartusername-trap.php:138
+msgid "Login attacks caught"
+msgstr "पकड़े गए लॉगिन हमले"
+
+#: includes/class-smartusername-trap.php:164
+msgid "login attempts used a trap username in the last 30 days"
+msgstr "पिछले 30 दिनों में लॉगिन कोशिशों में ट्रैप यूज़रनाम इस्तेमाल हुआ"
+
+#: includes/class-smartusername-trap.php:167
+msgid "Attempts per day, last 30 days"
+msgstr "प्रति दिन कोशिशें, पिछले 30 दिन"
+
+#: includes/class-smartusername-trap.php:179
+msgid "Usernames bots tried"
+msgstr "बॉट द्वारा आज़माए गए यूज़रनाम"
+
+#: includes/class-smartusername-trap.php:186
+msgid ""
+"No attempts yet. Every login with a trap name such as admin is refused and "
+"counted here."
+msgstr ""
+"अभी तक कोई कोशिश नहीं। admin जैसे ट्रैप नाम से हर लॉगिन अस्वीकार होता है और "
+"यहाँ गिना जाता है।"
+
+#. translators: %s: total attempts since the trap was switched on.
+#: includes/class-smartusername-trap.php:192
+#, php-format
+msgid "All time: %s. No IP addresses are stored."
+msgstr "कुल मिलाकर: %s। कोई IP पता सेव नहीं होता।"
+
+#: includes/class-smartusername-trap.php:196
+msgid "Exposure check"
+msgstr "एक्सपोज़र जाँच"

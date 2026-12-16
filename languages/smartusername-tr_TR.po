@@ -1,0 +1,1058 @@
+# Copyright (C) 2026 Pritam Sonone
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartUsername – Change Username & Admin Username Safely 1.5.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/smartusername\n"
+"POT-Creation-Date: 2026-10-29T18:12:55+00:00\n"
+"PO-Revision-Date: 2026-10-30 12:00+0530\n"
+"Last-Translator: Pritam Sonone <contact@digitalpritam.in>\n"
+"Language-Team: Turkish\n"
+"Language: tr_TR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: smartusername\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: smartusername.php
+msgid "SmartUsername – Change Username & Admin Username Safely"
+msgstr "SmartUsername – Change Username & Admin Username Safely"
+
+#. Plugin URI of the plugin
+#: smartusername.php
+msgid "https://wordpress.org/plugins/smartusername/"
+msgstr "https://wordpress.org/plugins/smartusername/"
+
+#. Description of the plugin
+#: smartusername.php
+msgid ""
+"Change any WordPress username, including the admin username, and hide login "
+"names from attackers: rename any user, exposure check, login name "
+"protection, trap usernames, author slug redirects, self-service and WP-CLI."
+msgstr ""
+"Yönetici dahil herhangi bir WordPress kullanıcı adını değiştirin ve giriş "
+"adlarını saldırganlardan gizleyin: kullanıcı yeniden adlandırma, açıkta "
+"kalma kontrolü, giriş adı koruması, tuzak kullanıcı adları, yazar kısa adı "
+"yönlendirmeleri, kendi kendine hizmet ve WP-CLI."
+
+#. Author of the plugin
+#: smartusername.php
+msgid "Pritam Sonone"
+msgstr "Pritam Sonone"
+
+#. Author URI of the plugin
+#: smartusername.php
+msgid "https://profiles.wordpress.org/digitalpritam/"
+msgstr "https://profiles.wordpress.org/digitalpritam/"
+
+#: includes/class-smartusername-admin.php:61
+#: includes/class-smartusername-admin.php:62
+#: includes/class-smartusername-admin.php:594
+msgid "SmartUsername"
+msgstr "SmartUsername"
+
+#: includes/class-smartusername-admin.php:72
+#: includes/class-smartusername-admin.php:231
+#: includes/class-smartusername-self-service.php:110
+#: includes/class-smartusername-self-service.php:111
+#: includes/class-smartusername-self-service.php:178
+msgid "Change Username"
+msgstr "Kullanıcı Adını Değiştir"
+
+#: includes/class-smartusername-admin.php:77
+#: includes/class-smartusername-admin.php:79
+#: includes/class-smartusername-admin.php:218
+#: includes/class-smartusername-admin.php:449
+msgid "SmartUsername Pro"
+msgstr "SmartUsername Pro"
+
+#: includes/class-smartusername-admin.php:77
+#: includes/class-smartusername-admin.php:594
+msgid "Pro"
+msgstr "Pro"
+
+#: includes/class-smartusername-admin.php:77
+msgid "Active"
+msgstr "Etkin"
+
+#: includes/class-smartusername-admin.php:79
+#: includes/class-smartusername-admin.php:631
+msgid "Pro add-on"
+msgstr "Pro eklentisi"
+
+#. translators: 1: number of characters typed, 2: maximum allowed.
+#: includes/class-smartusername-admin.php:144
+#, php-format
+msgid "%1$d / %2$d characters"
+msgstr "%1$d / %2$d karakter"
+
+#: includes/class-smartusername-admin.php:145
+msgid "Checking availability..."
+msgstr "Uygunluk kontrol ediliyor..."
+
+#: includes/class-smartusername-admin.php:146
+msgid ""
+"Could not check right now. The name will be checked again when you save."
+msgstr ""
+"Şu anda kontrol edilemedi. Ad, kaydettiğinizde yeniden kontrol edilecek."
+
+#: includes/class-smartusername-admin.php:147
+msgid "Clear the rename log? This cannot be undone."
+msgstr "Yeniden adlandırma günlüğü temizlensin mi? Bu işlem geri alınamaz."
+
+#: includes/class-smartusername-admin.php:148
+msgid "Renaming..."
+msgstr "Yeniden adlandırılıyor..."
+
+#: includes/class-smartusername-admin.php:149
+msgid "Saving..."
+msgstr "Kaydediliyor..."
+
+#. translators: %s: username.
+#: includes/class-smartusername-admin.php:167
+#, php-format
+msgid "Change username of %s"
+msgstr "%s kullanıcı adını değiştir"
+
+#: includes/class-smartusername-admin.php:168
+#: includes/class-smartusername-admin.php:824
+#: includes/class-smartusername-self-service.php:230
+#: includes/class-smartusername-self-service.php:258
+#: includes/class-smartusername-self-service.php:260
+msgid "Change username"
+msgstr "Kullanıcı adını değiştir"
+
+#: includes/class-smartusername-admin.php:216
+#: includes/class-smartusername-admin.php:649
+msgid "Docs"
+msgstr "Belgeler"
+
+#: includes/class-smartusername-admin.php:294
+#: includes/class-smartusername-admin.php:372
+#: includes/class-smartusername-admin.php:384
+#: includes/class-smartusername-renamer.php:44
+#: includes/class-smartusername-security.php:293
+msgid "You are not allowed to change usernames."
+msgstr "Kullanıcı adlarını değiştirme yetkiniz yok."
+
+#: includes/class-smartusername-admin.php:315
+#: includes/class-smartusername-admin.php:404
+msgid "That user does not exist."
+msgstr "Böyle bir kullanıcı yok."
+
+#: includes/class-smartusername-admin.php:318
+msgid ""
+"You are renaming your own account. Tick the box to confirm that you will be "
+"signed out."
+msgstr ""
+"Kendi hesabınızı yeniden adlandırıyorsunuz. Oturumunuzun kapatılacağını "
+"onaylamak için kutuyu işaretleyin."
+
+#. translators: %s: new username.
+#: includes/class-smartusername-admin.php:339
+#, php-format
+msgid "Your username is now %s."
+msgstr "Kullanıcı adınız artık %s."
+
+#. translators: 1: old username, 2: new username.
+#: includes/class-smartusername-admin.php:349
+#, php-format
+msgid "Username changed from %1$s to %2$s. Their open sessions were ended."
+msgstr ""
+"Kullanıcı adı %1$s iken %2$s olarak değiştirildi. Açık oturumları "
+"sonlandırıldı."
+
+#. translators: %s: new author slug.
+#: includes/class-smartusername-admin.php:352
+#, php-format
+msgid "Author slug is now %s and the old author URL redirects to it."
+msgstr "Yazar kısa adı artık %s ve eski yazar URL'si buna yönlendiriliyor."
+
+#. translators: %s: old username.
+#: includes/class-smartusername-admin.php:356
+#, php-format
+msgid ""
+"%s is now a trap: logins with it are refused and counted on the Dashboard."
+msgstr ""
+"%s artık bir tuzak: bu adla yapılan girişler reddedilir ve Kontrol "
+"Paneli'nde sayılır."
+
+#: includes/class-smartusername-admin.php:359
+msgid "An email with the new username was sent to them."
+msgstr "Yeni kullanıcı adını içeren bir e-posta gönderildi."
+
+#: includes/class-smartusername-admin.php:361
+msgid ""
+"The notification email could not be sent, so please tell them yourself."
+msgstr ""
+"Bildirim e-postası gönderilemedi, lütfen kullanıcıya kendiniz haber verin."
+
+#: includes/class-smartusername-admin.php:375
+msgid "Rename log cleared."
+msgstr "Yeniden adlandırma günlüğü temizlendi."
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-admin.php:390
+#, php-format
+msgid "%d author URL no longer shows a login name."
+msgid_plural "%d author URLs no longer show a login name."
+msgstr[0] "%d yazar URL'si artık bir giriş adı göstermiyor."
+msgstr[1] "%d yazar URL'si artık giriş adı göstermiyor."
+
+#. translators: %s: username.
+#: includes/class-smartusername-admin.php:432
+#: includes/class-smartusername-cli.php:116
+#, php-format
+msgid "%s is available."
+msgstr "%s kullanılabilir."
+
+#. translators: %s: author slug.
+#: includes/class-smartusername-admin.php:434
+#, php-format
+msgid "New slug: %s"
+msgstr "Yeni kısa ad: %s"
+
+#: includes/class-smartusername-admin.php:445
+#: includes/class-smartusername-admin.php:907
+msgid "Rename"
+msgstr "Yeniden adlandır"
+
+#: includes/class-smartusername-admin.php:446
+#: includes/class-smartusername-admin.php:563
+#: includes/class-smartusername-admin.php:920
+msgid "Protection"
+msgstr "Koruma"
+
+#: includes/class-smartusername-admin.php:447
+msgid "History"
+msgstr "Geçmiş"
+
+#: includes/class-smartusername-admin.php:448
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: includes/class-smartusername-admin.php:460
+msgid ""
+"Pick a user, type the new name, done. Posts, roles and password stay the "
+"same."
+msgstr ""
+"Bir kullanıcı seçin, yeni adı yazın, bu kadar. Yazılar, roller ve parola "
+"aynı kalır."
+
+#: includes/class-smartusername-admin.php:461
+msgid "Where visitors can see login names, and the switches that hide them."
+msgstr ""
+"Ziyaretçilerin giriş adlarını görebildiği yerler ve bunları gizleyen "
+"anahtarlar."
+
+#: includes/class-smartusername-admin.php:462
+msgid "Every username change on this site."
+msgstr "Bu sitedeki her kullanıcı adı değişikliği."
+
+#: includes/class-smartusername-admin.php:463
+msgid "Let chosen roles change their own username."
+msgstr "Seçilen rollerin kendi kullanıcı adlarını değiştirmesine izin verin."
+
+#: includes/class-smartusername-admin.php:464
+msgid "An optional add-on. Everything in the free plugin stays free."
+msgstr ""
+"İsteğe bağlı bir eklenti. Ücretsiz eklentideki her şey ücretsiz kalır."
+
+#: includes/class-smartusername-admin.php:475
+msgid "Bulk rename"
+msgstr "Toplu yeniden adlandırma"
+
+#: includes/class-smartusername-admin.php:475
+msgid "Rename many users from a CSV, with a preview before anything changes."
+msgstr ""
+"Bir CSV dosyasından çok sayıda kullanıcıyı yeniden adlandırın; hiçbir şey "
+"değişmeden önce önizleme görürsünüz."
+
+#: includes/class-smartusername-admin.php:476
+msgid "Undo"
+msgstr "Geri al"
+
+#: includes/class-smartusername-admin.php:476
+msgid "Reverse any rename in one click, with full searchable history."
+msgstr ""
+"Tek tıkla herhangi bir yeniden adlandırmayı geri alın, aranabilir tam "
+"geçmişle."
+
+#: includes/class-smartusername-admin.php:477
+msgid "Monitor"
+msgstr "İzleme"
+
+#: includes/class-smartusername-admin.php:477
+msgid ""
+"Your site is checked from outside every week and after updates, with email "
+"alerts."
+msgstr ""
+"Siteniz her hafta ve güncellemelerden sonra dışarıdan kontrol edilir, "
+"e-posta uyarılarıyla."
+
+#: includes/class-smartusername-admin.php:478
+msgid "Lockout"
+msgstr "Kilitleme"
+
+#: includes/class-smartusername-admin.php:478
+msgid "Block addresses that keep trying trap usernames."
+msgstr "Tuzak kullanıcı adlarını denemeye devam eden adresleri engelleyin."
+
+#: includes/class-smartusername-admin.php:479
+msgid "Reports"
+msgstr "Raporlar"
+
+#: includes/class-smartusername-admin.php:479
+msgid "A monthly attack report by email, and a PDF for clients."
+msgstr "E-postayla aylık saldırı raporu ve müşteriler için bir PDF."
+
+#: includes/class-smartusername-admin.php:480
+msgid "White label"
+msgstr "Beyaz etiket"
+
+#: includes/class-smartusername-admin.php:480
+msgid "Your agency brand on client sites."
+msgstr "Müşteri sitelerinde ajansınızın markası."
+
+#: includes/class-smartusername-admin.php:551
+msgid "Renaming"
+msgstr "Yeniden adlandırma"
+
+#: includes/class-smartusername-admin.php:553
+msgid ""
+"Posts, comments, roles and passwords stay the same. Only the login name "
+"changes."
+msgstr ""
+"Yazılar, yorumlar, roller ve parolalar aynı kalır. Yalnızca giriş adı "
+"değişir."
+
+#: includes/class-smartusername-admin.php:554
+msgid ""
+"The user is signed out everywhere and logs in again with the new name. "
+"Logging in with the email address always works."
+msgstr ""
+"Kullanıcının tüm oturumları kapatılır ve yeni adla yeniden giriş yapar. "
+"E-posta adresiyle giriş her zaman çalışır."
+
+#: includes/class-smartusername-admin.php:555
+msgid ""
+"The author URL has its own slug. Update it only if you want the new name in "
+"public URLs; the old URL redirects with a 301."
+msgstr ""
+"Yazar URL'sinin kendi kısa adı vardır. Yeni adın herkese açık URL'lerde "
+"görünmesini istiyorsanız güncelleyin; eski URL 301 ile yönlendirilir."
+
+#: includes/class-smartusername-admin.php:556
+msgid ""
+"The display name is not changed. Edit it on the user profile if needed."
+msgstr "Görünen ad değiştirilmez. Gerekirse kullanıcı profilinden düzenleyin."
+
+#: includes/class-smartusername-admin.php:564
+msgid ""
+"Hiding login names closes the REST API users list to visitors, sends "
+"?author=1 lookups to the home page, drops the users sitemap, removes the "
+"author URL from embeds and shows one login error for any wrong username or "
+"password. Logged-in authors and editors keep the block editor tools."
+msgstr ""
+"Giriş adlarını gizlemek REST API kullanıcı listesini ziyaretçilere kapatır, "
+"?author=1 sorgularını ana sayfaya yönlendirir, kullanıcı site haritasını "
+"kaldırır, yazar URL'sini gömmelerden çıkarır ve yanlış kullanıcı adı ya da "
+"parola için tek bir giriş hatası gösterir. Oturum açmış yazarlar ve "
+"editörler blok editörü araçlarını korur."
+
+#: includes/class-smartusername-admin.php:565
+msgid ""
+"Trap usernames are names nobody uses, like admin, plus old names you kept. "
+"Every login with one is refused and counted. No IP addresses are stored."
+msgstr ""
+"Tuzak kullanıcı adları, admin gibi kimsenin kullanmadığı adlar ile "
+"sakladığınız eski adlardır. Bunlarla yapılan her giriş reddedilir ve "
+"sayılır. IP adresleri saklanmaz."
+
+#: includes/class-smartusername-admin.php:568
+msgid "Documentation"
+msgstr "Belgeler"
+
+#: includes/class-smartusername-admin.php:594
+msgid "Free"
+msgstr "Ücretsiz"
+
+#: includes/class-smartusername-admin.php:595
+msgid "Rename any user safely and keep login names private."
+msgstr ""
+"Herhangi bir kullanıcıyı güvenle yeniden adlandırın ve giriş adlarını gizli "
+"tutun."
+
+#. translators: %d: number of places where login names show.
+#: includes/class-smartusername-admin.php:603
+#, php-format
+msgid "Exposed in %d place"
+msgid_plural "Exposed in %d places"
+msgstr[0] "%d yerde açıkta"
+msgstr[1] "%d yerde açıkta"
+
+#: includes/class-smartusername-admin.php:605
+msgid "Login names hidden"
+msgstr "Giriş adları gizli"
+
+#: includes/class-smartusername-admin.php:618
+msgid "SmartUsername sections"
+msgstr "SmartUsername bölümleri"
+
+#: includes/class-smartusername-admin.php:624
+msgid "issues"
+msgstr "sorun"
+
+#: includes/class-smartusername-admin.php:643
+msgid "(Pro add-on)"
+msgstr "(Pro eklentisi)"
+
+#: includes/class-smartusername-admin.php:649
+msgid "(opens in a new tab)"
+msgstr "(yeni sekmede açılır)"
+
+#: includes/class-smartusername-admin.php:651
+msgid "Hide Pro items"
+msgstr "Pro öğelerini gizle"
+
+#: includes/class-smartusername-admin.php:669
+msgid "Did this save you time?"
+msgstr "Bu size zaman kazandırdı mı?"
+
+#: includes/class-smartusername-admin.php:670
+msgid "Leave a quick review"
+msgstr "Kısa bir yorum bırakın"
+
+#: includes/class-smartusername-admin.php:670
+msgid "(opens wordpress.org in a new tab)"
+msgstr "(wordpress.org yeni sekmede açılır)"
+
+#: includes/class-smartusername-admin.php:671
+msgid "Do not ask again"
+msgstr "Bir daha sorma"
+
+#. translators: %s: comma separated usernames.
+#: includes/class-smartusername-admin.php:730
+#, php-format
+msgid "%s is the first username bots try. Rename it."
+msgid_plural "%s are the first usernames bots try. Rename them."
+msgstr[0] "%s, botların denediği ilk kullanıcı adıdır. Yeniden adlandırın."
+msgstr[1] "%s, botların denediği ilk kullanıcı adlarıdır. Yeniden adlandırın."
+
+#: includes/class-smartusername-admin.php:735
+msgid "Visitors can still see your login names."
+msgstr "Ziyaretçiler giriş adlarınızı hâlâ görebiliyor."
+
+#. translators: %s: username.
+#: includes/class-smartusername-admin.php:744
+#: includes/class-smartusername-security.php:277
+#, php-format
+msgid "Rename %s"
+msgstr "%s adını değiştir"
+
+#: includes/class-smartusername-admin.php:750
+msgid "Fix exposure"
+msgstr "Açığı kapat"
+
+#: includes/class-smartusername-admin.php:760
+msgid "User"
+msgstr "Kullanıcı"
+
+#: includes/class-smartusername-admin.php:775
+#: includes/class-smartusername-self-service.php:206
+msgid "New username"
+msgstr "Yeni kullanıcı adı"
+
+#: includes/class-smartusername-admin.php:777
+#: includes/class-smartusername-self-service.php:208
+msgid "Current username"
+msgstr "Geçerli kullanıcı adı"
+
+#: includes/class-smartusername-admin.php:782
+#: includes/class-smartusername-self-service.php:213
+msgid "Letters, numbers, spaces and . - _ @"
+msgstr "Harfler, rakamlar, boşluk ve . - _ @"
+
+#: includes/class-smartusername-admin.php:787
+msgid "This is my own account. Sign me out after the change."
+msgstr "Bu benim kendi hesabım. Değişiklikten sonra oturumumu kapat."
+
+#: includes/class-smartusername-admin.php:791
+msgid "Options"
+msgstr "Seçenekler"
+
+#: includes/class-smartusername-admin.php:795
+msgid "Update the author URL"
+msgstr "Yazar URL'sini güncelle"
+
+#. translators: %s: current author slug.
+#: includes/class-smartusername-admin.php:800
+#, php-format
+msgid "Now %s. The old URL redirects."
+msgstr "Şimdi %s. Eski URL yönlendirilir."
+
+#: includes/class-smartusername-admin.php:811
+msgid "Block the old username"
+msgstr "Eski kullanıcı adını engelle"
+
+#: includes/class-smartusername-admin.php:812
+msgid "Logins with it are refused and counted as bots."
+msgstr "Bu adla yapılan girişler reddedilir ve bot olarak sayılır."
+
+#: includes/class-smartusername-admin.php:818
+msgid "Email the user their new username"
+msgstr "Kullanıcıya yeni kullanıcı adını e-postayla gönder"
+
+#: includes/class-smartusername-admin.php:825
+msgid "Posts, roles and password stay the same."
+msgstr "Yazılar, roller ve parola aynı kalır."
+
+#. translators: %d: number of places.
+#: includes/class-smartusername-admin.php:854
+#, php-format
+msgid "Login names are visible in %d place"
+msgid_plural "Login names are visible in %d places"
+msgstr[0] "Giriş adları %d yerde görünüyor"
+msgstr[1] "Giriş adları %d yerde görünüyor"
+
+#: includes/class-smartusername-admin.php:856
+msgid "Login names are hidden"
+msgstr "Giriş adları gizli"
+
+#. translators: 1: places hidden, 2: places checked.
+#: includes/class-smartusername-admin.php:861
+#: includes/class-smartusername-admin.php:867
+#, php-format
+msgid "%1$d of %2$d places hidden"
+msgstr "%2$d yerin %1$d tanesi gizli"
+
+#: includes/class-smartusername-admin.php:881
+msgid "Hide login names now"
+msgstr "Giriş adlarını şimdi gizle"
+
+#. translators: %s: number of attempts.
+#: includes/class-smartusername-admin.php:888
+#, php-format
+msgid "%s bot login with a blocked username in the last 30 days."
+msgid_plural "%s bot logins with a blocked username in the last 30 days."
+msgstr[0] "Son 30 günde engellenmiş bir kullanıcı adıyla %s bot girişi."
+msgstr[1] "Son 30 günde engellenmiş kullanıcı adlarıyla %s bot girişi."
+
+#: includes/class-smartusername-admin.php:899
+msgid "Visible:"
+msgstr "Görünür:"
+
+#: includes/class-smartusername-admin.php:899
+msgid "Hidden:"
+msgstr "Gizli:"
+
+#: includes/class-smartusername-admin.php:904
+msgid "Fix"
+msgstr "Düzelt"
+
+#: includes/class-smartusername-admin.php:909
+msgid "Edit name"
+msgstr "Adı düzenle"
+
+#: includes/class-smartusername-admin.php:926
+msgid "Hide login names from visitors"
+msgstr "Giriş adlarını ziyaretçilerden gizle"
+
+#: includes/class-smartusername-admin.php:927
+msgid ""
+"Closes the user list, author lookups, users sitemap and login hints. "
+"Recommended."
+msgstr ""
+"Kullanıcı listesini, yazar sorgularını, kullanıcı site haritasını ve giriş "
+"ipuçlarını kapatır. Önerilir."
+
+#: includes/class-smartusername-admin.php:933
+msgid "Turn off author pages"
+msgstr "Yazar sayfalarını kapat"
+
+#: includes/class-smartusername-admin.php:934
+msgid "For sites that do not need them. Author links go to the home page."
+msgstr ""
+"Bunlara ihtiyacı olmayan siteler için. Yazar bağlantıları ana sayfaya gider."
+
+#: includes/class-smartusername-admin.php:940
+msgid "Count bot logins"
+msgstr "Bot girişlerini say"
+
+#: includes/class-smartusername-admin.php:941
+msgid ""
+"Logins with admin or a blocked old name are refused and counted. No IP "
+"addresses are stored."
+msgstr ""
+"Kullanıcı adı admin ya da engellenmiş eski bir ad olan girişler reddedilir "
+"ve sayılır. IP adresleri saklanmaz."
+
+#: includes/class-smartusername-admin.php:945
+#: includes/class-smartusername-admin.php:1105
+msgid "Save"
+msgstr "Kaydet"
+
+#: includes/class-smartusername-admin.php:947
+msgid "Test from outside"
+msgstr "Dışarıdan test et"
+
+#: includes/class-smartusername-admin.php:947
+msgid ""
+"(opens the free Username Exposure Checker on digitalpritam.in in a new tab; "
+"nothing is sent until you click)"
+msgstr ""
+"(digitalpritam.in üzerindeki ücretsiz Kullanıcı Adı Açığı Denetleyicisi'ni "
+"yeni sekmede açar; siz tıklayana kadar hiçbir şey gönderilmez)"
+
+#: includes/class-smartusername-admin.php:964
+msgid "Recent renames"
+msgstr "Son yeniden adlandırmalar"
+
+#: includes/class-smartusername-admin.php:969
+msgid "Clear"
+msgstr "Temizle"
+
+#: includes/class-smartusername-admin.php:974
+msgid "No usernames have been changed yet."
+msgstr "Henüz hiçbir kullanıcı adı değiştirilmedi."
+
+#: includes/class-smartusername-admin.php:980
+msgid "Change"
+msgstr "Değişiklik"
+
+#: includes/class-smartusername-admin.php:981
+msgid "Author URL"
+msgstr "Yazar URL'si"
+
+#: includes/class-smartusername-admin.php:982
+msgid "By"
+msgstr "Yapan"
+
+#: includes/class-smartusername-admin.php:983
+msgid "Date"
+msgstr "Tarih"
+
+#: includes/class-smartusername-admin.php:1004
+msgid "Deleted user"
+msgstr "Silinmiş kullanıcı"
+
+#: includes/class-smartusername-admin.php:1006
+msgid "WP-CLI"
+msgstr "WP-CLI"
+
+#: includes/class-smartusername-admin.php:1008
+msgid "The user"
+msgstr "Kullanıcı"
+
+#: includes/class-smartusername-admin.php:1020
+msgid "Unchanged"
+msgstr "Değişmedi"
+
+#: includes/class-smartusername-admin.php:1024
+msgid "(email failed)"
+msgstr "(e-posta başarısız)"
+
+#. translators: %d: number of entries kept.
+#: includes/class-smartusername-admin.php:1036
+#, php-format
+msgid "Keeps the latest %d change, on this site only."
+msgid_plural "Keeps the latest %d changes, on this site only."
+msgstr[0] "Yalnızca bu sitede, son %d değişikliği saklar."
+msgstr[1] "Yalnızca bu sitede, son %d değişikliği saklar."
+
+#: includes/class-smartusername-admin.php:1058
+msgid ""
+"Part of SmartUsername Pro, a separate paid add-on for agencies and busy "
+"sites. This free plugin keeps every feature it has today."
+msgstr ""
+"SmartUsername Pro'nun bir parçasıdır; ajanslar ve yoğun siteler için ayrı, "
+"ücretli bir eklentidir. Bu ücretsiz eklenti bugün sahip olduğu her özelliği "
+"korur."
+
+#: includes/class-smartusername-admin.php:1059
+msgid "See Pro plans"
+msgstr "Pro planlarına bakın"
+
+#: includes/class-smartusername-admin.php:1059
+msgid "(opens smartusername.com in a new tab)"
+msgstr "(smartusername.com yeni sekmede açılır)"
+
+#: includes/class-smartusername-admin.php:1078
+msgid "Let users rename themselves"
+msgstr "Kullanıcılar kendilerini yeniden adlandırabilsin"
+
+#: includes/class-smartusername-admin.php:1084
+msgid "Allow it"
+msgstr "İzin ver"
+
+#: includes/class-smartusername-admin.php:1085
+msgid "Adds Profile > Change Username for the roles below. Off by default."
+msgstr ""
+"Aşağıdaki roller için Profil > Kullanıcı Adını Değiştir bölümünü ekler. "
+"Varsayılan olarak kapalıdır."
+
+#: includes/class-smartusername-admin.php:1089
+msgid "Roles"
+msgstr "Roller"
+
+#: includes/class-smartusername-admin.php:1100
+msgid "Days between changes"
+msgstr "Değişiklikler arası gün sayısı"
+
+#: includes/class-smartusername-admin.php:1102
+msgid "0 means no limit."
+msgstr "0 sınır yok demektir."
+
+#. translators: %s: user identifier.
+#: includes/class-smartusername-cli.php:41
+#, php-format
+msgid "User not found: %s"
+msgstr "Kullanıcı bulunamadı: %s"
+
+#. translators: 1: old author slug, 2: new author slug.
+#: includes/class-smartusername-cli.php:87
+#, php-format
+msgid "Author slug changed from %1$s to %2$s."
+msgstr "Yazar kısa adı %1$s iken %2$s olarak değiştirildi."
+
+#: includes/class-smartusername-cli.php:90
+msgid "The notification email could not be sent."
+msgstr "Bildirim e-postası gönderilemedi."
+
+#. translators: 1: old username, 2: new username.
+#: includes/class-smartusername-cli.php:93
+#, php-format
+msgid "Username changed from %1$s to %2$s."
+msgstr "Kullanıcı adı %1$s iken %2$s olarak değiştirildi."
+
+#. translators: %s: verdict.
+#: includes/class-smartusername-cli.php:159
+#, php-format
+msgid "Verdict: %s"
+msgstr "Sonuç: %s"
+
+#. translators: Do not translate USERNAME, OLD_USERNAME, NEW_USERNAME,
+#. SITENAME, LOGINURL, ADMIN_EMAIL: those are placeholders.
+#: includes/class-smartusername-notifier.php:32
+msgid ""
+"Hi ###USERNAME###,\n"
+"\n"
+"The username for your account on ###SITENAME### was changed by an administrator.\n"
+"\n"
+"Old username: ###OLD_USERNAME###\n"
+"New username: ###NEW_USERNAME###\n"
+"\n"
+"Your password has not changed. You can log in with the new username or with your email address:\n"
+"###LOGINURL###\n"
+"\n"
+"If you did not expect this change, please contact the site administrator at ###ADMIN_EMAIL###.\n"
+"\n"
+"Regards,\n"
+"###SITENAME###"
+msgstr ""
+"Merhaba ###USERNAME###,\n"
+"\n"
+"###SITENAME### sitesindeki hesabınızın kullanıcı adı bir yönetici tarafından değiştirildi.\n"
+"\n"
+"Eski kullanıcı adı: ###OLD_USERNAME###\n"
+"Yeni kullanıcı adı: ###NEW_USERNAME###\n"
+"\n"
+"Parolanız değişmedi. Yeni kullanıcı adınızla ya da e-posta adresinizle giriş yapabilirsiniz:\n"
+"###LOGINURL###\n"
+"\n"
+"Bu değişikliği beklemiyorsanız lütfen site yöneticisiyle ###ADMIN_EMAIL### adresinden iletişime geçin.\n"
+"\n"
+"Saygılarımızla,\n"
+"###SITENAME###"
+
+#. translators: %s: site title.
+#: includes/class-smartusername-notifier.php:59
+#, php-format
+msgid "[%s] Your username has been changed"
+msgstr "[%s] Kullanıcı adınız değiştirildi"
+
+#: includes/class-smartusername-privacy.php:67
+msgid "Sorry, you are not allowed to list users."
+msgstr "Üzgünüz, kullanıcıları listeleme yetkiniz yok."
+
+#. translators: %s: lost password URL.
+#: includes/class-smartusername-privacy.php:115
+#, php-format
+msgid ""
+"<strong>Error:</strong> The username, email address or password is "
+"incorrect. <a href=\"%s\">Lost your password?</a>"
+msgstr ""
+"<strong>Hata:</strong> Kullanıcı adı, e-posta adresi veya parola yanlış. <a "
+"href=\"%s\">Parolanızı mı unuttunuz?</a>"
+
+#: includes/class-smartusername-redirects.php:66
+msgid ""
+"Your username was changed. Please log in with your new username or your "
+"email address."
+msgstr ""
+"Kullanıcı adınız değiştirildi. Lütfen yeni kullanıcı adınızla ya da e-posta "
+"adresinizle giriş yapın."
+
+#: includes/class-smartusername-renamer.php:47
+msgid "You are not allowed to edit this user."
+msgstr "Bu kullanıcıyı düzenleme yetkiniz yok."
+
+#: includes/class-smartusername-renamer.php:50
+#: includes/class-smartusername-renamer.php:176
+msgid "Network super admin usernames cannot be changed with this tool."
+msgstr "Ağ süper yöneticisi kullanıcı adları bu araçla değiştirilemez."
+
+#: includes/class-smartusername-renamer.php:67
+msgid "Please enter a new username."
+msgstr "Lütfen yeni bir kullanıcı adı girin."
+
+#: includes/class-smartusername-renamer.php:70
+msgid ""
+"The new username has no valid characters. Use letters, numbers, spaces and ."
+" - _ @ only."
+msgstr ""
+"Yeni kullanıcı adında geçerli karakter yok. Yalnızca harf, rakam, boşluk ve "
+". - _ @ kullanın."
+
+#: includes/class-smartusername-renamer.php:73
+msgid ""
+"The new username contains characters WordPress does not allow. Use letters, "
+"numbers, spaces and . - _ @ only."
+msgstr ""
+"Yeni kullanıcı adı WordPress'in izin vermediği karakterler içeriyor. "
+"Yalnızca harf, rakam, boşluk ve . - _ @ kullanın."
+
+#. translators: %d: maximum username length.
+#: includes/class-smartusername-renamer.php:79
+#, php-format
+msgid "The new username is too long. It can have at most %d characters."
+msgstr "Yeni kullanıcı adı çok uzun. En fazla %d karakter olabilir."
+
+#: includes/class-smartusername-renamer.php:86
+msgid "Sorry, that username is not allowed."
+msgstr "Üzgünüz, bu kullanıcı adına izin verilmiyor."
+
+#: includes/class-smartusername-renamer.php:89
+msgid "The new username is the same as the current one."
+msgstr "Yeni kullanıcı adı mevcut olanla aynı."
+
+#: includes/class-smartusername-renamer.php:93
+msgid "Username already exists. Please choose a different username."
+msgstr "Kullanıcı adı zaten var. Lütfen farklı bir kullanıcı adı seçin."
+
+#: includes/class-smartusername-renamer.php:246
+msgid "The username could not be saved. Nothing was changed."
+msgstr "Kullanıcı adı kaydedilemedi. Hiçbir şey değişmedi."
+
+#: includes/class-smartusername-security.php:147
+msgid "REST API users list"
+msgstr "REST API kullanıcı listesi"
+
+#: includes/class-smartusername-security.php:149
+msgid "Closed to visitors."
+msgstr "Ziyaretçilere kapalı."
+
+#: includes/class-smartusername-security.php:149
+msgid "Anyone can read author slugs at /wp-json/wp/v2/users."
+msgstr ""
+"Herkes yazar kısa adlarını /wp-json/wp/v2/users adresinden okuyabilir."
+
+#: includes/class-smartusername-security.php:153
+msgid "Author lookups (?author=1)"
+msgstr "Yazar sorguları (?author=1)"
+
+#: includes/class-smartusername-security.php:155
+msgid "Lookups go to the home page."
+msgstr "Sorgular ana sayfaya gider."
+
+#: includes/class-smartusername-security.php:155
+msgid "Each lookup redirects to an author URL that shows the slug."
+msgstr "Her sorgu, kısa adı gösteren bir yazar URL'sine yönlendirilir."
+
+#: includes/class-smartusername-security.php:159
+msgid "Users sitemap"
+msgstr "Kullanıcı site haritası"
+
+#: includes/class-smartusername-security.php:161
+msgid "Not published."
+msgstr "Yayınlanmıyor."
+
+#: includes/class-smartusername-security.php:161
+msgid "wp-sitemap-users-1.xml lists every author URL."
+msgstr "wp-sitemap-users-1.xml her yazar URL'sini listeler."
+
+#: includes/class-smartusername-security.php:165
+msgid "Embeds (oEmbed author)"
+msgstr "Gömmeler (oEmbed yazarı)"
+
+#: includes/class-smartusername-security.php:167
+msgid "Author URL removed from embeds."
+msgstr "Yazar URL'si gömmelerden kaldırıldı."
+
+#: includes/class-smartusername-security.php:167
+msgid "Embed data includes the author URL."
+msgstr "Gömme verisi yazar URL'sini içeriyor."
+
+#: includes/class-smartusername-security.php:171
+msgid "Public slugs that are logins"
+msgstr "Giriş adı olan herkese açık kısa adlar"
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-security.php:175
+#, php-format
+msgid "%d author URL shows the login name."
+msgid_plural "%d author URLs show the login name."
+msgstr[0] "%d yazar URL'si giriş adını gösteriyor."
+msgstr[1] "%d yazar URL'si giriş adını gösteriyor."
+
+#: includes/class-smartusername-security.php:176
+msgid "Author URLs are public, but none is a login."
+msgstr "Yazar URL'leri herkese açık ama hiçbiri bir giriş adı değil."
+
+#: includes/class-smartusername-security.php:176
+msgid "Author archives are off."
+msgstr "Yazar arşivleri kapalı."
+
+#: includes/class-smartusername-security.php:181
+msgid "Login error messages"
+msgstr "Giriş hata mesajları"
+
+#: includes/class-smartusername-security.php:183
+msgid "One message for any wrong username or password."
+msgstr "Yanlış kullanıcı adı ya da parola için tek bir mesaj."
+
+#: includes/class-smartusername-security.php:183
+msgid "The login form confirms which usernames exist."
+msgstr "Giriş formu hangi kullanıcı adlarının var olduğunu doğruluyor."
+
+#: includes/class-smartusername-security.php:187
+msgid "Display names that are logins"
+msgstr "Giriş adı olan görünen adlar"
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-security.php:191
+#, php-format
+msgid "%d author shows the login as the public name on posts."
+msgid_plural "%d authors show the login as the public name on posts."
+msgstr[0] "%d yazar, yazılarda giriş adını herkese açık ad olarak gösteriyor."
+msgstr[1] "%d yazar, yazılarda giriş adını herkese açık ad olarak gösteriyor."
+
+#: includes/class-smartusername-security.php:192
+msgid "Bylines show real names."
+msgstr "Yazar satırlarında gerçek adlar görünüyor."
+
+#: includes/class-smartusername-security.php:197
+msgid "Usernames attacks guess first"
+msgstr "Saldırıların ilk tahmin ettiği kullanıcı adları"
+
+#: includes/class-smartusername-security.php:199
+msgid "None in use."
+msgstr "Hiçbiri kullanımda değil."
+
+#: includes/class-smartusername-security.php:256
+msgid "SmartUsername security check:"
+msgstr "SmartUsername güvenlik kontrolü:"
+
+#. translators: %s: comma separated usernames.
+#: includes/class-smartusername-security.php:261
+#, php-format
+msgid ""
+"This account uses a username that login attacks try first: %s. Renaming it "
+"means attackers have to guess the username as well as the password."
+msgid_plural ""
+"These accounts use usernames that login attacks try first: %s. Renaming them"
+" means attackers have to guess the username as well as the password."
+msgstr[0] ""
+"Bu hesap, giriş saldırılarının ilk denediği bir kullanıcı adını kullanıyor: "
+"%s. Adı değiştirirseniz saldırganlar parolanın yanı sıra kullanıcı adını da "
+"tahmin etmek zorunda kalır."
+msgstr[1] ""
+"Bu hesaplar, giriş saldırılarının ilk denediği kullanıcı adlarını "
+"kullanıyor: %s. Adlarını değiştirirseniz saldırganlar parolanın yanı sıra "
+"kullanıcı adını da tahmin etmek zorunda kalır."
+
+#: includes/class-smartusername-security.php:281
+msgid "Dismiss"
+msgstr "Kapat"
+
+#: includes/class-smartusername-self-service.php:87
+msgid "You are not allowed to change your username."
+msgstr "Kullanıcı adınızı değiştirme yetkiniz yok."
+
+#. translators: %s: date.
+#: includes/class-smartusername-self-service.php:94
+#: includes/class-smartusername-self-service.php:195
+#, php-format
+msgid "You changed your username recently. You can change it again on %s."
+msgstr ""
+"Kullanıcı adınızı yakın zamanda değiştirdiniz. Tekrar %s tarihinde "
+"değiştirebilirsiniz."
+
+#: includes/class-smartusername-self-service.php:130
+msgid "Tick the box to confirm that you will be signed out."
+msgstr "Oturumunuzun kapatılacağını onaylamak için kutuyu işaretleyin."
+
+#: includes/class-smartusername-self-service.php:179
+msgid "Pick a new username for your account."
+msgstr "Hesabınız için yeni bir kullanıcı adı seçin."
+
+#: includes/class-smartusername-self-service.php:219
+msgid ""
+"Sign me out after the change. I will log in with the new username or my "
+"email."
+msgstr ""
+"Değişiklikten sonra oturumumu kapat. Yeni kullanıcı adımla ya da e-postamla "
+"giriş yapacağım."
+
+#. translators: %d: number of days.
+#: includes/class-smartusername-self-service.php:223
+#, php-format
+msgid "Next change possible in %d day."
+msgid_plural "Next change possible in %d days."
+msgstr[0] "Bir sonraki değişiklik %d gün sonra yapılabilir."
+msgstr[1] "Bir sonraki değişiklik %d gün sonra yapılabilir."
+
+#: includes/class-smartusername-self-service.php:231
+msgid "Password, email and content stay the same."
+msgstr "Parola, e-posta ve içerik aynı kalır."
+
+#: includes/class-smartusername-self-service.php:255
+msgid "Username"
+msgstr "Kullanıcı adı"
+
+#: includes/class-smartusername-trap.php:138
+msgid "Login attacks caught"
+msgstr "Yakalanan giriş saldırıları"
+
+#: includes/class-smartusername-trap.php:164
+msgid "login attempts used a trap username in the last 30 days"
+msgstr "giriş denemesi son 30 günde tuzak kullanıcı adı kullandı"
+
+#: includes/class-smartusername-trap.php:167
+msgid "Attempts per day, last 30 days"
+msgstr "Günlük deneme sayısı, son 30 gün"
+
+#: includes/class-smartusername-trap.php:179
+msgid "Usernames bots tried"
+msgstr "Botların denediği kullanıcı adları"
+
+#: includes/class-smartusername-trap.php:186
+msgid ""
+"No attempts yet. Every login with a trap name such as admin is refused and "
+"counted here."
+msgstr ""
+"Henüz deneme yok. admin gibi bir tuzak adla yapılan her giriş reddedilir ve "
+"burada sayılır."
+
+#. translators: %s: total attempts since the trap was switched on.
+#: includes/class-smartusername-trap.php:192
+#, php-format
+msgid "All time: %s. No IP addresses are stored."
+msgstr "Tüm zamanlar: %s. IP adresleri saklanmaz."
+
+#: includes/class-smartusername-trap.php:196
+msgid "Exposure check"
+msgstr "Açık kontrolü"

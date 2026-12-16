@@ -1,0 +1,993 @@
+# Copyright (C) 2026 Pritam Sonone
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartUsername – Change Username & Admin Username Safely 1.5.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/smartusername\n"
+"POT-Creation-Date: 2026-10-29T18:12:55+00:00\n"
+"PO-Revision-Date: 2026-10-30 12:00+0530\n"
+"Last-Translator: Pritam Sonone <contact@digitalpritam.in>\n"
+"Language-Team: Korean\n"
+"Language: ko_KR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: smartusername\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: smartusername.php
+msgid "SmartUsername – Change Username & Admin Username Safely"
+msgstr "SmartUsername – Change Username & Admin Username Safely"
+
+#. Plugin URI of the plugin
+#: smartusername.php
+msgid "https://wordpress.org/plugins/smartusername/"
+msgstr "https://wordpress.org/plugins/smartusername/"
+
+#. Description of the plugin
+#: smartusername.php
+msgid ""
+"Change any WordPress username, including the admin username, and hide login "
+"names from attackers: rename any user, exposure check, login name "
+"protection, trap usernames, author slug redirects, self-service and WP-CLI."
+msgstr ""
+"관리자 사용자명을 포함한 모든 WordPress 사용자명을 변경하고, 로그인 이름을 공격자에게 숨깁니다. 사용자 이름 변경, 노출 점검,"
+" 로그인 이름 보호, 트랩 사용자명, 작성자 슬러그 리디렉션, 셀프 서비스, WP-CLI를 지원합니다."
+
+#. Author of the plugin
+#: smartusername.php
+msgid "Pritam Sonone"
+msgstr "Pritam Sonone"
+
+#. Author URI of the plugin
+#: smartusername.php
+msgid "https://profiles.wordpress.org/digitalpritam/"
+msgstr "https://profiles.wordpress.org/digitalpritam/"
+
+#: includes/class-smartusername-admin.php:61
+#: includes/class-smartusername-admin.php:62
+#: includes/class-smartusername-admin.php:594
+msgid "SmartUsername"
+msgstr "SmartUsername"
+
+#: includes/class-smartusername-admin.php:72
+#: includes/class-smartusername-admin.php:231
+#: includes/class-smartusername-self-service.php:110
+#: includes/class-smartusername-self-service.php:111
+#: includes/class-smartusername-self-service.php:178
+msgid "Change Username"
+msgstr "사용자명 변경"
+
+#: includes/class-smartusername-admin.php:77
+#: includes/class-smartusername-admin.php:79
+#: includes/class-smartusername-admin.php:218
+#: includes/class-smartusername-admin.php:449
+msgid "SmartUsername Pro"
+msgstr "SmartUsername Pro"
+
+#: includes/class-smartusername-admin.php:77
+#: includes/class-smartusername-admin.php:594
+msgid "Pro"
+msgstr "Pro"
+
+#: includes/class-smartusername-admin.php:77
+msgid "Active"
+msgstr "사용 중"
+
+#: includes/class-smartusername-admin.php:79
+#: includes/class-smartusername-admin.php:631
+msgid "Pro add-on"
+msgstr "Pro 애드온"
+
+#. translators: 1: number of characters typed, 2: maximum allowed.
+#: includes/class-smartusername-admin.php:144
+#, php-format
+msgid "%1$d / %2$d characters"
+msgstr "%1$d / %2$d자"
+
+#: includes/class-smartusername-admin.php:145
+msgid "Checking availability..."
+msgstr "사용 가능한지 확인하는 중..."
+
+#: includes/class-smartusername-admin.php:146
+msgid ""
+"Could not check right now. The name will be checked again when you save."
+msgstr "지금은 확인할 수 없습니다. 저장할 때 다시 확인합니다."
+
+#: includes/class-smartusername-admin.php:147
+msgid "Clear the rename log? This cannot be undone."
+msgstr "이름 변경 로그를 지울까요? 이 작업은 되돌릴 수 없습니다."
+
+#: includes/class-smartusername-admin.php:148
+msgid "Renaming..."
+msgstr "변경하는 중..."
+
+#: includes/class-smartusername-admin.php:149
+msgid "Saving..."
+msgstr "저장하는 중..."
+
+#. translators: %s: username.
+#: includes/class-smartusername-admin.php:167
+#, php-format
+msgid "Change username of %s"
+msgstr "%s의 사용자명 변경"
+
+#: includes/class-smartusername-admin.php:168
+#: includes/class-smartusername-admin.php:824
+#: includes/class-smartusername-self-service.php:230
+#: includes/class-smartusername-self-service.php:258
+#: includes/class-smartusername-self-service.php:260
+msgid "Change username"
+msgstr "사용자명 변경"
+
+#: includes/class-smartusername-admin.php:216
+#: includes/class-smartusername-admin.php:649
+msgid "Docs"
+msgstr "문서"
+
+#: includes/class-smartusername-admin.php:294
+#: includes/class-smartusername-admin.php:372
+#: includes/class-smartusername-admin.php:384
+#: includes/class-smartusername-renamer.php:44
+#: includes/class-smartusername-security.php:293
+msgid "You are not allowed to change usernames."
+msgstr "사용자명을 변경할 권한이 없습니다."
+
+#: includes/class-smartusername-admin.php:315
+#: includes/class-smartusername-admin.php:404
+msgid "That user does not exist."
+msgstr "해당 사용자가 존재하지 않습니다."
+
+#: includes/class-smartusername-admin.php:318
+msgid ""
+"You are renaming your own account. Tick the box to confirm that you will be "
+"signed out."
+msgstr "본인 계정의 이름을 변경하려고 합니다. 로그아웃된다는 점을 확인하려면 체크박스를 선택하세요."
+
+#. translators: %s: new username.
+#: includes/class-smartusername-admin.php:339
+#, php-format
+msgid "Your username is now %s."
+msgstr "사용자명이 이제 %s입니다."
+
+#. translators: 1: old username, 2: new username.
+#: includes/class-smartusername-admin.php:349
+#, php-format
+msgid "Username changed from %1$s to %2$s. Their open sessions were ended."
+msgstr "사용자명을 %1$s에서 %2$s(으)로 변경했습니다. 열려 있던 세션은 종료되었습니다."
+
+#. translators: %s: new author slug.
+#: includes/class-smartusername-admin.php:352
+#, php-format
+msgid "Author slug is now %s and the old author URL redirects to it."
+msgstr "작성자 슬러그가 이제 %s이며, 이전 작성자 URL은 새 URL로 리디렉션됩니다."
+
+#. translators: %s: old username.
+#: includes/class-smartusername-admin.php:356
+#, php-format
+msgid ""
+"%s is now a trap: logins with it are refused and counted on the Dashboard."
+msgstr "%s은(는) 이제 트랩입니다. 이 이름으로 하는 로그인은 거부되고 대시보드에 집계됩니다."
+
+#: includes/class-smartusername-admin.php:359
+msgid "An email with the new username was sent to them."
+msgstr "새 사용자명이 담긴 이메일을 보냈습니다."
+
+#: includes/class-smartusername-admin.php:361
+msgid ""
+"The notification email could not be sent, so please tell them yourself."
+msgstr "알림 이메일을 보내지 못했습니다. 직접 알려 주세요."
+
+#: includes/class-smartusername-admin.php:375
+msgid "Rename log cleared."
+msgstr "이름 변경 로그를 지웠습니다."
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-admin.php:390
+#, php-format
+msgid "%d author URL no longer shows a login name."
+msgid_plural "%d author URLs no longer show a login name."
+msgstr[0] "%d개의 작성자 URL에 더 이상 로그인 이름이 표시되지 않습니다."
+
+#. translators: %s: username.
+#: includes/class-smartusername-admin.php:432
+#: includes/class-smartusername-cli.php:116
+#, php-format
+msgid "%s is available."
+msgstr "%s은(는) 사용할 수 있습니다."
+
+#. translators: %s: author slug.
+#: includes/class-smartusername-admin.php:434
+#, php-format
+msgid "New slug: %s"
+msgstr "새 슬러그: %s"
+
+#: includes/class-smartusername-admin.php:445
+#: includes/class-smartusername-admin.php:907
+msgid "Rename"
+msgstr "이름 변경"
+
+#: includes/class-smartusername-admin.php:446
+#: includes/class-smartusername-admin.php:563
+#: includes/class-smartusername-admin.php:920
+msgid "Protection"
+msgstr "보호"
+
+#: includes/class-smartusername-admin.php:447
+msgid "History"
+msgstr "기록"
+
+#: includes/class-smartusername-admin.php:448
+msgid "Settings"
+msgstr "설정"
+
+#: includes/class-smartusername-admin.php:460
+msgid ""
+"Pick a user, type the new name, done. Posts, roles and password stay the "
+"same."
+msgstr "사용자를 고르고 새 이름을 입력하면 끝입니다. 글, 역할, 비밀번호는 그대로 유지됩니다."
+
+#: includes/class-smartusername-admin.php:461
+msgid "Where visitors can see login names, and the switches that hide them."
+msgstr "방문자에게 로그인 이름이 보이는 위치와, 이를 숨기는 스위치입니다."
+
+#: includes/class-smartusername-admin.php:462
+msgid "Every username change on this site."
+msgstr "이 사이트에서 이루어진 모든 사용자명 변경 내역입니다."
+
+#: includes/class-smartusername-admin.php:463
+msgid "Let chosen roles change their own username."
+msgstr "선택한 역할이 자신의 사용자명을 변경할 수 있게 합니다."
+
+#: includes/class-smartusername-admin.php:464
+msgid "An optional add-on. Everything in the free plugin stays free."
+msgstr "선택 사항인 애드온입니다. 무료 플러그인의 모든 기능은 계속 무료입니다."
+
+#: includes/class-smartusername-admin.php:475
+msgid "Bulk rename"
+msgstr "일괄 변경"
+
+#: includes/class-smartusername-admin.php:475
+msgid "Rename many users from a CSV, with a preview before anything changes."
+msgstr "CSV로 여러 사용자의 이름을 변경하고, 적용 전에 미리 볼 수 있습니다."
+
+#: includes/class-smartusername-admin.php:476
+msgid "Undo"
+msgstr "실행 취소"
+
+#: includes/class-smartusername-admin.php:476
+msgid "Reverse any rename in one click, with full searchable history."
+msgstr "클릭 한 번으로 이름 변경을 되돌리고, 검색 가능한 전체 기록을 확인합니다."
+
+#: includes/class-smartusername-admin.php:477
+msgid "Monitor"
+msgstr "모니터링"
+
+#: includes/class-smartusername-admin.php:477
+msgid ""
+"Your site is checked from outside every week and after updates, with email "
+"alerts."
+msgstr "매주, 그리고 업데이트 후에 외부에서 사이트를 점검하고 이메일로 알려 드립니다."
+
+#: includes/class-smartusername-admin.php:478
+msgid "Lockout"
+msgstr "잠금"
+
+#: includes/class-smartusername-admin.php:478
+msgid "Block addresses that keep trying trap usernames."
+msgstr "트랩 사용자명을 계속 시도하는 주소를 차단합니다."
+
+#: includes/class-smartusername-admin.php:479
+msgid "Reports"
+msgstr "보고서"
+
+#: includes/class-smartusername-admin.php:479
+msgid "A monthly attack report by email, and a PDF for clients."
+msgstr "월간 공격 보고서를 이메일로 보내 드리며, 고객용 PDF도 제공합니다."
+
+#: includes/class-smartusername-admin.php:480
+msgid "White label"
+msgstr "화이트 라벨"
+
+#: includes/class-smartusername-admin.php:480
+msgid "Your agency brand on client sites."
+msgstr "고객 사이트에 에이전시 브랜드를 표시합니다."
+
+#: includes/class-smartusername-admin.php:551
+msgid "Renaming"
+msgstr "이름 변경"
+
+#: includes/class-smartusername-admin.php:553
+msgid ""
+"Posts, comments, roles and passwords stay the same. Only the login name "
+"changes."
+msgstr "글, 댓글, 역할, 비밀번호는 그대로 유지됩니다. 로그인 이름만 바뀝니다."
+
+#: includes/class-smartusername-admin.php:554
+msgid ""
+"The user is signed out everywhere and logs in again with the new name. "
+"Logging in with the email address always works."
+msgstr "사용자는 모든 기기에서 로그아웃되며, 새 이름으로 다시 로그인합니다. 이메일 주소로는 언제든 로그인할 수 있습니다."
+
+#: includes/class-smartusername-admin.php:555
+msgid ""
+"The author URL has its own slug. Update it only if you want the new name in "
+"public URLs; the old URL redirects with a 301."
+msgstr ""
+"작성자 URL에는 별도의 슬러그가 있습니다. 새 이름을 공개 URL에 반영하려는 경우에만 업데이트하세요. 이전 URL은 301로 "
+"리디렉션됩니다."
+
+#: includes/class-smartusername-admin.php:556
+msgid ""
+"The display name is not changed. Edit it on the user profile if needed."
+msgstr "표시 이름은 변경되지 않습니다. 필요하면 사용자 프로필에서 수정하세요."
+
+#: includes/class-smartusername-admin.php:564
+msgid ""
+"Hiding login names closes the REST API users list to visitors, sends "
+"?author=1 lookups to the home page, drops the users sitemap, removes the "
+"author URL from embeds and shows one login error for any wrong username or "
+"password. Logged-in authors and editors keep the block editor tools."
+msgstr ""
+"로그인 이름을 숨기면 방문자에게 REST API 사용자 목록이 닫히고, ?author=1 조회는 홈페이지로 이동하며, 사용자 사이트맵이 "
+"제거되고, 임베드에서 작성자 URL이 빠지며, 사용자명이나 비밀번호가 틀리면 항상 같은 로그인 오류가 표시됩니다. 로그인한 작성자와 "
+"편집자는 블록 에디터 도구를 그대로 사용할 수 있습니다."
+
+#: includes/class-smartusername-admin.php:565
+msgid ""
+"Trap usernames are names nobody uses, like admin, plus old names you kept. "
+"Every login with one is refused and counted. No IP addresses are stored."
+msgstr ""
+"트랩 사용자명은 admin처럼 아무도 쓰지 않는 이름과, 남겨 둔 이전 이름입니다. 이 이름으로 하는 모든 로그인은 거부되고 집계됩니다."
+" IP 주소는 저장하지 않습니다."
+
+#: includes/class-smartusername-admin.php:568
+msgid "Documentation"
+msgstr "문서"
+
+#: includes/class-smartusername-admin.php:594
+msgid "Free"
+msgstr "무료"
+
+#: includes/class-smartusername-admin.php:595
+msgid "Rename any user safely and keep login names private."
+msgstr "모든 사용자의 이름을 안전하게 변경하고 로그인 이름을 비공개로 유지하세요."
+
+#. translators: %d: number of places where login names show.
+#: includes/class-smartusername-admin.php:603
+#, php-format
+msgid "Exposed in %d place"
+msgid_plural "Exposed in %d places"
+msgstr[0] "%d곳에서 노출됨"
+
+#: includes/class-smartusername-admin.php:605
+msgid "Login names hidden"
+msgstr "로그인 이름 숨김"
+
+#: includes/class-smartusername-admin.php:618
+msgid "SmartUsername sections"
+msgstr "SmartUsername 섹션"
+
+#: includes/class-smartusername-admin.php:624
+msgid "issues"
+msgstr "건의 문제"
+
+#: includes/class-smartusername-admin.php:643
+msgid "(Pro add-on)"
+msgstr "(Pro 애드온)"
+
+#: includes/class-smartusername-admin.php:649
+msgid "(opens in a new tab)"
+msgstr "(새 탭에서 열림)"
+
+#: includes/class-smartusername-admin.php:651
+msgid "Hide Pro items"
+msgstr "Pro 항목 숨기기"
+
+#: includes/class-smartusername-admin.php:669
+msgid "Did this save you time?"
+msgstr "도움이 되셨나요?"
+
+#: includes/class-smartusername-admin.php:670
+msgid "Leave a quick review"
+msgstr "간단한 리뷰 남기기"
+
+#: includes/class-smartusername-admin.php:670
+msgid "(opens wordpress.org in a new tab)"
+msgstr "(wordpress.org가 새 탭에서 열림)"
+
+#: includes/class-smartusername-admin.php:671
+msgid "Do not ask again"
+msgstr "다시 묻지 않기"
+
+#. translators: %s: comma separated usernames.
+#: includes/class-smartusername-admin.php:730
+#, php-format
+msgid "%s is the first username bots try. Rename it."
+msgid_plural "%s are the first usernames bots try. Rename them."
+msgstr[0] "%s은(는) 봇이 가장 먼저 시도하는 사용자명입니다. 이름을 변경하세요."
+
+#: includes/class-smartusername-admin.php:735
+msgid "Visitors can still see your login names."
+msgstr "방문자에게 아직 로그인 이름이 보입니다."
+
+#. translators: %s: username.
+#: includes/class-smartusername-admin.php:744
+#: includes/class-smartusername-security.php:277
+#, php-format
+msgid "Rename %s"
+msgstr "%s 이름 변경"
+
+#: includes/class-smartusername-admin.php:750
+msgid "Fix exposure"
+msgstr "노출 해결"
+
+#: includes/class-smartusername-admin.php:760
+msgid "User"
+msgstr "사용자"
+
+#: includes/class-smartusername-admin.php:775
+#: includes/class-smartusername-self-service.php:206
+msgid "New username"
+msgstr "새 사용자명"
+
+#: includes/class-smartusername-admin.php:777
+#: includes/class-smartusername-self-service.php:208
+msgid "Current username"
+msgstr "현재 사용자명"
+
+#: includes/class-smartusername-admin.php:782
+#: includes/class-smartusername-self-service.php:213
+msgid "Letters, numbers, spaces and . - _ @"
+msgstr "문자, 숫자, 공백, 그리고 . - _ @ 를 사용할 수 있습니다"
+
+#: includes/class-smartusername-admin.php:787
+msgid "This is my own account. Sign me out after the change."
+msgstr "제 계정입니다. 변경 후 로그아웃해 주세요."
+
+#: includes/class-smartusername-admin.php:791
+msgid "Options"
+msgstr "옵션"
+
+#: includes/class-smartusername-admin.php:795
+msgid "Update the author URL"
+msgstr "작성자 URL 업데이트"
+
+#. translators: %s: current author slug.
+#: includes/class-smartusername-admin.php:800
+#, php-format
+msgid "Now %s. The old URL redirects."
+msgstr "이제 %s입니다. 이전 URL은 리디렉션됩니다."
+
+#: includes/class-smartusername-admin.php:811
+msgid "Block the old username"
+msgstr "이전 사용자명 차단"
+
+#: includes/class-smartusername-admin.php:812
+msgid "Logins with it are refused and counted as bots."
+msgstr "이 이름으로 하는 로그인은 거부되며 봇으로 집계됩니다."
+
+#: includes/class-smartusername-admin.php:818
+msgid "Email the user their new username"
+msgstr "사용자에게 새 사용자명을 이메일로 알리기"
+
+#: includes/class-smartusername-admin.php:825
+msgid "Posts, roles and password stay the same."
+msgstr "글, 역할, 비밀번호는 그대로 유지됩니다."
+
+#. translators: %d: number of places.
+#: includes/class-smartusername-admin.php:854
+#, php-format
+msgid "Login names are visible in %d place"
+msgid_plural "Login names are visible in %d places"
+msgstr[0] "%d곳에서 로그인 이름이 보입니다"
+
+#: includes/class-smartusername-admin.php:856
+msgid "Login names are hidden"
+msgstr "로그인 이름이 숨겨져 있습니다"
+
+#. translators: 1: places hidden, 2: places checked.
+#: includes/class-smartusername-admin.php:861
+#: includes/class-smartusername-admin.php:867
+#, php-format
+msgid "%1$d of %2$d places hidden"
+msgstr "%2$d곳 중 %1$d곳 숨김"
+
+#: includes/class-smartusername-admin.php:881
+msgid "Hide login names now"
+msgstr "지금 로그인 이름 숨기기"
+
+#. translators: %s: number of attempts.
+#: includes/class-smartusername-admin.php:888
+#, php-format
+msgid "%s bot login with a blocked username in the last 30 days."
+msgid_plural "%s bot logins with a blocked username in the last 30 days."
+msgstr[0] "지난 30일 동안 차단된 사용자명으로 시도한 봇 로그인이 %s건 있었습니다."
+
+#: includes/class-smartusername-admin.php:899
+msgid "Visible:"
+msgstr "보이는 곳:"
+
+#: includes/class-smartusername-admin.php:899
+msgid "Hidden:"
+msgstr "숨긴 곳:"
+
+#: includes/class-smartusername-admin.php:904
+msgid "Fix"
+msgstr "해결"
+
+#: includes/class-smartusername-admin.php:909
+msgid "Edit name"
+msgstr "이름 편집"
+
+#: includes/class-smartusername-admin.php:926
+msgid "Hide login names from visitors"
+msgstr "방문자에게 로그인 이름 숨기기"
+
+#: includes/class-smartusername-admin.php:927
+msgid ""
+"Closes the user list, author lookups, users sitemap and login hints. "
+"Recommended."
+msgstr "사용자 목록, 작성자 조회, 사용자 사이트맵, 로그인 힌트를 닫습니다. 권장합니다."
+
+#: includes/class-smartusername-admin.php:933
+msgid "Turn off author pages"
+msgstr "작성자 페이지 끄기"
+
+#: includes/class-smartusername-admin.php:934
+msgid "For sites that do not need them. Author links go to the home page."
+msgstr "필요하지 않은 사이트용입니다. 작성자 링크는 홈페이지로 이동합니다."
+
+#: includes/class-smartusername-admin.php:940
+msgid "Count bot logins"
+msgstr "봇 로그인 집계"
+
+#: includes/class-smartusername-admin.php:941
+msgid ""
+"Logins with admin or a blocked old name are refused and counted. No IP "
+"addresses are stored."
+msgstr "admin이나 차단된 이전 이름으로 하는 로그인은 거부되고 집계됩니다. IP 주소는 저장하지 않습니다."
+
+#: includes/class-smartusername-admin.php:945
+#: includes/class-smartusername-admin.php:1105
+msgid "Save"
+msgstr "저장"
+
+#: includes/class-smartusername-admin.php:947
+msgid "Test from outside"
+msgstr "외부에서 테스트"
+
+#: includes/class-smartusername-admin.php:947
+msgid ""
+"(opens the free Username Exposure Checker on digitalpritam.in in a new tab; "
+"nothing is sent until you click)"
+msgstr ""
+"(digitalpritam.in의 무료 사용자명 노출 점검기를 새 탭에서 엽니다. 클릭하기 전에는 아무것도 전송되지 않습니다)"
+
+#: includes/class-smartusername-admin.php:964
+msgid "Recent renames"
+msgstr "최근 이름 변경"
+
+#: includes/class-smartusername-admin.php:969
+msgid "Clear"
+msgstr "지우기"
+
+#: includes/class-smartusername-admin.php:974
+msgid "No usernames have been changed yet."
+msgstr "아직 변경된 사용자명이 없습니다."
+
+#: includes/class-smartusername-admin.php:980
+msgid "Change"
+msgstr "변경"
+
+#: includes/class-smartusername-admin.php:981
+msgid "Author URL"
+msgstr "작성자 URL"
+
+#: includes/class-smartusername-admin.php:982
+msgid "By"
+msgstr "변경한 사람"
+
+#: includes/class-smartusername-admin.php:983
+msgid "Date"
+msgstr "날짜"
+
+#: includes/class-smartusername-admin.php:1004
+msgid "Deleted user"
+msgstr "삭제된 사용자"
+
+#: includes/class-smartusername-admin.php:1006
+msgid "WP-CLI"
+msgstr "WP-CLI"
+
+#: includes/class-smartusername-admin.php:1008
+msgid "The user"
+msgstr "사용자"
+
+#: includes/class-smartusername-admin.php:1020
+msgid "Unchanged"
+msgstr "변경 없음"
+
+#: includes/class-smartusername-admin.php:1024
+msgid "(email failed)"
+msgstr "(이메일 실패)"
+
+#. translators: %d: number of entries kept.
+#: includes/class-smartusername-admin.php:1036
+#, php-format
+msgid "Keeps the latest %d change, on this site only."
+msgid_plural "Keeps the latest %d changes, on this site only."
+msgstr[0] "이 사이트에서만 최근 %d건의 변경을 보관합니다."
+
+#: includes/class-smartusername-admin.php:1058
+msgid ""
+"Part of SmartUsername Pro, a separate paid add-on for agencies and busy "
+"sites. This free plugin keeps every feature it has today."
+msgstr ""
+"SmartUsername Pro의 일부입니다. 에이전시와 바쁜 사이트를 위한 별도의 유료 애드온입니다. 이 무료 플러그인은 지금 있는 "
+"모든 기능을 그대로 유지합니다."
+
+#: includes/class-smartusername-admin.php:1059
+msgid "See Pro plans"
+msgstr "Pro 요금제 보기"
+
+#: includes/class-smartusername-admin.php:1059
+msgid "(opens smartusername.com in a new tab)"
+msgstr "(smartusername.com이 새 탭에서 열림)"
+
+#: includes/class-smartusername-admin.php:1078
+msgid "Let users rename themselves"
+msgstr "사용자가 직접 이름을 변경하도록 허용"
+
+#: includes/class-smartusername-admin.php:1084
+msgid "Allow it"
+msgstr "허용"
+
+#: includes/class-smartusername-admin.php:1085
+msgid "Adds Profile > Change Username for the roles below. Off by default."
+msgstr "아래 역할에 프로필 > 사용자명 변경 메뉴를 추가합니다. 기본값은 꺼짐입니다."
+
+#: includes/class-smartusername-admin.php:1089
+msgid "Roles"
+msgstr "역할"
+
+#: includes/class-smartusername-admin.php:1100
+msgid "Days between changes"
+msgstr "변경 간격(일)"
+
+#: includes/class-smartusername-admin.php:1102
+msgid "0 means no limit."
+msgstr "0은 제한 없음을 뜻합니다."
+
+#. translators: %s: user identifier.
+#: includes/class-smartusername-cli.php:41
+#, php-format
+msgid "User not found: %s"
+msgstr "사용자를 찾을 수 없습니다: %s"
+
+#. translators: 1: old author slug, 2: new author slug.
+#: includes/class-smartusername-cli.php:87
+#, php-format
+msgid "Author slug changed from %1$s to %2$s."
+msgstr "작성자 슬러그를 %1$s에서 %2$s(으)로 변경했습니다."
+
+#: includes/class-smartusername-cli.php:90
+msgid "The notification email could not be sent."
+msgstr "알림 이메일을 보내지 못했습니다."
+
+#. translators: 1: old username, 2: new username.
+#: includes/class-smartusername-cli.php:93
+#, php-format
+msgid "Username changed from %1$s to %2$s."
+msgstr "사용자명을 %1$s에서 %2$s(으)로 변경했습니다."
+
+#. translators: %s: verdict.
+#: includes/class-smartusername-cli.php:159
+#, php-format
+msgid "Verdict: %s"
+msgstr "판정: %s"
+
+#. translators: Do not translate USERNAME, OLD_USERNAME, NEW_USERNAME,
+#. SITENAME, LOGINURL, ADMIN_EMAIL: those are placeholders.
+#: includes/class-smartusername-notifier.php:32
+msgid ""
+"Hi ###USERNAME###,\n"
+"\n"
+"The username for your account on ###SITENAME### was changed by an administrator.\n"
+"\n"
+"Old username: ###OLD_USERNAME###\n"
+"New username: ###NEW_USERNAME###\n"
+"\n"
+"Your password has not changed. You can log in with the new username or with your email address:\n"
+"###LOGINURL###\n"
+"\n"
+"If you did not expect this change, please contact the site administrator at ###ADMIN_EMAIL###.\n"
+"\n"
+"Regards,\n"
+"###SITENAME###"
+msgstr ""
+"###USERNAME###님, 안녕하세요.\n"
+"\n"
+"###SITENAME### 계정의 사용자명이 관리자에 의해 변경되었습니다.\n"
+"\n"
+"이전 사용자명: ###OLD_USERNAME###\n"
+"새 사용자명: ###NEW_USERNAME###\n"
+"\n"
+"비밀번호는 변경되지 않았습니다. 새 사용자명 또는 이메일 주소로 로그인할 수 있습니다.\n"
+"###LOGINURL###\n"
+"\n"
+"변경하신 적이 없다면 사이트 관리자(###ADMIN_EMAIL###)에게 문의해 주세요.\n"
+"\n"
+"감사합니다.\n"
+"###SITENAME###"
+
+#. translators: %s: site title.
+#: includes/class-smartusername-notifier.php:59
+#, php-format
+msgid "[%s] Your username has been changed"
+msgstr "[%s] 사용자명이 변경되었습니다"
+
+#: includes/class-smartusername-privacy.php:67
+msgid "Sorry, you are not allowed to list users."
+msgstr "죄송합니다. 사용자 목록을 볼 권한이 없습니다."
+
+#. translators: %s: lost password URL.
+#: includes/class-smartusername-privacy.php:115
+#, php-format
+msgid ""
+"<strong>Error:</strong> The username, email address or password is "
+"incorrect. <a href=\"%s\">Lost your password?</a>"
+msgstr ""
+"<strong>오류:</strong> 사용자명, 이메일 주소 또는 비밀번호가 올바르지 않습니다. <a href=\"%s\">비밀번호를 "
+"잊으셨나요?</a>"
+
+#: includes/class-smartusername-redirects.php:66
+msgid ""
+"Your username was changed. Please log in with your new username or your "
+"email address."
+msgstr "사용자명이 변경되었습니다. 새 사용자명 또는 이메일 주소로 로그인해 주세요."
+
+#: includes/class-smartusername-renamer.php:47
+msgid "You are not allowed to edit this user."
+msgstr "이 사용자를 편집할 권한이 없습니다."
+
+#: includes/class-smartusername-renamer.php:50
+#: includes/class-smartusername-renamer.php:176
+msgid "Network super admin usernames cannot be changed with this tool."
+msgstr "네트워크 최고 관리자의 사용자명은 이 도구로 변경할 수 없습니다."
+
+#: includes/class-smartusername-renamer.php:67
+msgid "Please enter a new username."
+msgstr "새 사용자명을 입력해 주세요."
+
+#: includes/class-smartusername-renamer.php:70
+msgid ""
+"The new username has no valid characters. Use letters, numbers, spaces and ."
+" - _ @ only."
+msgstr "새 사용자명에 올바른 문자가 없습니다. 문자, 숫자, 공백, 그리고 . - _ @ 만 사용하세요."
+
+#: includes/class-smartusername-renamer.php:73
+msgid ""
+"The new username contains characters WordPress does not allow. Use letters, "
+"numbers, spaces and . - _ @ only."
+msgstr ""
+"새 사용자명에 WordPress에서 허용하지 않는 문자가 있습니다. 문자, 숫자, 공백, 그리고 . - _ @ 만 사용하세요."
+
+#. translators: %d: maximum username length.
+#: includes/class-smartusername-renamer.php:79
+#, php-format
+msgid "The new username is too long. It can have at most %d characters."
+msgstr "새 사용자명이 너무 깁니다. 최대 %d자까지 사용할 수 있습니다."
+
+#: includes/class-smartusername-renamer.php:86
+msgid "Sorry, that username is not allowed."
+msgstr "죄송합니다. 해당 사용자명은 사용할 수 없습니다."
+
+#: includes/class-smartusername-renamer.php:89
+msgid "The new username is the same as the current one."
+msgstr "새 사용자명이 현재 사용자명과 같습니다."
+
+#: includes/class-smartusername-renamer.php:93
+msgid "Username already exists. Please choose a different username."
+msgstr "이미 존재하는 사용자명입니다. 다른 사용자명을 선택해 주세요."
+
+#: includes/class-smartusername-renamer.php:246
+msgid "The username could not be saved. Nothing was changed."
+msgstr "사용자명을 저장하지 못했습니다. 변경된 내용은 없습니다."
+
+#: includes/class-smartusername-security.php:147
+msgid "REST API users list"
+msgstr "REST API 사용자 목록"
+
+#: includes/class-smartusername-security.php:149
+msgid "Closed to visitors."
+msgstr "방문자에게 닫혀 있습니다."
+
+#: includes/class-smartusername-security.php:149
+msgid "Anyone can read author slugs at /wp-json/wp/v2/users."
+msgstr "/wp-json/wp/v2/users 에서 누구나 작성자 슬러그를 읽을 수 있습니다."
+
+#: includes/class-smartusername-security.php:153
+msgid "Author lookups (?author=1)"
+msgstr "작성자 조회 (?author=1)"
+
+#: includes/class-smartusername-security.php:155
+msgid "Lookups go to the home page."
+msgstr "조회하면 홈페이지로 이동합니다."
+
+#: includes/class-smartusername-security.php:155
+msgid "Each lookup redirects to an author URL that shows the slug."
+msgstr "조회할 때마다 슬러그가 보이는 작성자 URL로 리디렉션됩니다."
+
+#: includes/class-smartusername-security.php:159
+msgid "Users sitemap"
+msgstr "사용자 사이트맵"
+
+#: includes/class-smartusername-security.php:161
+msgid "Not published."
+msgstr "게시되지 않습니다."
+
+#: includes/class-smartusername-security.php:161
+msgid "wp-sitemap-users-1.xml lists every author URL."
+msgstr "wp-sitemap-users-1.xml 에 모든 작성자 URL이 나열됩니다."
+
+#: includes/class-smartusername-security.php:165
+msgid "Embeds (oEmbed author)"
+msgstr "임베드 (oEmbed 작성자)"
+
+#: includes/class-smartusername-security.php:167
+msgid "Author URL removed from embeds."
+msgstr "임베드에서 작성자 URL을 제거했습니다."
+
+#: includes/class-smartusername-security.php:167
+msgid "Embed data includes the author URL."
+msgstr "임베드 데이터에 작성자 URL이 포함되어 있습니다."
+
+#: includes/class-smartusername-security.php:171
+msgid "Public slugs that are logins"
+msgstr "로그인 이름과 같은 공개 슬러그"
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-security.php:175
+#, php-format
+msgid "%d author URL shows the login name."
+msgid_plural "%d author URLs show the login name."
+msgstr[0] "%d개의 작성자 URL에 로그인 이름이 표시됩니다."
+
+#: includes/class-smartusername-security.php:176
+msgid "Author URLs are public, but none is a login."
+msgstr "작성자 URL은 공개되어 있지만, 로그인 이름인 것은 없습니다."
+
+#: includes/class-smartusername-security.php:176
+msgid "Author archives are off."
+msgstr "작성자 아카이브가 꺼져 있습니다."
+
+#: includes/class-smartusername-security.php:181
+msgid "Login error messages"
+msgstr "로그인 오류 메시지"
+
+#: includes/class-smartusername-security.php:183
+msgid "One message for any wrong username or password."
+msgstr "사용자명이나 비밀번호가 틀리면 항상 같은 메시지를 표시합니다."
+
+#: includes/class-smartusername-security.php:183
+msgid "The login form confirms which usernames exist."
+msgstr "로그인 양식에서 존재하는 사용자명이 확인됩니다."
+
+#: includes/class-smartusername-security.php:187
+msgid "Display names that are logins"
+msgstr "로그인 이름과 같은 표시 이름"
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-security.php:191
+#, php-format
+msgid "%d author shows the login as the public name on posts."
+msgid_plural "%d authors show the login as the public name on posts."
+msgstr[0] "%d명의 작성자가 글에서 로그인 이름을 공개 이름으로 표시합니다."
+
+#: includes/class-smartusername-security.php:192
+msgid "Bylines show real names."
+msgstr "작성자 표기에 실명이 표시됩니다."
+
+#: includes/class-smartusername-security.php:197
+msgid "Usernames attacks guess first"
+msgstr "공격자가 가장 먼저 추측하는 사용자명"
+
+#: includes/class-smartusername-security.php:199
+msgid "None in use."
+msgstr "사용 중인 것이 없습니다."
+
+#: includes/class-smartusername-security.php:256
+msgid "SmartUsername security check:"
+msgstr "SmartUsername 보안 점검:"
+
+#. translators: %s: comma separated usernames.
+#: includes/class-smartusername-security.php:261
+#, php-format
+msgid ""
+"This account uses a username that login attacks try first: %s. Renaming it "
+"means attackers have to guess the username as well as the password."
+msgid_plural ""
+"These accounts use usernames that login attacks try first: %s. Renaming them"
+" means attackers have to guess the username as well as the password."
+msgstr[0] ""
+"이 계정은 로그인 공격이 가장 먼저 시도하는 사용자명(%s)을 사용합니다. 이름을 변경하면 공격자는 비밀번호뿐 아니라 사용자명도 추측해야"
+" 합니다."
+
+#: includes/class-smartusername-security.php:281
+msgid "Dismiss"
+msgstr "닫기"
+
+#: includes/class-smartusername-self-service.php:87
+msgid "You are not allowed to change your username."
+msgstr "자신의 사용자명을 변경할 권한이 없습니다."
+
+#. translators: %s: date.
+#: includes/class-smartusername-self-service.php:94
+#: includes/class-smartusername-self-service.php:195
+#, php-format
+msgid "You changed your username recently. You can change it again on %s."
+msgstr "최근에 사용자명을 변경했습니다. %s에 다시 변경할 수 있습니다."
+
+#: includes/class-smartusername-self-service.php:130
+msgid "Tick the box to confirm that you will be signed out."
+msgstr "로그아웃된다는 점을 확인하려면 체크박스를 선택하세요."
+
+#: includes/class-smartusername-self-service.php:179
+msgid "Pick a new username for your account."
+msgstr "계정의 새 사용자명을 입력하세요."
+
+#: includes/class-smartusername-self-service.php:219
+msgid ""
+"Sign me out after the change. I will log in with the new username or my "
+"email."
+msgstr "변경 후 로그아웃해 주세요. 새 사용자명 또는 이메일로 로그인하겠습니다."
+
+#. translators: %d: number of days.
+#: includes/class-smartusername-self-service.php:223
+#, php-format
+msgid "Next change possible in %d day."
+msgid_plural "Next change possible in %d days."
+msgstr[0] "다음 변경은 %d일 후에 가능합니다."
+
+#: includes/class-smartusername-self-service.php:231
+msgid "Password, email and content stay the same."
+msgstr "비밀번호, 이메일, 콘텐츠는 그대로 유지됩니다."
+
+#: includes/class-smartusername-self-service.php:255
+msgid "Username"
+msgstr "사용자명"
+
+#: includes/class-smartusername-trap.php:138
+msgid "Login attacks caught"
+msgstr "차단한 로그인 공격"
+
+#: includes/class-smartusername-trap.php:164
+msgid "login attempts used a trap username in the last 30 days"
+msgstr "건의 로그인 시도가 지난 30일 동안 트랩 사용자명을 사용했습니다"
+
+#: includes/class-smartusername-trap.php:167
+msgid "Attempts per day, last 30 days"
+msgstr "일별 시도 횟수, 최근 30일"
+
+#: includes/class-smartusername-trap.php:179
+msgid "Usernames bots tried"
+msgstr "봇이 시도한 사용자명"
+
+#: includes/class-smartusername-trap.php:186
+msgid ""
+"No attempts yet. Every login with a trap name such as admin is refused and "
+"counted here."
+msgstr "아직 시도가 없습니다. admin 같은 트랩 이름으로 하는 모든 로그인은 거부되고 여기에 집계됩니다."
+
+#. translators: %s: total attempts since the trap was switched on.
+#: includes/class-smartusername-trap.php:192
+#, php-format
+msgid "All time: %s. No IP addresses are stored."
+msgstr "전체 기간: %s. IP 주소는 저장하지 않습니다."
+
+#: includes/class-smartusername-trap.php:196
+msgid "Exposure check"
+msgstr "노출 점검"

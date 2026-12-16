@@ -1,141 +1,65 @@
 <?php
 /**
- * Plugin Name: SmartUsername – Secure Admin Login Renamer & Username Editor Tool
- * Plugin URI: https://wordpress.org/plugins/smartusername/
- * Description: Easily change WordPress usernames from the admin dashboard. Perfect for administrators who need to update user login names without creating new accounts. Simple, secure, and user-friendly interface.
- * Version: 1.0.0
- * Author: Pritam Sonone
- * Author URI: https://profiles.wordpress.org/digitalpritam/
- * Text Domain: smartusername
- * License: GPLv2 or later
+ * Plugin Name:       SmartUsername – Change Username, Admin Username Changer & Login Protection
+ * Plugin URI:        https://smartusername.com/
+ * Description:       Change any WordPress username, including the admin username, and hide login names from attackers: rename any user, exposure check, login name protection, trap usernames, author slug redirects, self-service and WP-CLI.
+ * Version:           1.5.0
+ * Requires at least: 5.3
+ * Requires PHP:      7.0
+ * Author:            Pritam Sonone
+ * Author URI:        https://profiles.wordpress.org/digitalpritam/
+ * License:           GPLv2 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       smartusername
+ * Domain Path:       /languages
+ *
+ * @package SmartUsername
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
-    exit; // Exit if accessed directly
+	exit; // Exit if accessed directly.
 }
 
-class SU_SmartUsernamePlugin {
-    public function __construct() {
-        add_action( 'admin_menu', array( $this, 'su_add_admin_menu' ) );
-        add_action( 'admin_init', array( $this, 'su_process_username_change' ) );
-    }
+define( 'SMARTUSERNAME_VERSION', '1.5.0' );
+define( 'SMARTUSERNAME_PATH', plugin_dir_path( __FILE__ ) );
+define( 'SMARTUSERNAME_URL', plugin_dir_url( __FILE__ ) );
+define( 'SMARTUSERNAME_BASENAME', plugin_basename( __FILE__ ) );
 
-    public function su_add_admin_menu() {
-        add_users_page(
-            __( 'Change Username', 'smartusername' ),
-            __( 'Change Username', 'smartusername' ),
-            'manage_options',
-            'smartusername',
-            array( $this, 'su_render_admin_page' )
-        );
-    }
-
-    public function su_render_admin_page() {
-        ?>
-        <div class="wrap">
-            <h1><?php esc_html_e( 'Change Username', 'smartusername' ); ?></h1>
-            <?php 
-            // Check for success message using transient instead of GET parameter
-            if ( get_transient( 'su_username_changed_' . get_current_user_id() ) ) : 
-                delete_transient( 'su_username_changed_' . get_current_user_id() );
-            ?>
-                <div class="notice notice-success is-dismissible">
-                    <p><?php esc_html_e( 'Congratulations! Username has been successfully changed.', 'smartusername' ); ?></p>
-                </div>
-            <?php endif; ?>
-            <form method="post" action="">
-                <?php wp_nonce_field( 'su_change_username', 'su_nonce' ); ?>
-                <table class="form-table">
-                    <tr>
-                        <th scope="row">
-                            <label for="current_username"><?php esc_html_e( 'Current Username', 'smartusername' ); ?></label>
-                        </th>
-                        <td>
-                            <input type="text" name="current_username" id="current_username" value="<?php echo esc_attr( wp_get_current_user()->user_login ); ?>" class="regular-text" readonly />
-                        </td>
-                    </tr>
-                    <tr>
-                        <th scope="row">
-                            <label for="new_username"><?php esc_html_e( 'New Username', 'smartusername' ); ?></label>
-                        </th>
-                        <td>
-                            <input type="text" name="new_username" id="new_username" class="regular-text" required />
-                        </td>
-                    </tr>
-                </table>
-                <p class="submit">
-                    <input type="submit" name="submit" id="submit" class="button button-primary" value="<?php esc_attr_e( 'Change Username', 'smartusername' ); ?>" />
-                </p>
-            </form>
-        </div>
-        <?php
-    }
-
-    /**
-     * Update the user_name in database.
-     */
-    public function su_process_username_change() {
-        if ( isset( $_POST['su_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['su_nonce'] ) ), 'su_change_username' ) ) {
-            if ( isset( $_POST['new_username'] ) && ! empty( $_POST['new_username'] ) ) {
-                $current_user = wp_get_current_user();
-                $new_username = sanitize_user( wp_unslash( $_POST['new_username'] ) );
-
-                // Check if username already exists
-                if ( username_exists( $new_username ) ) {
-                    wp_die( esc_html__( 'Username already exists. Please choose a different username.', 'smartusername' ) );
-                }
-
-                // Update the user login (username) using WordPress function
-                $user_data = array(
-                    'ID' => $current_user->ID,
-                    'user_login' => $new_username
-                );
-                
-                // Use wp_update_user but we need to use a filter to allow user_login changes
-                add_filter( 'send_password_change_email', '__return_false' );
-                add_filter( 'send_email_change_email', '__return_false' );
-                
-                // Direct database query is necessary as WordPress doesn't provide a function to change user_login
-                // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
-                global $wpdb;
-                $wpdb->update(
-                    $wpdb->users,
-                    array( 'user_login' => $new_username ),
-                    array( 'ID' => $current_user->ID ),
-                    array( '%s' ),
-                    array( '%d' )
-                );
-                // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery
-                
-                // Clear user cache
-                wp_cache_delete( $current_user->ID, 'users' );
-                wp_cache_delete( $current_user->user_login, 'userlogins' );
-                wp_cache_delete( $new_username, 'userlogins' );
-
-                // Set success message using transient
-                set_transient( 'su_username_changed_' . get_current_user_id(), true, 30 );
-
-                // Log the user out after changing the username
-                wp_logout();
-
-                // Redirect to the login page
-                wp_redirect( admin_url( 'users.php?page=smartusername' ) );
-                exit;
-            }
-        }
-    }
+/**
+ * Version string for a bundled asset: the plugin version plus the file's change time, so browsers never keep a stale copy.
+ *
+ * @param string $file Path inside the plugin folder.
+ * @return string
+ */
+function smartusername_asset_ver( $file ) {
+	$path = SMARTUSERNAME_PATH . $file;
+	$time = file_exists( $path ) ? filemtime( $path ) : 0;
+	return SMARTUSERNAME_VERSION . ( $time ? '.' . $time : '' );
 }
 
-new SU_SmartUsernamePlugin();
+require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-log.php';
+require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-settings.php';
+require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-renamer.php';
+require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-notifier.php';
+require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-redirects.php';
+require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-self-service.php';
+require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-security.php';
+require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-privacy.php';
+require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-trap.php';
+require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-admin.php';
 
-// Add a "Change Username" link next to the "Deactivate" link
-function su_username_add_settings_link($links) {
-    // Only show the link to users with manage_options capability
-    if (current_user_can('manage_options')) {
-        $settings_link = '<a href="' . admin_url('users.php?page=smartusername') . '">Change Username</a>';
-        $links = array_merge($links, [$settings_link]);
-    }
-    return $links;
+SmartUsername_Redirects::init();
+SmartUsername_Settings::init();
+SmartUsername_Privacy::init();
+SmartUsername_Trap::init();
+
+if ( is_admin() ) {
+	SmartUsername_Admin::init();
+	SmartUsername_Self_Service::init();
+	SmartUsername_Security::init();
 }
 
-add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'su_username_add_settings_link');
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-cli.php';
+	WP_CLI::add_command( 'smartusername', 'SmartUsername_CLI' );
+}

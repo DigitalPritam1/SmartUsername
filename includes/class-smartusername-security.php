@@ -82,6 +82,144 @@ class SmartUsername_Security {
 	}
 
 	/**
+	 * Public authors whose author slug is their login name.
+	 *
+	 * @return WP_User[]
+	 */
+	public static function slugs_matching_logins() {
+		$users = get_users(
+			array(
+				'has_published_posts' => true,
+				'number'              => 200,
+				'fields'              => array( 'ID', 'user_login', 'user_nicename', 'display_name' ),
+			)
+		);
+		return array_values(
+			array_filter(
+				$users,
+				function ( $user ) {
+					return sanitize_title( $user->user_login ) === $user->user_nicename;
+				}
+			)
+		);
+	}
+
+	/**
+	 * Public authors whose display name is their login name.
+	 *
+	 * @return WP_User[]
+	 */
+	public static function names_matching_logins() {
+		$users = get_users(
+			array(
+				'has_published_posts' => true,
+				'number'              => 200,
+				'fields'              => array( 'ID', 'user_login', 'display_name' ),
+			)
+		);
+		return array_values(
+			array_filter(
+				$users,
+				function ( $user ) {
+					return strtolower( trim( $user->display_name ) ) === strtolower( $user->user_login );
+				}
+			)
+		);
+	}
+
+	/**
+	 * Inside-out version of the free online checker: the same areas, read from settings and data.
+	 *
+	 * @return array{verdict: string, checks: array[]}
+	 */
+	public static function exposure() {
+		$settings = SmartUsername_Settings::get();
+		$hide     = (bool) $settings['hide_logins'];
+		$archives = ! $settings['disable_archives'];
+		$sitemaps = function_exists( 'wp_sitemaps_get_server' ) && wp_sitemaps_get_server()->sitemaps_enabled();
+		$slugs    = $archives ? self::slugs_matching_logins() : array();
+		$names    = self::names_matching_logins();
+		$risky    = self::find();
+
+		$checks = array(
+			array(
+				'id'     => 'rest',
+				'label'  => __( 'REST API users list', 'smartusername' ),
+				'status' => $hide ? 'safe' : 'leak',
+				'note'   => $hide ? __( 'Closed to visitors.', 'smartusername' ) : __( 'Anyone can read author slugs at /wp-json/wp/v2/users.', 'smartusername' ),
+			),
+			array(
+				'id'     => 'author',
+				'label'  => __( 'Author lookups (?author=1)', 'smartusername' ),
+				'status' => $hide || ! $archives ? 'safe' : 'leak',
+				'note'   => $hide || ! $archives ? __( 'Lookups go to the home page.', 'smartusername' ) : __( 'Each lookup redirects to an author URL that shows the slug.', 'smartusername' ),
+			),
+			array(
+				'id'     => 'sitemap',
+				'label'  => __( 'Users sitemap', 'smartusername' ),
+				'status' => $hide || ! $sitemaps || ! $archives ? 'safe' : 'leak',
+				'note'   => $hide || ! $sitemaps || ! $archives ? __( 'Not published.', 'smartusername' ) : __( 'wp-sitemap-users-1.xml lists every author URL.', 'smartusername' ),
+			),
+			array(
+				'id'     => 'oembed',
+				'label'  => __( 'Embeds (oEmbed author)', 'smartusername' ),
+				'status' => $hide || ! $archives ? 'safe' : 'leak',
+				'note'   => $hide || ! $archives ? __( 'Author URL removed from embeds.', 'smartusername' ) : __( 'Embed data includes the author URL.', 'smartusername' ),
+			),
+			array(
+				'id'     => 'login',
+				'label'  => __( 'Public slugs that are logins', 'smartusername' ),
+				'status' => $slugs ? 'leak' : 'safe',
+				'note'   => $slugs
+					/* translators: %d: number of authors. */
+					? sprintf( _n( '%d author URL shows the login name.', '%d author URLs show the login name.', count( $slugs ), 'smartusername' ), count( $slugs ) )
+					: ( $archives ? __( 'Author URLs are public, but none is a login.', 'smartusername' ) : __( 'Author archives are off.', 'smartusername' ) ),
+				'users'  => $slugs,
+			),
+			array(
+				'id'     => 'errors',
+				'label'  => __( 'Login error messages', 'smartusername' ),
+				'status' => $hide ? 'safe' : 'leak',
+				'note'   => $hide ? __( 'One message for any wrong username or password.', 'smartusername' ) : __( 'The login form confirms which usernames exist.', 'smartusername' ),
+			),
+			array(
+				'id'     => 'names',
+				'label'  => __( 'Display names that are logins', 'smartusername' ),
+				'status' => $names ? 'leak' : 'safe',
+				'note'   => $names
+					/* translators: %d: number of authors. */
+					? sprintf( _n( '%d author shows the login as the public name on posts.', '%d authors show the login as the public name on posts.', count( $names ), 'smartusername' ), count( $names ) )
+					: __( 'Bylines show real names.', 'smartusername' ),
+				'users'  => $names,
+			),
+			array(
+				'id'     => 'risky',
+				'label'  => __( 'Usernames attacks guess first', 'smartusername' ),
+				'status' => $risky ? 'leak' : 'safe',
+				'note'   => $risky ? implode( ', ', wp_list_pluck( $risky, 'user_login' ) ) : __( 'None in use.', 'smartusername' ),
+				'users'  => $risky,
+			),
+		);
+
+		// Same rule as the online checker: any place that shows a login means Exposed.
+		$verdict = wp_list_filter( $checks, array( 'status' => 'leak' ) ) ? 'exposed' : 'hidden';
+
+		return array(
+			'verdict' => $verdict,
+			'checks'  => $checks,
+		);
+	}
+
+	/**
+	 * Link to the free outside scan on digitalpritam.in, pre-filled with this site.
+	 *
+	 * @return string
+	 */
+	public static function outside_scan_url() {
+		return add_query_arg( 'site', rawurlencode( home_url( '/' ) ), 'https://www.digitalpritam.in/tools/wordpress-username-checker/' );
+	}
+
+	/**
 	 * Fingerprint of the current findings, so a dismissed notice returns when something new appears.
 	 *
 	 * @param WP_User[] $users Risky users.

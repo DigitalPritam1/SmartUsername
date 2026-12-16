@@ -17,6 +17,8 @@
 	var selfOnly = form.querySelector( '.smartusername-self-only' );
 	var othersOnly = form.querySelector( '.smartusername-others-only' );
 	var confirmBox = document.getElementById( 'smartusername_confirm_logout' );
+	var trapBox = document.getElementById( 'smartusername_keep_trap' );
+	var lastUser = userSelect ? userSelect.value : '';
 	var allowed = /^[A-Za-z0-9 _.\-@]*$/;
 	var timer = null;
 	var request = 0;
@@ -81,6 +83,10 @@
 					currentSlug.textContent = data.currentSlug;
 				}
 				toggleSelf( data.isSelf );
+				if ( trapBox && userSelect.value !== lastUser ) {
+					trapBox.checked = !! data.isRisky;
+					lastUser = userSelect.value;
+				}
 				if ( slugPreview ) {
 					slugPreview.textContent = data.valid && data.slug ? ' ' + data.slug : '';
 				}

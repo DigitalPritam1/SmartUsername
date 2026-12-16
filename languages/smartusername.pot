@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SmartUsername – Secure Admin Login Renamer & Username Editor Tool 1.2.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/su120_tmp\n"
+"Project-Id-Version: SmartUsername – Secure Admin Login Renamer & Username Editor Tool 1.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/su130_tmp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-18T10:50:47+00:00\n"
+"POT-Creation-Date: 2026-10-20T06:27:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: smartusername\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: smartusername.php
-msgid "Change WordPress usernames safely: rename any user with live validation, author slug redirects, email notices, a risky username check, optional self-service and WP-CLI."
+msgid "Change WordPress usernames safely and hide login names from attackers: rename any user, exposure check, login name protection, trap usernames, author slug redirects, self-service and WP-CLI."
 msgstr ""
 
 #. Author of the plugin
@@ -42,8 +42,8 @@ msgstr ""
 #: includes/class-smartusername-admin.php:53
 #: includes/class-smartusername-admin.php:54
 #: includes/class-smartusername-admin.php:117
-#: includes/class-smartusername-admin.php:333
-#: includes/class-smartusername-admin.php:419
+#: includes/class-smartusername-admin.php:361
+#: includes/class-smartusername-admin.php:454
 #: includes/class-smartusername-self-service.php:110
 #: includes/class-smartusername-self-service.php:111
 #: includes/class-smartusername-self-service.php:178
@@ -81,268 +81,378 @@ msgstr ""
 msgid "Change username"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:178
-#: includes/class-smartusername-admin.php:249
+#: includes/class-smartusername-admin.php:180
+#: includes/class-smartusername-admin.php:258
+#: includes/class-smartusername-admin.php:270
 #: includes/class-smartusername-renamer.php:44
-#: includes/class-smartusername-security.php:155
+#: includes/class-smartusername-security.php:293
 msgid "You are not allowed to change usernames."
 msgstr ""
 
-#: includes/class-smartusername-admin.php:197
-#: includes/class-smartusername-admin.php:264
+#: includes/class-smartusername-admin.php:201
+#: includes/class-smartusername-admin.php:289
 msgid "That user does not exist."
 msgstr ""
 
-#: includes/class-smartusername-admin.php:200
+#: includes/class-smartusername-admin.php:204
 msgid "You are renaming your own account. Tick the box to confirm that you will be signed out."
 msgstr ""
 
 #. translators: %s: new username.
-#: includes/class-smartusername-admin.php:220
+#: includes/class-smartusername-admin.php:225
 #, php-format
 msgid "Your username is now %s."
 msgstr ""
 
 #. translators: 1: old username, 2: new username.
-#: includes/class-smartusername-admin.php:230
+#: includes/class-smartusername-admin.php:235
 #, php-format
 msgid "Username changed from %1$s to %2$s. Their open sessions were ended."
 msgstr ""
 
 #. translators: %s: new author slug.
-#: includes/class-smartusername-admin.php:233
+#: includes/class-smartusername-admin.php:238
 #, php-format
 msgid "Author slug is now %s and the old author URL redirects to it."
 msgstr ""
 
-#: includes/class-smartusername-admin.php:236
+#. translators: %s: old username.
+#: includes/class-smartusername-admin.php:242
+#, php-format
+msgid "%s is now a trap: logins with it are refused and counted on the Dashboard."
+msgstr ""
+
+#: includes/class-smartusername-admin.php:245
 msgid "An email with the new username was sent to them."
 msgstr ""
 
-#: includes/class-smartusername-admin.php:238
+#: includes/class-smartusername-admin.php:247
 msgid "The notification email could not be sent, so please tell them yourself."
 msgstr ""
 
-#: includes/class-smartusername-admin.php:252
+#: includes/class-smartusername-admin.php:261
 msgid "Rename log cleared."
 msgstr ""
 
+#. translators: %d: number of authors.
+#: includes/class-smartusername-admin.php:276
+#, php-format
+msgid "%d author URL no longer shows a login name."
+msgid_plural "%d author URLs no longer show a login name."
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: %s: username.
-#: includes/class-smartusername-admin.php:291
+#: includes/class-smartusername-admin.php:317
 #: includes/class-smartusername-cli.php:116
 #, php-format
 msgid "%s is available."
 msgstr ""
 
 #. translators: %s: author slug.
-#: includes/class-smartusername-admin.php:293
+#: includes/class-smartusername-admin.php:319
 #, php-format
 msgid "New slug: %s"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:334
+#: includes/class-smartusername-admin.php:362
 msgid "Rename any account without creating a new one. Posts, comments, roles and passwords stay the same."
 msgstr ""
 
-#: includes/class-smartusername-admin.php:349
+#: includes/class-smartusername-admin.php:377
 msgid "Rename a user"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:354
+#: includes/class-smartusername-admin.php:382
 msgid "User"
 msgstr ""
 
 #. translators: %s: current username.
-#: includes/class-smartusername-admin.php:370
+#: includes/class-smartusername-admin.php:398
 #: includes/class-smartusername-self-service.php:212
 #, php-format
 msgid "Current username: %s"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:378
-#: includes/class-smartusername-admin.php:443
+#: includes/class-smartusername-admin.php:406
+#: includes/class-smartusername-admin.php:512
 #: includes/class-smartusername-self-service.php:220
 msgid "New username"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:380
+#: includes/class-smartusername-admin.php:408
 #: includes/class-smartusername-self-service.php:222
 msgid "Up to 60 characters. Letters, numbers, spaces and . - _ @ only."
 msgstr ""
 
-#: includes/class-smartusername-admin.php:385
+#: includes/class-smartusername-admin.php:413
 msgid "Options"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:389
-msgid "Also update the author URL slug"
+#: includes/class-smartusername-admin.php:417
+msgid "Give the author URL a new slug"
 msgstr ""
 
 #. translators: %s: current author slug.
-#: includes/class-smartusername-admin.php:394
+#: includes/class-smartusername-admin.php:422
 #, php-format
-msgid "Current slug: %s. The old author URL will redirect to the new one with a 301."
+msgid "Current slug: %s. The new slug comes from the display name, never the login, and the old author URL redirects to it with a 301."
 msgstr ""
 
-#: includes/class-smartusername-admin.php:405
+#: includes/class-smartusername-admin.php:433
+msgid "Keep the old username as a trap"
+msgstr ""
+
+#: includes/class-smartusername-admin.php:434
+msgid "Recommended for names like admin. Nobody will use it again, so every login with it is a bot: it is refused and counted on the Dashboard."
+msgstr ""
+
+#: includes/class-smartusername-admin.php:440
 #: includes/class-smartusername-self-service.php:231
 msgid "I understand I will be signed out"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:406
+#: includes/class-smartusername-admin.php:441
 msgid "Required when you rename your own account. You will log in again with the new username or your email address."
 msgstr ""
 
-#: includes/class-smartusername-admin.php:412
+#: includes/class-smartusername-admin.php:447
 msgid "Email the user their new username"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:413
+#: includes/class-smartusername-admin.php:448
 msgid "Sends a short message to the account email address with the old and new username and the login link. Not sent when you rename yourself."
 msgstr ""
 
-#: includes/class-smartusername-admin.php:425
+#: includes/class-smartusername-admin.php:459
+#: includes/class-smartusername-admin.php:464
+msgid "Login name protection"
+msgstr ""
+
+#: includes/class-smartusername-admin.php:460
+msgid "WordPress shows author slugs, which usually are login names, in several public places. Close them so attackers have to guess the username as well as the password."
+msgstr ""
+
+#: includes/class-smartusername-admin.php:468
+msgid "Hide login names from visitors"
+msgstr ""
+
+#: includes/class-smartusername-admin.php:469
+msgid "Closes the REST API users list to visitors, sends ?author=1 lookups to the home page, drops the users sitemap, removes the author URL from embeds and shows one login error for any wrong username or password. Logged-in authors and editors keep the block editor tools."
+msgstr ""
+
+#: includes/class-smartusername-admin.php:475
+msgid "Turn off author archives"
+msgstr ""
+
+#: includes/class-smartusername-admin.php:476
+msgid "For sites that do not need author pages. Author links and author pages go to the home page, so no author slug is public at all."
+msgstr ""
+
+#: includes/class-smartusername-admin.php:482
+msgid "Count login attempts with trap usernames"
+msgstr ""
+
+#: includes/class-smartusername-admin.php:483
+msgid "Names nobody uses, like admin, plus old names you kept as traps. Attempts are refused as usual and counted on the Dashboard. No IP addresses are stored."
+msgstr ""
+
+#: includes/class-smartusername-admin.php:488
+msgid "Save protection"
+msgstr ""
+
+#: includes/class-smartusername-admin.php:494
 msgid "Recent renames"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:430
+#: includes/class-smartusername-admin.php:499
 msgid "Clear log"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:435
+#: includes/class-smartusername-admin.php:504
 msgid "No usernames have been changed yet."
 msgstr ""
 
-#: includes/class-smartusername-admin.php:441
+#: includes/class-smartusername-admin.php:510
 msgid "Date"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:442
+#: includes/class-smartusername-admin.php:511
 msgid "Old username"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:444
+#: includes/class-smartusername-admin.php:513
 msgid "Author slug"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:445
+#: includes/class-smartusername-admin.php:514
 msgid "Changed by"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:466
+#: includes/class-smartusername-admin.php:535
 msgid "Deleted user"
 msgstr ""
 
 #. translators: %s: username, or empty.
-#: includes/class-smartusername-admin.php:469
+#: includes/class-smartusername-admin.php:538
 #, php-format
 msgid "WP-CLI (%s)"
 msgstr ""
 
 #. translators: %s: username, or empty.
-#: includes/class-smartusername-admin.php:469
+#: includes/class-smartusername-admin.php:538
 msgid "WP-CLI"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:471
+#: includes/class-smartusername-admin.php:540
 msgid "The user (self-service)"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:474
+#: includes/class-smartusername-admin.php:543
 msgid "emailed"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:476
+#: includes/class-smartusername-admin.php:545
 msgid "email failed"
 msgstr ""
 
 #. translators: 1: old author slug, 2: new author slug.
-#: includes/class-smartusername-admin.php:493
+#: includes/class-smartusername-admin.php:562
 #, php-format
 msgid "%1$s to %2$s"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:495
+#: includes/class-smartusername-admin.php:564
 msgid "Unchanged"
 msgstr ""
 
 #. translators: %d: number of entries kept.
-#: includes/class-smartusername-admin.php:508
+#: includes/class-smartusername-admin.php:577
 #, php-format
 msgid "The log keeps the latest %d change. It is stored on this site only."
 msgid_plural "The log keeps the latest %d changes. It is stored on this site only."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-smartusername-admin.php:515
+#: includes/class-smartusername-admin.php:584
 msgid "Self-service renames"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:516
+#: includes/class-smartusername-admin.php:585
 msgid "Let chosen roles change their own username from Profile > Change Username. The same rules and checks apply, and every change appears in the log."
 msgstr ""
 
-#: includes/class-smartusername-admin.php:519
+#: includes/class-smartusername-admin.php:589
 msgid "Self-service"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:523
+#: includes/class-smartusername-admin.php:593
 msgid "Allow users to change their own username"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:524
+#: includes/class-smartusername-admin.php:594
 msgid "Off by default. Administrators always use this screen instead."
 msgstr ""
 
-#: includes/class-smartusername-admin.php:529
+#: includes/class-smartusername-admin.php:599
 msgid "Roles that may use it"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:540
+#: includes/class-smartusername-admin.php:610
 msgid "Days between changes"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:542
+#: includes/class-smartusername-admin.php:612
 msgid "How long a user must wait before changing their own username again. 0 means no limit. Changes made by administrators do not count."
 msgstr ""
 
-#: includes/class-smartusername-admin.php:545
+#: includes/class-smartusername-admin.php:615
 msgid "Save settings"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:554
-msgid "Security check"
+#: includes/class-smartusername-admin.php:623
+msgid "Hidden"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:557
-msgid "No account uses a username that login attacks commonly guess, such as admin."
+#: includes/class-smartusername-admin.php:624
+msgid "Partly hidden"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:559
-msgid "These usernames are among the first that login attacks guess. Renaming them makes attacks much harder."
+#: includes/class-smartusername-admin.php:625
+msgid "Exposed"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:565
-msgid "Rename"
+#: includes/class-smartusername-admin.php:634
+#: includes/class-smartusername-trap.php:196
+msgid "Exposure check"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:574
+#: includes/class-smartusername-admin.php:643
+msgid "Exposed:"
+msgstr ""
+
+#: includes/class-smartusername-admin.php:643
+msgid "OK:"
+msgstr ""
+
+#: includes/class-smartusername-admin.php:651
+msgid "Turn on protection"
+msgstr ""
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-admin.php:660
+#, php-format
+msgid "Fix %d author slug"
+msgid_plural "Fix %d author slugs"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: username.
+#: includes/class-smartusername-admin.php:669
+#: includes/class-smartusername-security.php:277
+#, php-format
+msgid "Rename %s"
+msgstr ""
+
+#: includes/class-smartusername-admin.php:676
+msgid "Check from outside with the free Username Exposure Checker"
+msgstr ""
+
+#: includes/class-smartusername-admin.php:677
+msgid "(opens digitalpritam.in in a new tab)"
+msgstr ""
+
+#: includes/class-smartusername-admin.php:680
+msgid "Opens digitalpritam.in with this site address filled in. Nothing is sent until you click."
+msgstr ""
+
+#: includes/class-smartusername-admin.php:687
+#: includes/class-smartusername-trap.php:138
+msgid "Login attacks caught"
+msgstr ""
+
+#: includes/class-smartusername-admin.php:690
+#: includes/class-smartusername-trap.php:164
+msgid "login attempts used a trap username in the last 30 days"
+msgstr ""
+
+#: includes/class-smartusername-admin.php:695
 msgid "Good to know"
 msgstr ""
 
-#: includes/class-smartusername-admin.php:578
+#: includes/class-smartusername-admin.php:699
 msgid "Email login still works. WordPress accepts the email address on the login screen, so nobody is locked out by a new username."
 msgstr ""
 
-#: includes/class-smartusername-admin.php:582
+#: includes/class-smartusername-admin.php:703
 msgid "Renamed users are signed out everywhere and log in again with the new name. Passwords do not change."
 msgstr ""
 
-#: includes/class-smartusername-admin.php:586
+#: includes/class-smartusername-admin.php:707
 msgid "The author URL uses a separate slug. Update it only if you want the new name in public URLs; the old URL redirects."
 msgstr ""
 
-#: includes/class-smartusername-admin.php:590
+#: includes/class-smartusername-admin.php:711
 msgid "The display name is not changed. Edit it on the user profile if needed."
 msgstr ""
 
@@ -366,6 +476,12 @@ msgstr ""
 #: includes/class-smartusername-cli.php:93
 #, php-format
 msgid "Username changed from %1$s to %2$s."
+msgstr ""
+
+#. translators: %s: verdict.
+#: includes/class-smartusername-cli.php:159
+#, php-format
+msgid "Verdict: %s"
 msgstr ""
 
 #. translators: Do not translate USERNAME, OLD_USERNAME, NEW_USERNAME, SITENAME, LOGINURL, ADMIN_EMAIL: those are placeholders.
@@ -393,6 +509,16 @@ msgstr ""
 msgid "[%s] Your username has been changed"
 msgstr ""
 
+#: includes/class-smartusername-privacy.php:67
+msgid "Sorry, you are not allowed to list users."
+msgstr ""
+
+#. translators: %s: lost password URL.
+#: includes/class-smartusername-privacy.php:115
+#, php-format
+msgid "<strong>Error:</strong> The username, email address or password is incorrect. <a href=\"%s\">Lost your password?</a>"
+msgstr ""
+
 #: includes/class-smartusername-redirects.php:66
 msgid "Your username was changed. Please log in with your new username or your email address."
 msgstr ""
@@ -402,7 +528,7 @@ msgid "You are not allowed to edit this user."
 msgstr ""
 
 #: includes/class-smartusername-renamer.php:50
-#: includes/class-smartusername-renamer.php:135
+#: includes/class-smartusername-renamer.php:176
 msgid "Network super admin usernames cannot be changed with this tool."
 msgstr ""
 
@@ -436,29 +562,127 @@ msgstr ""
 msgid "Username already exists. Please choose a different username."
 msgstr ""
 
-#: includes/class-smartusername-renamer.php:203
+#: includes/class-smartusername-renamer.php:246
 msgid "The username could not be saved. Nothing was changed."
 msgstr ""
 
-#: includes/class-smartusername-security.php:118
+#: includes/class-smartusername-security.php:147
+msgid "REST API users list"
+msgstr ""
+
+#: includes/class-smartusername-security.php:149
+msgid "Closed to visitors."
+msgstr ""
+
+#: includes/class-smartusername-security.php:149
+msgid "Anyone can read author slugs at /wp-json/wp/v2/users."
+msgstr ""
+
+#: includes/class-smartusername-security.php:153
+msgid "Author lookups (?author=1)"
+msgstr ""
+
+#: includes/class-smartusername-security.php:155
+msgid "Lookups go to the home page."
+msgstr ""
+
+#: includes/class-smartusername-security.php:155
+msgid "Each lookup redirects to an author URL that shows the slug."
+msgstr ""
+
+#: includes/class-smartusername-security.php:159
+msgid "Users sitemap"
+msgstr ""
+
+#: includes/class-smartusername-security.php:161
+msgid "Not published."
+msgstr ""
+
+#: includes/class-smartusername-security.php:161
+msgid "wp-sitemap-users-1.xml lists every author URL."
+msgstr ""
+
+#: includes/class-smartusername-security.php:165
+msgid "Embeds (oEmbed author)"
+msgstr ""
+
+#: includes/class-smartusername-security.php:167
+msgid "Author URL removed from embeds."
+msgstr ""
+
+#: includes/class-smartusername-security.php:167
+msgid "Embed data includes the author URL."
+msgstr ""
+
+#: includes/class-smartusername-security.php:171
+msgid "Public slugs that are logins"
+msgstr ""
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-security.php:175
+#, php-format
+msgid "%d author URL shows the login name."
+msgid_plural "%d author URLs show the login name."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-smartusername-security.php:176
+msgid "Author URLs are public, but none is a login."
+msgstr ""
+
+#: includes/class-smartusername-security.php:176
+msgid "Author archives are off."
+msgstr ""
+
+#: includes/class-smartusername-security.php:181
+msgid "Login error messages"
+msgstr ""
+
+#: includes/class-smartusername-security.php:183
+msgid "One message for any wrong username or password."
+msgstr ""
+
+#: includes/class-smartusername-security.php:183
+msgid "The login form confirms which usernames exist."
+msgstr ""
+
+#: includes/class-smartusername-security.php:187
+msgid "Display names that are logins"
+msgstr ""
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-security.php:191
+#, php-format
+msgid "%d author shows the login as the public name on posts."
+msgid_plural "%d authors show the login as the public name on posts."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-smartusername-security.php:192
+msgid "Bylines show real names."
+msgstr ""
+
+#: includes/class-smartusername-security.php:197
+msgid "Usernames attacks guess first"
+msgstr ""
+
+#: includes/class-smartusername-security.php:199
+msgid "None in use."
+msgstr ""
+
+#: includes/class-smartusername-security.php:256
 msgid "SmartUsername security check:"
 msgstr ""
 
 #. translators: %s: comma separated usernames.
-#: includes/class-smartusername-security.php:123
+#: includes/class-smartusername-security.php:261
 #, php-format
 msgid "This account uses a username that login attacks try first: %s. Renaming it means attackers have to guess the username as well as the password."
 msgid_plural "These accounts use usernames that login attacks try first: %s. Renaming them means attackers have to guess the username as well as the password."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %s: username.
-#: includes/class-smartusername-security.php:139
-#, php-format
-msgid "Rename %s"
-msgstr ""
-
-#: includes/class-smartusername-security.php:143
+#: includes/class-smartusername-security.php:281
 msgid "Dismiss"
 msgstr ""
 
@@ -503,4 +727,22 @@ msgstr[1] ""
 
 #: includes/class-smartusername-self-service.php:271
 msgid "Username"
+msgstr ""
+
+#: includes/class-smartusername-trap.php:167
+msgid "Attempts per day, last 30 days"
+msgstr ""
+
+#: includes/class-smartusername-trap.php:179
+msgid "Usernames bots tried"
+msgstr ""
+
+#: includes/class-smartusername-trap.php:186
+msgid "No attempts yet. Every login with a trap name such as admin is refused and counted here."
+msgstr ""
+
+#. translators: %s: total attempts since the trap was switched on.
+#: includes/class-smartusername-trap.php:192
+#, php-format
+msgid "All time: %s. No IP addresses are stored."
 msgstr ""

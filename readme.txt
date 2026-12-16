@@ -5,17 +5,22 @@ Tags: username, change username, rename user, login security, author slug
 Requires at least: 5.3
 Tested up to: 7.1
 Requires PHP: 7.0
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Change any WordPress username safely, with live checks, author URL redirects, email notices, a risky username check, self-service and WP-CLI.
+Change any WordPress username and hide login names from attackers: exposure check, login name protection, trap usernames and safe renames.
 
 == Description ==
 
 WordPress does not let you edit a username after an account is created. SmartUsername adds a screen under **Users > Change Username** that renames an existing account in place, so posts, comments, roles, passwords and user meta stay attached to the same user.
 
 = Features =
+
+* **Exposure check**: one card shows every place your login names are visible (REST API users list, ?author=1 lookups, users sitemap, embeds, author URLs, login error messages, display names) with a Hidden or Exposed verdict, and a button for each fix.
+* **Login name protection**: one switch closes those places to visitors. Logged-in authors and editors keep the block editor tools. An optional switch turns off author archives for sites that do not need them.
+* **Trap usernames**: names nobody uses, like admin, and old names you keep after a rename become traps. Login attempts with them are refused and counted on a Dashboard widget, "Login attacks caught". No IP addresses are stored.
+* **Fix author slugs**: one click gives every author whose public URL shows the login a new slug based on the display name.
 
 * **Rename any user**: pick the account from a list, or use the "Change username" link on the Users screen or next to the Username field on the profile screen.
 * **Security check**: warns on the Dashboard and Users screens when an account uses a username that login attacks guess first (admin, administrator, root, your site name and similar), with a one-click Rename button. The notice can be dismissed and only returns if something new is found.
@@ -24,7 +29,7 @@ WordPress does not let you edit a username after an account is created. SmartUse
 * **WP-CLI**: `wp smartusername rename`, `wp smartusername check` and `wp smartusername log` for agencies and scripts.
 * **Live validation**: as you type, the plugin checks length, allowed characters and whether the name is taken.
 * **Same rules as WordPress core**: at most 60 characters; letters, numbers, spaces and . - _ @ only; names blocked by the `illegal_user_logins` filter are refused.
-* **Optional author slug update**: also change the author URL slug (user_nicename). The old author URL redirects to the new one with a 301.
+* **Optional new author slug**: the new slug comes from the display name, never the login. The old author URL redirects to the new one with a 301.
 * **Safe sign out**: renaming your own account asks you to confirm first. A renamed user's open sessions are ended so they log in again with the new name. Email login keeps working.
 * **Rename log**: the latest 50 changes are listed on the screen, with who made each change (administrator, the user themselves or WP-CLI) and whether the email was sent. You can clear it at any time.
 * **Clear errors**: anything that cannot be saved is reported in an admin notice and nothing is changed.
@@ -38,6 +43,10 @@ WordPress does not let you edit a username after an account is created. SmartUse
 * Input is validated with `sanitize_user()` in strict mode and `validate_username()`; output is escaped.
 * Network super admin usernames are not changed on multisite.
 
+= External services =
+
+The Exposure check card has a link, "Check from outside with the free Username Exposure Checker". It opens a free tool on digitalpritam.in in a new tab with your site address filled in. Nothing is sent until you click the link. The tool then reads only public pages of your site (such as the REST API users list and author URLs) and shows what it found. The plugin itself never contacts this service. Tool: https://www.digitalpritam.in/tools/wordpress-username-checker/ Privacy policy: https://www.digitalpritam.in/privacy-policy/
+
 = Privacy =
 
 SmartUsername does not send any data off your site and does not track anything. The rename log (old and new usernames, author slugs, user IDs and the time) is stored in your own database and is removed when you delete the plugin. The optional notification email is sent by your own site through `wp_mail()` to the renamed user only.
@@ -48,7 +57,7 @@ SmartUsername does not send any data off your site and does not track anything. 
 * Filter `smartusername_log_limit` changes how many log entries are kept (default 50).
 * Filter `smartusername_notification_email` changes the email (to, subject, message, headers).
 * Filter `smartusername_risky_usernames` changes the list used by the security check.
-* WP-CLI: `wp smartusername rename <user> <new-username> [--slug] [--notify]`, `wp smartusername check <user> <new-username>`, `wp smartusername log [--format=<format>]`.
+* WP-CLI: `wp smartusername rename <user> <new-username> [--slug] [--notify]`, `wp smartusername check <user> <new-username>`, `wp smartusername exposure`, `wp smartusername log [--format=<format>]`.
 
 == Installation ==
 
@@ -106,17 +115,40 @@ Yes. WordPress accepts the email address on the login screen, and renaming does 
 
 Yes, for users who are not network super admins. Activate it on each site where you need it, or network activate it.
 
+= The outside checker says Partly hidden. Why? =
+
+Your theme probably links to author pages, so author slugs are public. After "Fix author slugs" they are based on display names, not logins, which is why the plugin says Hidden. To keep author slugs out of public pages too, turn off author archives, if your site does not need author pages.
+
+= Will hiding login names break my site? =
+
+Visitors can no longer read the REST API users list, and ?author=1 lookups go to the home page. Logged-in users who can write posts still get the users list, so the block editor works as before. If another plugin needs the public users list, leave the switch off.
+
+= How do trap usernames work? =
+
+Nobody can log in with a name that no account uses, so every attempt with admin (when no admin account exists) or with an old name you kept is a bot. The plugin refuses it with the normal error and adds it to the "Login attacks caught" widget. If you later create a real account with that name, the trap stops applying to it.
+
 = What is removed when I delete the plugin? =
 
-The rename log, the settings, the stored old author slugs used for redirects and the small per-user markers for self-service and dismissed notices.
+The rename log, the settings, the trap names and counts, the stored old author slugs used for redirects and the small per-user markers for self-service and dismissed notices.
 
 == Screenshots ==
 
-1. The Change Username screen with live validation, security check and rename log.
-2. Self-service settings.
-3. Security check notice on the Dashboard.
+1. Rename a user with the live check and keep the old name as a trap. The Exposure check shows where login names leak, with a fix for each.
+2. Login name protection switched on: every check is green and the verdict is Hidden.
+3. The "Login attacks caught" Dashboard widget and the security check notice.
+4. The rename log and self-service settings.
 
 == Changelog ==
+
+= 1.3.0 =
+* New: Exposure check card with a Hidden or Exposed verdict and a fix for each item.
+* New: Login name protection switch (REST users list, ?author=N lookups, users sitemap, oEmbed author, one login error message).
+* New: optional switch to turn off author archives.
+* New: trap usernames and a "Login attacks caught" Dashboard widget. Rename form option to keep the old username as a trap.
+* New: "Fix author slugs" button for authors whose public URL shows the login.
+* New: link to the free Username Exposure Checker on digitalpritam.in (opens only when clicked).
+* New: `wp smartusername exposure` command.
+* Changed: a new author slug now comes from the display name, never from the login.
 
 = 1.2.0 =
 * New: security check warns about usernames that login attacks guess first (admin, administrator, root, site name and more), with one-click Rename and a dismiss button.
@@ -150,6 +182,9 @@ The rename log, the settings, the stored old author slugs used for redirects and
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Adds an exposure check, one-switch login name protection and trap usernames with an attack counter.
 
 = 1.2.0 =
 Adds a risky username security check, profile screen shortcut, optional user email, optional self-service renames and WP-CLI commands.

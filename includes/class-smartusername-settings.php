@@ -32,9 +32,12 @@ class SmartUsername_Settings {
 	 */
 	public static function defaults() {
 		return array(
-			'self_service' => false,
-			'roles'        => array(),
-			'cooldown'     => 30,
+			'self_service'     => false,
+			'roles'            => array(),
+			'cooldown'         => 30,
+			'hide_logins'      => false,
+			'disable_archives' => false,
+			'trap'             => true,
 		);
 	}
 
@@ -71,13 +74,30 @@ class SmartUsername_Settings {
 	 * @return array
 	 */
 	public static function sanitize( $input ) {
-		$input = is_array( $input ) ? $input : array();
-		$roles = isset( $input['roles'] ) ? array_map( 'sanitize_key', (array) $input['roles'] ) : array();
+		$input   = is_array( $input ) ? $input : array();
+		$current = self::get();
+		$section = isset( $input['_section'] ) ? sanitize_key( $input['_section'] ) : 'all';
+
+		// Each settings card saves only its own fields, so the other card keeps its values.
+		if ( 'self' === $section || 'all' === $section ) {
+			$roles                   = isset( $input['roles'] ) ? array_map( 'sanitize_key', (array) $input['roles'] ) : array();
+			$current['self_service'] = ! empty( $input['self_service'] );
+			$current['roles']        = array_values( array_intersect( $roles, array_keys( wp_roles()->roles ) ) );
+			$current['cooldown']     = isset( $input['cooldown'] ) ? min( 3650, absint( $input['cooldown'] ) ) : 30;
+		}
+		if ( 'protection' === $section || 'all' === $section ) {
+			$current['hide_logins']      = ! empty( $input['hide_logins'] );
+			$current['disable_archives'] = ! empty( $input['disable_archives'] );
+			$current['trap']             = ! empty( $input['trap'] );
+		}
 
 		return array(
-			'self_service' => ! empty( $input['self_service'] ),
-			'roles'        => array_values( array_intersect( $roles, array_keys( wp_roles()->roles ) ) ),
-			'cooldown'     => isset( $input['cooldown'] ) ? min( 3650, absint( $input['cooldown'] ) ) : 30,
+			'self_service'     => (bool) $current['self_service'],
+			'roles'            => array_values( (array) $current['roles'] ),
+			'cooldown'         => (int) $current['cooldown'],
+			'hide_logins'      => (bool) $current['hide_logins'],
+			'disable_archives' => (bool) $current['disable_archives'],
+			'trap'             => (bool) $current['trap'],
 		);
 	}
 }

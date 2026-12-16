@@ -20,11 +20,15 @@ if ( is_multisite() ) {
 		switch_to_blog( $smartusername_site_id );
 		delete_option( 'smartusername_rename_log' );
 		delete_option( 'smartusername_settings' );
+		delete_option( 'smartusername_traps' );
+		delete_option( 'smartusername_trap_stats' );
 		restore_current_blog();
 	}
 } else {
 	delete_option( 'smartusername_rename_log' );
 	delete_option( 'smartusername_settings' );
+	delete_option( 'smartusername_traps' );
+	delete_option( 'smartusername_trap_stats' );
 }
 
 // Users are network wide, so this runs once.

@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       SmartUsername – Secure Admin Login Renamer & Username Editor Tool
  * Plugin URI:        https://wordpress.org/plugins/smartusername/
- * Description:       Change WordPress usernames safely: rename any user with live validation, author slug redirects, email notices, a risky username check, optional self-service and WP-CLI.
- * Version:           1.2.0
+ * Description:       Change WordPress usernames safely and hide login names from attackers: rename any user, exposure check, login name protection, trap usernames, author slug redirects, self-service and WP-CLI.
+ * Version:           1.3.0
  * Requires at least: 5.3
  * Requires PHP:      7.0
  * Author:            Pritam Sonone
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-define( 'SMARTUSERNAME_VERSION', '1.2.0' );
+define( 'SMARTUSERNAME_VERSION', '1.3.0' );
 define( 'SMARTUSERNAME_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SMARTUSERNAME_URL', plugin_dir_url( __FILE__ ) );
 define( 'SMARTUSERNAME_BASENAME', plugin_basename( __FILE__ ) );
@@ -32,10 +32,14 @@ require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-notifier.php';
 require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-redirects.php';
 require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-self-service.php';
 require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-security.php';
+require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-privacy.php';
+require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-trap.php';
 require_once SMARTUSERNAME_PATH . 'includes/class-smartusername-admin.php';
 
 SmartUsername_Redirects::init();
 SmartUsername_Settings::init();
+SmartUsername_Privacy::init();
+SmartUsername_Trap::init();
 
 if ( is_admin() ) {
 	SmartUsername_Admin::init();

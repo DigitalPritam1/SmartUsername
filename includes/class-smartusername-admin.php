@@ -166,6 +166,8 @@ class SmartUsername_Admin {
 			self::handle_clear_log();
 		} elseif ( 'self_rename' === $action ) {
 			SmartUsername_Self_Service::handle_rename();
+		} elseif ( 'fix_slugs' === $action ) {
+			self::handle_fix_slugs();
 		}
 	}
 
@@ -184,12 +186,14 @@ class SmartUsername_Admin {
 		$raw         = isset( $_POST['smartusername_new_username'] ) ? trim( (string) wp_unslash( $_POST['smartusername_new_username'] ) ) : '';
 		$update_slug = ! empty( $_POST['smartusername_update_slug'] );
 		$notify      = ! empty( $_POST['smartusername_notify'] );
+		$keep_trap   = ! empty( $_POST['smartusername_keep_trap'] );
 		$confirmed   = ! empty( $_POST['smartusername_confirm_logout'] );
 		$args        = array( 'user_id' => $user_id );
 		$extra       = array(
 			'username'    => sanitize_text_field( $raw ),
 			'update_slug' => $update_slug,
 			'notify'      => $notify,
+			'keep_trap'   => $keep_trap,
 		);
 
 		$user = get_userdata( $user_id );
@@ -205,6 +209,7 @@ class SmartUsername_Admin {
 			$raw,
 			array(
 				'update_slug' => $update_slug,
+				'keep_trap'   => $keep_trap,
 				'notify'      => $notify,
 				'context'     => 'admin',
 			)
@@ -232,6 +237,10 @@ class SmartUsername_Admin {
 			/* translators: %s: new author slug. */
 			$message .= ' ' . sprintf( __( 'Author slug is now %s and the old author URL redirects to it.', 'smartusername' ), $change['new_slug'] );
 		}
+		if ( $change['trap'] ) {
+			/* translators: %s: old username. */
+			$message .= ' ' . sprintf( __( '%s is now a trap: logins with it are refused and counted on the Dashboard.', 'smartusername' ), $change['old_login'] );
+		}
 		if ( true === $change['emailed'] ) {
 			$message .= ' ' . __( 'An email with the new username was sent to them.', 'smartusername' );
 		} elseif ( false === $change['emailed'] ) {
@@ -250,6 +259,22 @@ class SmartUsername_Admin {
 		}
 		SmartUsername_Log::clear();
 		self::redirect_with_notice( 'success', __( 'Rename log cleared.', 'smartusername' ) );
+	}
+
+	/**
+	 * Give public authors whose slug is their login a new slug.
+	 */
+	private static function handle_fix_slugs() {
+		check_admin_referer( 'smartusername_fix_slugs', 'smartusername_fix_nonce' );
+		if ( ! current_user_can( SmartUsername_Renamer::capability() ) ) {
+			wp_die( esc_html__( 'You are not allowed to change usernames.', 'smartusername' ), 403 );
+		}
+		$changed = SmartUsername_Renamer::fix_public_slugs();
+		self::redirect_with_notice(
+			'success',
+			/* translators: %d: number of authors. */
+			sprintf( _n( '%d author URL no longer shows a login name.', '%d author URLs no longer show a login name.', $changed, 'smartusername' ), $changed )
+		);
 	}
 
 	/**
@@ -278,6 +303,7 @@ class SmartUsername_Admin {
 			'currentLogin' => $user->user_login,
 			'currentSlug'  => $user->user_nicename,
 			'isSelf'       => (int) $user->ID === get_current_user_id(),
+			'isRisky'      => in_array( strtolower( $user->user_login ), SmartUsername_Security::risky_usernames(), true ),
 		);
 
 		if ( is_wp_error( $result ) ) {
@@ -290,7 +316,7 @@ class SmartUsername_Admin {
 		/* translators: %s: username. */
 		$data['message'] = sprintf( __( '%s is available.', 'smartusername' ), $result );
 		/* translators: %s: author slug. */
-		$data['slug'] = sprintf( __( 'New slug: %s', 'smartusername' ), SmartUsername_Renamer::unique_slug( $result, $user->ID ) );
+		$data['slug'] = sprintf( __( 'New slug: %s', 'smartusername' ), SmartUsername_Renamer::public_slug( $user, $result ) );
 		wp_send_json_success( $data );
 	}
 
@@ -323,6 +349,8 @@ class SmartUsername_Admin {
 		$notify      = isset( $notice['notify'] ) ? ! empty( $notice['notify'] ) : true;
 		$settings    = SmartUsername_Settings::get();
 		$risky       = SmartUsername_Security::find();
+		$exposure    = SmartUsername_Security::exposure();
+		$keep_trap   = isset( $notice['keep_trap'] ) ? ! empty( $notice['keep_trap'] ) : in_array( strtolower( $selected->user_login ), SmartUsername_Security::risky_usernames(), true );
 		$is_self     = $selected_id === $current_id;
 		$log         = SmartUsername_Log::get();
 		?>
@@ -386,17 +414,24 @@ class SmartUsername_Admin {
 							<label class="smartusername-check">
 								<input type="checkbox" name="smartusername_update_slug" value="1" <?php checked( $update_slug ); ?> aria-describedby="smartusername-slug-help">
 								<span>
-									<strong><?php esc_html_e( 'Also update the author URL slug', 'smartusername' ); ?></strong>
+									<strong><?php esc_html_e( 'Give the author URL a new slug', 'smartusername' ); ?></strong>
 									<span class="description" id="smartusername-slug-help">
 										<?php
 										printf(
 											/* translators: %s: current author slug. */
-											esc_html__( 'Current slug: %s. The old author URL will redirect to the new one with a 301.', 'smartusername' ),
+											esc_html__( 'Current slug: %s. The new slug comes from the display name, never the login, and the old author URL redirects to it with a 301.', 'smartusername' ),
 											'<code id="smartusername-current-slug">' . esc_html( $selected->user_nicename ) . '</code>'
 										);
 										?>
 										<span id="smartusername-slug-preview"></span>
 									</span>
+								</span>
+							</label>
+							<label class="smartusername-check">
+								<input type="checkbox" name="smartusername_keep_trap" value="1" id="smartusername_keep_trap" <?php checked( $keep_trap ); ?>>
+								<span>
+									<strong><?php esc_html_e( 'Keep the old username as a trap', 'smartusername' ); ?></strong>
+									<span class="description"><?php esc_html_e( 'Recommended for names like admin. Nobody will use it again, so every login with it is a bot: it is refused and counted on the Dashboard.', 'smartusername' ); ?></span>
 								</span>
 							</label>
 							<label class="smartusername-check smartusername-self-only" data-self="<?php echo $is_self ? '1' : '0'; ?>">
@@ -417,6 +452,40 @@ class SmartUsername_Admin {
 
 						<div class="smartusername-actions">
 							<?php submit_button( __( 'Change Username', 'smartusername' ), 'primary large', 'smartusername_submit', false ); ?>
+						</div>
+					</form>
+
+					<form method="post" action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>" class="smartusername-card" id="smartusername-protection" aria-labelledby="smartusername-protection-title">
+						<h2 class="smartusername-card-title" id="smartusername-protection-title"><?php esc_html_e( 'Login name protection', 'smartusername' ); ?></h2>
+						<p class="description smartusername-card-intro"><?php esc_html_e( 'WordPress shows author slugs, which usually are login names, in several public places. Close them so attackers have to guess the username as well as the password.', 'smartusername' ); ?></p>
+						<?php settings_fields( SmartUsername_Settings::GROUP ); ?>
+						<input type="hidden" name="<?php echo esc_attr( SmartUsername_Settings::OPTION ); ?>[_section]" value="protection">
+						<fieldset class="smartusername-field smartusername-options">
+							<legend class="screen-reader-text"><?php esc_html_e( 'Login name protection', 'smartusername' ); ?></legend>
+							<label class="smartusername-check">
+								<input type="checkbox" name="<?php echo esc_attr( SmartUsername_Settings::OPTION ); ?>[hide_logins]" value="1" <?php checked( $settings['hide_logins'] ); ?>>
+								<span>
+									<strong><?php esc_html_e( 'Hide login names from visitors', 'smartusername' ); ?></strong>
+									<span class="description"><?php esc_html_e( 'Closes the REST API users list to visitors, sends ?author=1 lookups to the home page, drops the users sitemap, removes the author URL from embeds and shows one login error for any wrong username or password. Logged-in authors and editors keep the block editor tools.', 'smartusername' ); ?></span>
+								</span>
+							</label>
+							<label class="smartusername-check">
+								<input type="checkbox" name="<?php echo esc_attr( SmartUsername_Settings::OPTION ); ?>[disable_archives]" value="1" <?php checked( $settings['disable_archives'] ); ?>>
+								<span>
+									<strong><?php esc_html_e( 'Turn off author archives', 'smartusername' ); ?></strong>
+									<span class="description"><?php esc_html_e( 'For sites that do not need author pages. Author links and author pages go to the home page, so no author slug is public at all.', 'smartusername' ); ?></span>
+								</span>
+							</label>
+							<label class="smartusername-check">
+								<input type="checkbox" name="<?php echo esc_attr( SmartUsername_Settings::OPTION ); ?>[trap]" value="1" <?php checked( $settings['trap'] ); ?>>
+								<span>
+									<strong><?php esc_html_e( 'Count login attempts with trap usernames', 'smartusername' ); ?></strong>
+									<span class="description"><?php esc_html_e( 'Names nobody uses, like admin, plus old names you kept as traps. Attempts are refused as usual and counted on the Dashboard. No IP addresses are stored.', 'smartusername' ); ?></span>
+								</span>
+							</label>
+						</fieldset>
+						<div class="smartusername-actions">
+							<?php submit_button( __( 'Save protection', 'smartusername' ), 'secondary', 'submit', false ); ?>
 						</div>
 					</form>
 
@@ -515,6 +584,7 @@ class SmartUsername_Admin {
 						<h2 class="smartusername-card-title" id="smartusername-self-title"><?php esc_html_e( 'Self-service renames', 'smartusername' ); ?></h2>
 						<p class="description smartusername-card-intro"><?php esc_html_e( 'Let chosen roles change their own username from Profile > Change Username. The same rules and checks apply, and every change appears in the log.', 'smartusername' ); ?></p>
 						<?php settings_fields( SmartUsername_Settings::GROUP ); ?>
+						<input type="hidden" name="<?php echo esc_attr( SmartUsername_Settings::OPTION ); ?>[_section]" value="self">
 						<fieldset class="smartusername-field smartusername-options">
 							<legend class="screen-reader-text"><?php esc_html_e( 'Self-service', 'smartusername' ); ?></legend>
 							<label class="smartusername-check">
@@ -548,28 +618,79 @@ class SmartUsername_Admin {
 				</div>
 
 				<div class="smartusername-side">
-				<section class="smartusername-card smartusername-security <?php echo $risky ? 'has-risk' : 'is-clear'; ?>" aria-labelledby="smartusername-security-title">
+				<?php
+				$verdicts = array(
+					'hidden'  => array( __( 'Hidden', 'smartusername' ), 'dashicons-shield' ),
+					'partial' => array( __( 'Partly hidden', 'smartusername' ), 'dashicons-shield-alt' ),
+					'exposed' => array( __( 'Exposed', 'smartusername' ), 'dashicons-warning' ),
+				);
+				$verdict  = $verdicts[ $exposure['verdict'] ];
+				$slug_fix = wp_list_filter( $exposure['checks'], array( 'id' => 'login' ) );
+				$slug_fix = $slug_fix ? reset( $slug_fix ) : array();
+				?>
+				<section class="smartusername-card smartusername-security is-<?php echo esc_attr( $exposure['verdict'] ); ?>" aria-labelledby="smartusername-security-title">
 					<h2 class="smartusername-card-title" id="smartusername-security-title">
-						<span class="dashicons <?php echo $risky ? 'dashicons-warning' : 'dashicons-shield'; ?>" aria-hidden="true"></span>
-						<?php esc_html_e( 'Security check', 'smartusername' ); ?>
+						<span class="dashicons <?php echo esc_attr( $verdict[1] ); ?>" aria-hidden="true"></span>
+						<?php esc_html_e( 'Exposure check', 'smartusername' ); ?>
+						<span class="smartusername-verdict"><?php echo esc_html( $verdict[0] ); ?></span>
 					</h2>
-					<?php if ( ! $risky ) : ?>
-						<p><?php esc_html_e( 'No account uses a username that login attacks commonly guess, such as admin.', 'smartusername' ); ?></p>
-					<?php else : ?>
-						<p><?php esc_html_e( 'These usernames are among the first that login attacks guess. Renaming them makes attacks much harder.', 'smartusername' ); ?></p>
-						<ul class="smartusername-risky">
-							<?php foreach ( $risky as $risky_user ) : ?>
-								<li>
-									<code><?php echo esc_html( $risky_user->user_login ); ?></code>
-									<a class="button button-small" href="<?php echo esc_url( self::page_url( array( 'user_id' => $risky_user->ID ) ) ); ?>">
-										<?php esc_html_e( 'Rename', 'smartusername' ); ?>
-										<span class="screen-reader-text"><?php echo esc_html( $risky_user->user_login ); ?></span>
-									</a>
-								</li>
-							<?php endforeach; ?>
-						</ul>
-					<?php endif; ?>
+					<ul class="smartusername-checks">
+						<?php foreach ( $exposure['checks'] as $check ) : ?>
+							<li class="is-<?php echo esc_attr( $check['status'] ); ?>">
+								<span class="dashicons <?php echo esc_attr( 'leak' === $check['status'] ? 'dashicons-dismiss' : ( 'partial' === $check['status'] ? 'dashicons-marker' : 'dashicons-yes-alt' ) ); ?>" aria-hidden="true"></span>
+								<span>
+									<strong><?php echo esc_html( $check['label'] ); ?></strong>
+									<span class="screen-reader-text"><?php echo esc_html( 'leak' === $check['status'] ? __( 'Exposed:', 'smartusername' ) : __( 'OK:', 'smartusername' ) ); ?></span>
+									<span class="description"><?php echo esc_html( $check['note'] ); ?></span>
+								</span>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+					<div class="smartusername-security-actions">
+						<?php if ( ! $settings['hide_logins'] ) : ?>
+							<a class="button button-primary" href="#smartusername-protection"><?php esc_html_e( 'Turn on protection', 'smartusername' ); ?></a>
+						<?php endif; ?>
+						<?php if ( ! empty( $slug_fix['users'] ) ) : ?>
+							<form method="post" action="<?php echo esc_url( self::page_url() ); ?>">
+								<?php wp_nonce_field( 'smartusername_fix_slugs', 'smartusername_fix_nonce' ); ?>
+								<input type="hidden" name="smartusername_action" value="fix_slugs">
+								<button type="submit" class="button">
+									<?php
+									/* translators: %d: number of authors. */
+									echo esc_html( sprintf( _n( 'Fix %d author slug', 'Fix %d author slugs', count( $slug_fix['users'] ), 'smartusername' ), count( $slug_fix['users'] ) ) );
+									?>
+								</button>
+							</form>
+						<?php endif; ?>
+						<?php foreach ( $risky as $risky_user ) : ?>
+							<a class="button" href="<?php echo esc_url( self::page_url( array( 'user_id' => $risky_user->ID ) ) ); ?>">
+								<?php
+								/* translators: %s: username. */
+								echo esc_html( sprintf( __( 'Rename %s', 'smartusername' ), $risky_user->user_login ) );
+								?>
+							</a>
+						<?php endforeach; ?>
+					</div>
+					<p class="smartusername-outside">
+						<a href="<?php echo esc_url( SmartUsername_Security::outside_scan_url() ); ?>" target="_blank" rel="noopener">
+							<?php esc_html_e( 'Check from outside with the free Username Exposure Checker', 'smartusername' ); ?>
+							<span class="screen-reader-text"><?php esc_html_e( '(opens digitalpritam.in in a new tab)', 'smartusername' ); ?></span>
+							<span class="dashicons dashicons-external" aria-hidden="true"></span>
+						</a>
+						<span class="description"><?php esc_html_e( 'Opens digitalpritam.in with this site address filled in. Nothing is sent until you click.', 'smartusername' ); ?></span>
+					</p>
 				</section>
+				<?php
+				$trap_total = SmartUsername_Trap::recent_total();
+				if ( $settings['trap'] && $trap_total ) :
+					?>
+					<section class="smartusername-card smartusername-trap-card" aria-label="<?php esc_attr_e( 'Login attacks caught', 'smartusername' ); ?>">
+						<p class="smartusername-trap-total">
+							<strong><?php echo esc_html( number_format_i18n( $trap_total ) ); ?></strong>
+							<span><?php esc_html_e( 'login attempts used a trap username in the last 30 days', 'smartusername' ); ?></span>
+						</p>
+					</section>
+				<?php endif; ?>
 				<aside class="smartusername-card" aria-labelledby="smartusername-tips-title">
 					<h2 class="smartusername-card-title" id="smartusername-tips-title"><?php esc_html_e( 'Good to know', 'smartusername' ); ?></h2>
 					<ul class="smartusername-tips">

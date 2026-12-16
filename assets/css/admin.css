@@ -339,6 +339,126 @@
 	margin: 0 0 8px;
 }
 
+/* Exposure check */
+.smartusername-verdict {
+	margin-left: auto;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #fff;
+	background: var(--smartusername-bad);
+}
+
+.smartusername-security.is-partial .smartusername-verdict {
+	color: #1d2327;
+	background: #f0c33c;
+}
+
+.smartusername-security.is-hidden .smartusername-verdict {
+	background: var(--smartusername-ok);
+}
+
+.smartusername-security.is-exposed {
+	border-left: 4px solid var(--smartusername-bad);
+}
+
+.smartusername-security.is-partial {
+	border-left: 4px solid #dba617;
+}
+
+.smartusername-security.is-hidden {
+	border-left: 4px solid var(--smartusername-ok);
+}
+
+.smartusername-checks {
+	margin: 0 0 14px;
+}
+
+.smartusername-checks li {
+	display: flex;
+	gap: 8px;
+	margin: 0 0 10px;
+	line-height: 1.4;
+}
+
+.smartusername-checks li > span:last-child {
+	min-width: 0;
+}
+
+.smartusername-checks strong {
+	display: block;
+	color: var(--smartusername-text);
+	font-weight: 600;
+}
+
+.smartusername-checks .description {
+	display: block;
+	font-size: 12px;
+}
+
+.smartusername-checks .is-leak .dashicons {
+	color: var(--smartusername-bad);
+}
+
+.smartusername-checks .is-partial .dashicons {
+	color: #996800;
+}
+
+.smartusername-checks .is-safe .dashicons {
+	color: var(--smartusername-ok);
+}
+
+.smartusername-security-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 14px;
+}
+
+.smartusername-security-actions form {
+	margin: 0;
+}
+
+.smartusername-outside {
+	margin: 0;
+	padding-top: 12px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.smartusername-outside a {
+	font-weight: 600;
+	text-decoration: none;
+	color: var(--smartusername-accent);
+}
+
+.smartusername-outside .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	vertical-align: -3px;
+}
+
+.smartusername-outside .description {
+	display: block;
+	margin-top: 4px;
+	font-size: 12px;
+}
+
+.smartusername-trap-card .smartusername-trap-total {
+	margin: 0;
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	color: var(--smartusername-muted);
+}
+
+.smartusername-trap-card .smartusername-trap-total strong {
+	font-size: 32px;
+	line-height: 1;
+	color: var(--smartusername-accent);
+}
+
 /* Side panel */
 .smartusername-side {
 	display: grid;

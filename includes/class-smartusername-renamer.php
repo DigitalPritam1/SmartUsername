@@ -123,6 +123,47 @@ class SmartUsername_Renamer {
 	}
 
 	/**
+	 * A public author slug that does not reveal the login: built from the display name,
+	 * or a neutral "author-xxxxxx" when the display name is the login.
+	 *
+	 * @param WP_User $user      User.
+	 * @param string  $new_login Login after the rename (empty to use the current one).
+	 * @return string
+	 */
+	public static function public_slug( $user, $new_login = '' ) {
+		$logins = array_filter( array( sanitize_title( $user->user_login ), sanitize_title( $new_login ) ) );
+		$base   = sanitize_title( (string) $user->display_name );
+		if ( '' === $base || in_array( $base, $logins, true ) || 'admin' === $base ) {
+			$base = 'author-' . substr( md5( $user->ID . wp_salt( 'auth' ) ), 0, 6 );
+		}
+		return self::unique_slug( $base, $user->ID );
+	}
+
+	/**
+	 * Give every public author whose slug is the login a new slug. Old slugs are not redirected,
+	 * because a redirect from the login would confirm it.
+	 *
+	 * @return int Number of authors changed.
+	 */
+	public static function fix_public_slugs() {
+		global $wpdb;
+		$changed = 0;
+		foreach ( SmartUsername_Security::slugs_matching_logins() as $row ) {
+			$user = get_userdata( $row->ID );
+			if ( ! $user || true !== self::can_rename( $user ) ) {
+				continue;
+			}
+			$slug = self::public_slug( $user );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Cache is cleared right after.
+			if ( 1 === $wpdb->update( $wpdb->users, array( 'user_nicename' => $slug ), array( 'ID' => $user->ID ), array( '%s' ), array( '%d' ) ) ) {
+				clean_user_cache( $user );
+				++$changed;
+			}
+		}
+		return $changed;
+	}
+
+	/**
 	 * Check who may perform a rename in the given context.
 	 *
 	 * @param WP_User $user    Target user.
@@ -150,7 +191,8 @@ class SmartUsername_Renamer {
 	 * @param array   $args {
 	 *     Optional. Rename options.
 	 *
-	 *     @type bool   $update_slug Also update the author slug. Default false.
+	 *     @type bool   $update_slug Give the author URL a new public slug (from the display name). Default false.
+	 *     @type bool   $keep_trap   Keep the old username as a trap. Default false.
 	 *     @type bool   $notify      Email the user their new username. Default false.
 	 *     @type string $context     admin, self or cli. Default admin.
 	 * }
@@ -167,6 +209,7 @@ class SmartUsername_Renamer {
 			$args,
 			array(
 				'update_slug' => false,
+				'keep_trap'   => false,
 				'notify'      => false,
 				'context'     => 'admin',
 			)
@@ -188,7 +231,7 @@ class SmartUsername_Renamer {
 		$data         = array( 'user_login' => $new_username );
 
 		if ( $args['update_slug'] ) {
-			$candidate = self::unique_slug( $new_username, $user->ID );
+			$candidate = self::public_slug( $user, $new_username );
 			if ( '' !== $candidate && $candidate !== $old_slug ) {
 				$new_slug              = $candidate;
 				$data['user_nicename'] = $new_slug;
@@ -225,6 +268,10 @@ class SmartUsername_Renamer {
 			update_user_meta( $user->ID, SmartUsername_Self_Service::META_LAST, time() );
 		}
 
+		if ( $args['keep_trap'] && strtolower( $old_username ) !== strtolower( $new_username ) ) {
+			SmartUsername_Trap::keep( $old_username );
+		}
+
 		$change = array(
 			'time'      => time(),
 			'user_id'   => (int) $user->ID,
@@ -235,6 +282,7 @@ class SmartUsername_Renamer {
 			'by'        => get_current_user_id(),
 			'via'       => $context,
 			'emailed'   => null,
+			'trap'      => $args['keep_trap'] && strtolower( $old_username ) !== strtolower( $new_username ),
 		);
 
 		if ( $args['notify'] && ! $is_actor ) {

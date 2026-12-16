@@ -117,6 +117,49 @@ class SmartUsername_CLI {
 	}
 
 	/**
+	 * Show where login names are visible, the same areas the free online checker scans.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--format=<format>]
+	 * : Output format.
+	 * ---
+	 * default: table
+	 * options:
+	 *   - table
+	 *   - json
+	 * ---
+	 *
+	 * @param array $args       Positional arguments.
+	 * @param array $assoc_args Flags.
+	 */
+	public function exposure( $args, $assoc_args ) {
+		$report = SmartUsername_Security::exposure();
+		$rows   = array();
+		foreach ( $report['checks'] as $check ) {
+			$rows[] = array(
+				'check'  => $check['label'],
+				'status' => $check['status'],
+				'note'   => $check['note'],
+			);
+		}
+		if ( 'json' === $assoc_args['format'] ) {
+			WP_CLI::line(
+				wp_json_encode(
+					array(
+						'verdict' => $report['verdict'],
+						'checks'  => $rows,
+					)
+				)
+			);
+			return;
+		}
+		WP_CLI\Utils\format_items( 'table', $rows, array( 'check', 'status', 'note' ) );
+		/* translators: %s: verdict. */
+		WP_CLI::log( sprintf( __( 'Verdict: %s', 'smartusername' ), $report['verdict'] ) );
+	}
+
+	/**
 	 * List recent username changes.
 	 *
 	 * ## OPTIONS

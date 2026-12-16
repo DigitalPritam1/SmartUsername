@@ -1,0 +1,15 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "login": true,
+  "landingPage": "/wp-admin/admin.php?page=smartusername",
+  "steps": [
+    {
+      "step": "activatePlugin",
+      "pluginPath": "smartusername/smartusername.php"
+    }
+  ]
+}

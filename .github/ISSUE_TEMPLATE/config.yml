@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://wordpress.org/support/plugin/smartusername/
+    about: Usage questions go to the WordPress.org support forum.
+  - name: Report a security issue
+    url: https://github.com/DigitalPritam1/SmartUsername/security/advisories/new
+    about: Please report vulnerabilities privately.

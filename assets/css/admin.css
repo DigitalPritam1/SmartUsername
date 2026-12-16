@@ -1,0 +1,1125 @@
+/* SmartUsername admin screens. Same design language as the SmartUsername Pro add-on. Loaded on this plugin's own screens only. */
+
+.smartusername-wrap {
+	--su-ink: #0b0b10;
+	--su-ink-2: #33333d;
+	--su-muted: #62626f;
+	--su-dim: #8e8e9a;
+	--su-line: #e6e3ee;
+	--su-line-2: #d7d3e2;
+	--su-bg: #f6f5f9;
+	--su-violet: #6b3cff;
+	--su-violet-2: #5627e8;
+	--su-violet-soft: #f1ecff;
+	--su-violet-line: #dcd0ff;
+	--su-gold: #f5a300;
+	--su-ok: #15803d;
+	--su-ok-soft: #eaf7ee;
+	--su-bad: #d61f45;
+	--su-bad-soft: #fdecef;
+	--su-warn-soft: #fff8e6;
+	--su-warn-line: #f5d58a;
+	--su-r: 14px;
+	--su-shadow: 0 1px 2px rgba(16, 16, 24, 0.04), 0 10px 28px -14px rgba(16, 16, 24, 0.14);
+	--su-ease: cubic-bezier(0.16, 1, 0.3, 1);
+	max-width: 1180px;
+	margin: 16px 20px 0 2px;
+	color: var(--su-ink-2);
+	font-size: 14px;
+	-webkit-font-smoothing: antialiased;
+}
+
+.smartusername-wrap * {
+	box-sizing: border-box;
+}
+
+.smartusername-wrap a {
+	color: var(--su-violet-2);
+}
+
+.smartusername-wrap a:focus,
+.smartusername-wrap button:focus,
+.smartusername-wrap input:focus,
+.smartusername-wrap select:focus,
+.smartusername-wrap summary:focus {
+	outline: 0;
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--su-violet);
+}
+
+.smartusername-i {
+	flex: none;
+	width: 18px;
+	height: 18px;
+}
+
+/* Hero */
+.smartusername-hero {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 22px 24px;
+	overflow: hidden;
+	isolation: isolate;
+	color: #fff;
+	border-radius: 20px;
+	background:
+		radial-gradient(60% 120% at 88% -20%, rgba(139, 107, 255, 0.55), transparent 62%),
+		radial-gradient(40% 90% at 0% 120%, rgba(255, 194, 26, 0.16), transparent 60%),
+		linear-gradient(160deg, #1a0d45, #0f0a26 55%, #09090b);
+}
+
+.smartusername-logo {
+	flex: none;
+	border-radius: 12px;
+	box-shadow: 0 10px 24px -8px rgba(124, 77, 255, 0.8);
+}
+
+.smartusername-mark {
+	flex: none;
+	width: 44px;
+	height: 44px;
+	font-size: 24px;
+	line-height: 44px;
+	text-align: center;
+	color: #fff;
+	border-radius: 12px;
+	background: linear-gradient(135deg, #8b6bff, #5627e8);
+	box-shadow: 0 10px 24px -8px rgba(124, 77, 255, 0.8);
+}
+
+.smartusername-hero-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.smartusername-wrap .smartusername-hero h1 {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: -0.02em;
+	color: #fff;
+}
+
+.smartusername-chip {
+	padding: 5px 8px;
+	font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #e6e0ff;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 999px;
+}
+
+.smartusername-hero-text p {
+	margin: 4px 0 0;
+	font-size: 13.5px;
+	color: #c4c1d4;
+}
+
+.smartusername-hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.smartusername-wrap .smartusername-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 40px;
+	padding: 0 14px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #fff;
+	text-decoration: none;
+	white-space: nowrap;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.08);
+	transition: border-color 0.2s, transform 0.2s var(--su-ease);
+}
+
+.smartusername-wrap .smartusername-pill:hover {
+	color: #fff;
+	border-color: rgba(255, 255, 255, 0.4);
+	transform: translateY(-1px);
+}
+
+.smartusername-pill i {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #4ade80;
+	box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.18);
+}
+
+.smartusername-pill.is-bad i {
+	background: #ff5c7a;
+	box-shadow: 0 0 0 4px rgba(255, 92, 122, 0.2);
+}
+
+/* Shell: sidebar + main */
+.smartusername-shell {
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	gap: 22px;
+	align-items: start;
+	margin-top: 20px;
+}
+
+.smartusername-side {
+	position: sticky;
+	top: 46px;
+	display: grid;
+	gap: 2px;
+	padding: 8px;
+	background: #fff;
+	border: 1px solid var(--su-line);
+	border-radius: 16px;
+	box-shadow: var(--su-shadow);
+}
+
+.smartusername-wrap .smartusername-side a {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	padding: 10px 12px;
+	font-weight: 500;
+	color: var(--su-ink-2);
+	text-decoration: none;
+	border-radius: 10px;
+	transition: background 0.2s, color 0.2s;
+}
+
+.smartusername-side a > span:first-of-type {
+	flex: 1;
+	min-width: 0;
+}
+
+.smartusername-side a .smartusername-i {
+	color: var(--su-dim);
+}
+
+.smartusername-wrap .smartusername-side a:hover {
+	color: var(--su-ink);
+	background: var(--su-bg);
+}
+
+.smartusername-wrap .smartusername-side a.is-on {
+	color: var(--su-violet-2);
+	background: var(--su-violet-soft);
+}
+
+.smartusername-side a.is-on .smartusername-i {
+	color: var(--su-violet);
+}
+
+.smartusername-side a.is-locked > span:first-of-type::after {
+	content: "";
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	margin-left: 8px;
+	vertical-align: middle;
+	border-radius: 50%;
+	background: var(--su-gold);
+}
+
+.smartusername-side-label {
+	margin: 10px 12px 4px;
+	padding-top: 10px;
+	font: 600 10.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--su-dim);
+	border-top: 1px solid var(--su-line);
+}
+
+.smartusername-side-foot {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+	justify-content: space-between;
+	margin-top: 6px;
+	padding: 12px 12px 4px;
+	font-size: 12px;
+	color: var(--su-dim);
+	border-top: 1px solid var(--su-line);
+}
+
+.smartusername-wrap .smartusername-side-foot a {
+	display: inline;
+	padding: 0;
+	font-weight: 400;
+	color: var(--su-muted);
+}
+
+.smartusername-wrap .smartusername-side-foot a:hover {
+	color: var(--su-ink);
+	background: none;
+}
+
+.smartusername-badge {
+	min-width: 20px;
+	padding: 0 6px;
+	font-size: 11px;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 20px;
+	text-align: center;
+	color: var(--su-muted);
+	border-radius: 999px;
+	background: var(--su-bg);
+}
+
+.smartusername-badge.is-bad {
+	color: #fff;
+	background: var(--su-bad);
+}
+
+.smartusername-main {
+	min-width: 0;
+}
+
+.smartusername-wrap .smartusername-page-head h2 {
+	margin: 2px 0 4px;
+	font-size: 24px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--su-ink);
+}
+
+.smartusername-page-head p {
+	margin: 0 0 18px;
+	font-size: 14px;
+	color: var(--su-muted);
+}
+
+.smartusername-main > .notice {
+	margin: 0 0 16px;
+}
+
+.smartusername-body {
+	display: grid;
+	gap: 16px;
+	max-width: 760px;
+}
+
+/* Cards */
+.smartusername-card {
+	position: relative;
+	padding: 24px;
+	background: #fff;
+	border: 1px solid var(--su-line);
+	border-radius: var(--su-r);
+	box-shadow: var(--su-shadow);
+}
+
+.smartusername-card-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
+.smartusername-wrap .smartusername-card-title {
+	margin: 0 0 14px;
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: var(--su-ink);
+}
+
+.smartusername-card-head .smartusername-card-title {
+	margin: 0;
+}
+
+/* Alert strip */
+.smartusername-alert {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	padding: 12px 14px 12px 16px;
+	background: var(--su-warn-soft);
+	border: 1px solid var(--su-warn-line);
+	border-radius: var(--su-r);
+}
+
+.smartusername-alert .dashicons {
+	color: #b77900;
+}
+
+.smartusername-alert p {
+	flex: 1 1 240px;
+	margin: 0;
+	font-weight: 600;
+	color: var(--su-ink);
+}
+
+/* Fields */
+.smartusername-field {
+	margin: 0 0 22px;
+	padding: 0;
+	border: 0;
+}
+
+.smartusername-field > label,
+.smartusername-field > legend {
+	display: block;
+	margin-bottom: 8px;
+	padding: 0;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--su-ink);
+}
+
+.smartusername-wrap .smartusername-field select,
+.smartusername-wrap .smartusername-swap input[type="text"] {
+	width: 100%;
+	max-width: none;
+	min-height: 46px;
+	padding: 0 14px;
+	font-size: 15px;
+	color: var(--su-ink);
+	background-color: #fff;
+	border: 1px solid var(--su-line-2);
+	border-radius: 12px;
+	box-shadow: 0 1px 2px rgba(16, 16, 24, 0.04);
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.smartusername-wrap .smartusername-field select {
+	padding-right: 36px;
+}
+
+.smartusername-wrap .smartusername-field select:hover,
+.smartusername-wrap .smartusername-swap input[type="text"]:hover {
+	border-color: var(--su-dim);
+}
+
+.smartusername-wrap .smartusername-field select:focus,
+.smartusername-wrap .smartusername-swap input[type="text"]:focus {
+	border-color: var(--su-violet);
+	box-shadow: 0 0 0 4px rgba(107, 60, 255, 0.14);
+}
+
+.smartusername-swap {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.smartusername-wrap .smartusername-swap code {
+	flex: none;
+	max-width: 45%;
+	overflow: hidden;
+	padding: 0 14px;
+	font-size: 14px;
+	line-height: 44px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	color: var(--su-muted);
+	border: 1px dashed var(--su-line-2);
+	border-radius: 12px;
+	background: var(--su-bg);
+}
+
+.smartusername-arrow {
+	flex: none;
+	font-size: 18px;
+	color: var(--su-violet);
+}
+
+.smartusername-wrap .smartusername-swap input[type="text"] {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.smartusername-wrap .smartusername-swap input[aria-invalid="true"] {
+	border-color: var(--su-bad);
+	box-shadow: 0 0 0 4px rgba(214, 31, 69, 0.1);
+}
+
+.smartusername-wrap .description {
+	color: var(--su-muted);
+}
+
+.smartusername-field p.description {
+	margin: 8px 0 0;
+	font-size: 12.5px;
+}
+
+.smartusername-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin: 10px 0 0;
+	padding: 5px 10px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--su-muted);
+	border-radius: 999px;
+	background: var(--su-bg);
+}
+
+.smartusername-status:empty {
+	display: none;
+}
+
+.smartusername-status.is-valid {
+	color: var(--su-ok);
+	background: var(--su-ok-soft);
+}
+
+.smartusername-status.is-invalid {
+	color: var(--su-bad);
+	background: var(--su-bad-soft);
+}
+
+.smartusername-status.is-valid::before,
+.smartusername-status.is-invalid::before {
+	font-family: dashicons;
+	font-size: 16px;
+	line-height: 1;
+}
+
+.smartusername-status.is-valid::before {
+	content: "\f147";
+}
+
+.smartusername-status.is-invalid::before {
+	content: "\f158";
+}
+
+/* Checkboxes */
+.smartusername-check {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 12px 0;
+	cursor: pointer;
+}
+
+.smartusername-wrap .smartusername-check input[type="checkbox"],
+.smartusername-wrap .smartusername-roles input[type="checkbox"] {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	margin: 1px 0 0;
+	border-color: var(--su-line-2);
+	border-radius: 5px;
+}
+
+.smartusername-wrap input[type="checkbox"]:checked {
+	background: var(--su-violet);
+	border-color: var(--su-violet);
+}
+
+.smartusername-wrap input[type="checkbox"]:checked::before {
+	filter: brightness(0) invert(1);
+}
+
+.smartusername-check > span {
+	display: grid;
+	gap: 3px;
+	min-width: 0;
+}
+
+.smartusername-check strong {
+	font-weight: 600;
+	color: var(--su-ink);
+}
+
+.smartusername-toggle + .smartusername-toggle {
+	border-top: 1px solid var(--su-line);
+}
+
+.smartusername-confirm {
+	margin: -8px 0 14px;
+	padding: 12px 14px;
+	border: 1px solid var(--su-warn-line);
+	border-radius: 12px;
+	background: var(--su-warn-soft);
+}
+
+.smartusername-self-only[hidden],
+.smartusername-others-only[hidden] {
+	display: none;
+}
+
+/* Options, folded */
+.smartusername-more {
+	margin: 0 0 22px;
+	border: 1px solid var(--su-line);
+	border-radius: 12px;
+	background: #fcfcfe;
+}
+
+.smartusername-more summary {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 14px;
+	font-weight: 600;
+	color: var(--su-ink);
+	list-style: none;
+	cursor: pointer;
+	border-radius: 12px;
+}
+
+.smartusername-more summary::-webkit-details-marker {
+	display: none;
+}
+
+.smartusername-more summary::before {
+	content: "\f345";
+	font-family: dashicons;
+	font-size: 16px;
+	color: var(--su-dim);
+	transition: transform 0.2s var(--su-ease);
+}
+
+.smartusername-more[open] summary::before {
+	transform: rotate(90deg);
+}
+
+.smartusername-more .smartusername-check {
+	margin: 0 14px;
+	border-top: 1px solid var(--su-line);
+}
+
+/* Actions and buttons */
+.smartusername-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 16px;
+	margin-top: 4px;
+}
+
+.smartusername-actions > .description {
+	font-size: 12.5px;
+}
+
+.wp-core-ui .smartusername-wrap .button-primary {
+	display: inline-flex;
+	align-items: center;
+	min-height: 40px;
+	padding: 0 18px;
+	font-size: 13.5px;
+	font-weight: 600;
+	color: #fff;
+	background: var(--su-ink);
+	border: 0;
+	border-radius: 10px;
+	box-shadow: none;
+	transition: transform 0.2s var(--su-ease), background 0.2s;
+}
+
+.wp-core-ui .smartusername-wrap .button-primary:hover,
+.wp-core-ui .smartusername-wrap .button-primary:focus {
+	color: #fff;
+	background: #26262e;
+	transform: translateY(-1px);
+}
+
+.wp-core-ui .smartusername-wrap .button-primary.button-large {
+	min-height: 46px;
+	padding: 0 24px;
+	font-size: 14px;
+}
+
+.wp-core-ui .smartusername-wrap .button:not(.button-primary) {
+	display: inline-flex;
+	align-items: center;
+	min-height: 34px;
+	padding: 0 14px;
+	font-weight: 600;
+	color: var(--su-ink);
+	background: #fff;
+	border: 1px solid var(--su-line-2);
+	border-radius: 10px;
+	transition: border-color 0.2s, background 0.2s;
+}
+
+.wp-core-ui .smartusername-wrap .button:not(.button-primary):hover {
+	border-color: var(--su-dim);
+	background: var(--su-bg);
+}
+
+.wp-core-ui .smartusername-wrap .button-small:not(.button-primary) {
+	min-height: 30px;
+	padding: 0 12px;
+	font-size: 12.5px;
+}
+
+.wp-core-ui .smartusername-wrap .button-link-delete {
+	font-weight: 600;
+	color: var(--su-bad);
+}
+
+/* Protection status */
+.smartusername-verdict-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+}
+
+.smartusername-verdict-row > .dashicons {
+	flex: none;
+	width: 44px;
+	height: 44px;
+	font-size: 24px;
+	line-height: 44px;
+	text-align: center;
+	border-radius: 12px;
+}
+
+.smartusername-verdict-row > div {
+	flex: 1;
+	min-width: 0;
+}
+
+.smartusername-wrap .smartusername-verdict-row h2 {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--su-ink);
+}
+
+.smartusername-verdict-row p {
+	margin: 6px 0 0;
+	color: var(--su-muted);
+}
+
+.smartusername-status-card.is-exposed .smartusername-verdict-row > .dashicons {
+	color: var(--su-bad);
+	background: var(--su-bad-soft);
+}
+
+.smartusername-status-card.is-hidden .smartusername-verdict-row > .dashicons {
+	color: var(--su-ok);
+	background: var(--su-ok-soft);
+}
+
+.smartusername-meter {
+	height: 8px;
+	margin-top: 12px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--su-bad-soft);
+}
+
+.smartusername-meter span {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, #22c55e, var(--su-ok));
+}
+
+.smartusername-status-card.is-hidden .smartusername-meter {
+	background: var(--su-ok-soft);
+}
+
+.smartusername-wrap .smartusername-meter-label {
+	margin: 6px 0 0;
+	font-size: 12.5px;
+}
+
+.smartusername-quickfix {
+	margin: 14px 0 0;
+}
+
+.smartusername-checks {
+	margin: 20px 0 0;
+	overflow: hidden;
+	border: 1px solid var(--su-line);
+	border-radius: 12px;
+}
+
+.smartusername-checks li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 10px;
+	margin: 0;
+	padding: 12px 14px;
+}
+
+.smartusername-checks li + li {
+	border-top: 1px solid var(--su-line);
+}
+
+.smartusername-checks li.is-leak {
+	background: #fffafb;
+}
+
+.smartusername-checks li .description {
+	flex: 1 1 100%;
+	padding-left: 30px;
+	font-size: 12.5px;
+}
+
+.smartusername-checks li .button,
+.smartusername-checks li form {
+	margin-left: auto;
+}
+
+.smartusername-checks .dashicons {
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+}
+
+.smartusername-checks .is-leak .dashicons {
+	color: var(--su-bad);
+}
+
+.smartusername-checks .is-safe .dashicons {
+	color: var(--su-ok);
+}
+
+.smartusername-checks strong {
+	font-weight: 600;
+	color: var(--su-ink);
+}
+
+.smartusername-checks .is-safe strong {
+	font-weight: 500;
+	color: var(--su-muted);
+}
+
+.smartusername-inline {
+	display: inline;
+	margin: 0;
+}
+
+.smartusername-wrap .smartusername-outside {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.smartusername-outside .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+/* History */
+.smartusername-table-wrap {
+	overflow-x: auto;
+	border: 1px solid var(--su-line);
+	border-radius: 12px;
+}
+
+.smartusername-wrap .smartusername-log {
+	border: 0;
+	box-shadow: none;
+}
+
+.smartusername-wrap .smartusername-log thead th {
+	padding: 10px 12px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--su-dim);
+	background: var(--su-bg);
+}
+
+.smartusername-wrap .smartusername-log td {
+	padding: 12px;
+	vertical-align: middle;
+}
+
+.smartusername-log code {
+	padding: 2px 6px;
+	font-size: 12px;
+	border-radius: 6px;
+}
+
+.smartusername-table-wrap + .description {
+	margin: 10px 0 0;
+	font-size: 12.5px;
+}
+
+.smartusername-empty {
+	margin: 0;
+	color: var(--su-muted);
+}
+
+/* Settings */
+.smartusername-roles {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.smartusername-roles label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	border: 1px solid var(--su-line);
+	border-radius: 10px;
+	cursor: pointer;
+	transition: border-color 0.2s, background 0.2s;
+}
+
+.smartusername-roles label:hover {
+	border-color: var(--su-violet-line);
+	background: var(--su-violet-soft);
+}
+
+.smartusername-wrap .smartusername-field .small-text {
+	min-height: 40px;
+	border-color: var(--su-line-2);
+	border-radius: 10px;
+}
+
+/* Pro add-on panel (information only) */
+.smartusername-locked {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+	gap: 28px;
+	align-items: center;
+	padding: 32px;
+	color: #fff;
+	border-radius: 20px;
+	background:
+		radial-gradient(60% 100% at 100% 0%, rgba(255, 194, 26, 0.16), transparent 60%),
+		radial-gradient(70% 100% at 0% 100%, rgba(139, 107, 255, 0.4), transparent 60%),
+		#0f0b24;
+	box-shadow: 0 30px 70px -36px rgba(40, 15, 120, 0.7);
+}
+
+.smartusername-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font: 600 11.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: #ffd47a;
+}
+
+.smartusername-eyebrow .smartusername-i {
+	width: 16px;
+	height: 16px;
+}
+
+.smartusername-wrap .smartusername-locked h3 {
+	margin: 12px 0 10px;
+	font-size: 22px;
+	line-height: 1.3;
+	letter-spacing: -0.02em;
+	color: #fff;
+}
+
+.smartusername-locked p {
+	margin: 0 0 20px;
+	color: #c4c1d4;
+}
+
+.smartusername-wrap .smartusername-btn-gold {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 42px;
+	padding: 0 18px;
+	font-weight: 700;
+	color: #1b1040;
+	text-decoration: none;
+	border-radius: 10px;
+	background: linear-gradient(180deg, #ffe29a, #f5a300);
+	box-shadow: 0 8px 22px -10px rgba(245, 163, 0, 0.9);
+	transition: transform 0.2s var(--su-ease);
+}
+
+.smartusername-wrap .smartusername-btn-gold:hover,
+.smartusername-wrap .smartusername-btn-gold:focus {
+	color: #1b1040;
+	transform: translateY(-1px);
+}
+
+.smartusername-btn-gold .smartusername-i {
+	width: 16px;
+	height: 16px;
+}
+
+.smartusername-locked ul {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+}
+
+.smartusername-locked li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 10px 12px;
+	color: #e4e1f0;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.04);
+}
+
+.smartusername-locked li .smartusername-i {
+	color: #b9a6ff;
+}
+
+.smartusername-locked li.is-on {
+	color: #fff;
+	border-color: rgba(255, 212, 122, 0.5);
+	background: rgba(255, 212, 122, 0.08);
+}
+
+.smartusername-locked li.is-on .smartusername-i {
+	color: #ffd47a;
+}
+
+/* Self-service screen */
+.smartusername-wrap > .smartusername-card,
+.smartusername-wrap > form.smartusername-card {
+	max-width: 640px;
+	margin-top: 20px;
+}
+
+/* Review line, shown once after a successful rename */
+.smartusername-review {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 14px;
+	margin: -6px 0 16px;
+	font-size: 13px;
+	color: var(--su-muted);
+}
+
+.smartusername-wrap .smartusername-review a {
+	font-weight: 600;
+}
+
+.smartusername-wrap .smartusername-review-hide {
+	font-weight: 400;
+	color: var(--su-dim);
+}
+
+/* Busy state on submit */
+.smartusername-busy {
+	opacity: 0.7;
+	cursor: progress;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.smartusername-wrap *,
+	.smartusername-wrap *::before {
+		transition: none !important;
+	}
+}
+
+@media (max-width: 960px) {
+	.smartusername-shell {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.smartusername-side {
+		position: static;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+	}
+
+	.smartusername-wrap .smartusername-side a {
+		flex: 1 1 auto;
+		justify-content: center;
+		padding: 9px 12px;
+	}
+
+	.smartusername-side a > span:first-of-type {
+		flex: none;
+	}
+
+	.smartusername-side-label {
+		flex-basis: 100%;
+	}
+
+	.smartusername-side-foot {
+		flex-basis: 100%;
+	}
+
+	.smartusername-locked {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 24px;
+	}
+}
+
+@media (max-width: 782px) {
+	.smartusername-wrap {
+		margin-right: 10px;
+	}
+
+	.smartusername-side {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.smartusername-side::-webkit-scrollbar {
+		display: none;
+	}
+
+	.smartusername-wrap .smartusername-side a {
+		flex: none;
+		white-space: nowrap;
+	}
+
+	.smartusername-side-label,
+	.smartusername-side-foot {
+		display: none;
+	}
+
+	.smartusername-hero {
+		flex-wrap: wrap;
+		padding: 18px;
+	}
+
+	.smartusername-hero-actions {
+		flex-basis: 100%;
+	}
+
+	.smartusername-card {
+		padding: 20px 16px;
+	}
+
+	.smartusername-swap {
+		flex-wrap: wrap;
+	}
+
+	.smartusername-wrap .smartusername-swap code {
+		max-width: 100%;
+	}
+
+	.smartusername-wrap .smartusername-swap input[type="text"] {
+		flex-basis: 100%;
+	}
+
+	.smartusername-arrow {
+		display: none;
+	}
+}

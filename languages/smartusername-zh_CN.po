@@ -1,0 +1,980 @@
+# Copyright (C) 2026 Pritam Sonone
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartUsername – Change Username & Admin Username Safely 1.5.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/smartusername\n"
+"POT-Creation-Date: 2026-10-29T18:12:55+00:00\n"
+"PO-Revision-Date: 2026-10-30 12:00+0530\n"
+"Last-Translator: Pritam Sonone <contact@digitalpritam.in>\n"
+"Language-Team: Chinese (China)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: smartusername\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: smartusername.php
+msgid "SmartUsername – Change Username & Admin Username Safely"
+msgstr "SmartUsername – Change Username & Admin Username Safely"
+
+#. Plugin URI of the plugin
+#: smartusername.php
+msgid "https://wordpress.org/plugins/smartusername/"
+msgstr "https://wordpress.org/plugins/smartusername/"
+
+#. Description of the plugin
+#: smartusername.php
+msgid ""
+"Change any WordPress username, including the admin username, and hide login "
+"names from attackers: rename any user, exposure check, login name "
+"protection, trap usernames, author slug redirects, self-service and WP-CLI."
+msgstr ""
+"更改任何 WordPress "
+"用户名（包括管理员用户名），并向攻击者隐藏登录名：重命名任何用户、暴露检查、登录名保护、陷阱用户名、作者别名重定向、自助修改和 WP-CLI。"
+
+#. Author of the plugin
+#: smartusername.php
+msgid "Pritam Sonone"
+msgstr "Pritam Sonone"
+
+#. Author URI of the plugin
+#: smartusername.php
+msgid "https://profiles.wordpress.org/digitalpritam/"
+msgstr "https://profiles.wordpress.org/digitalpritam/"
+
+#: includes/class-smartusername-admin.php:61
+#: includes/class-smartusername-admin.php:62
+#: includes/class-smartusername-admin.php:594
+msgid "SmartUsername"
+msgstr "SmartUsername"
+
+#: includes/class-smartusername-admin.php:72
+#: includes/class-smartusername-admin.php:231
+#: includes/class-smartusername-self-service.php:110
+#: includes/class-smartusername-self-service.php:111
+#: includes/class-smartusername-self-service.php:178
+msgid "Change Username"
+msgstr "更改用户名"
+
+#: includes/class-smartusername-admin.php:77
+#: includes/class-smartusername-admin.php:79
+#: includes/class-smartusername-admin.php:218
+#: includes/class-smartusername-admin.php:449
+msgid "SmartUsername Pro"
+msgstr "SmartUsername Pro"
+
+#: includes/class-smartusername-admin.php:77
+#: includes/class-smartusername-admin.php:594
+msgid "Pro"
+msgstr "Pro"
+
+#: includes/class-smartusername-admin.php:77
+msgid "Active"
+msgstr "已启用"
+
+#: includes/class-smartusername-admin.php:79
+#: includes/class-smartusername-admin.php:631
+msgid "Pro add-on"
+msgstr "Pro 附加组件"
+
+#. translators: 1: number of characters typed, 2: maximum allowed.
+#: includes/class-smartusername-admin.php:144
+#, php-format
+msgid "%1$d / %2$d characters"
+msgstr "%1$d / %2$d 个字符"
+
+#: includes/class-smartusername-admin.php:145
+msgid "Checking availability..."
+msgstr "正在检查可用性..."
+
+#: includes/class-smartusername-admin.php:146
+msgid ""
+"Could not check right now. The name will be checked again when you save."
+msgstr "目前无法检查。保存时会再次检查该名称。"
+
+#: includes/class-smartusername-admin.php:147
+msgid "Clear the rename log? This cannot be undone."
+msgstr "要清空重命名日志吗？此操作无法撤销。"
+
+#: includes/class-smartusername-admin.php:148
+msgid "Renaming..."
+msgstr "正在重命名..."
+
+#: includes/class-smartusername-admin.php:149
+msgid "Saving..."
+msgstr "正在保存..."
+
+#. translators: %s: username.
+#: includes/class-smartusername-admin.php:167
+#, php-format
+msgid "Change username of %s"
+msgstr "更改 %s 的用户名"
+
+#: includes/class-smartusername-admin.php:168
+#: includes/class-smartusername-admin.php:824
+#: includes/class-smartusername-self-service.php:230
+#: includes/class-smartusername-self-service.php:258
+#: includes/class-smartusername-self-service.php:260
+msgid "Change username"
+msgstr "更改用户名"
+
+#: includes/class-smartusername-admin.php:216
+#: includes/class-smartusername-admin.php:649
+msgid "Docs"
+msgstr "文档"
+
+#: includes/class-smartusername-admin.php:294
+#: includes/class-smartusername-admin.php:372
+#: includes/class-smartusername-admin.php:384
+#: includes/class-smartusername-renamer.php:44
+#: includes/class-smartusername-security.php:293
+msgid "You are not allowed to change usernames."
+msgstr "您无权更改用户名。"
+
+#: includes/class-smartusername-admin.php:315
+#: includes/class-smartusername-admin.php:404
+msgid "That user does not exist."
+msgstr "该用户不存在。"
+
+#: includes/class-smartusername-admin.php:318
+msgid ""
+"You are renaming your own account. Tick the box to confirm that you will be "
+"signed out."
+msgstr "您正在重命名自己的账户。请勾选复选框，确认您将被退出登录。"
+
+#. translators: %s: new username.
+#: includes/class-smartusername-admin.php:339
+#, php-format
+msgid "Your username is now %s."
+msgstr "您的用户名现在是 %s。"
+
+#. translators: 1: old username, 2: new username.
+#: includes/class-smartusername-admin.php:349
+#, php-format
+msgid "Username changed from %1$s to %2$s. Their open sessions were ended."
+msgstr "用户名已从 %1$s 更改为 %2$s。其已打开的会话已结束。"
+
+#. translators: %s: new author slug.
+#: includes/class-smartusername-admin.php:352
+#, php-format
+msgid "Author slug is now %s and the old author URL redirects to it."
+msgstr "作者别名现在是 %s，旧的作者网址会重定向到新网址。"
+
+#. translators: %s: old username.
+#: includes/class-smartusername-admin.php:356
+#, php-format
+msgid ""
+"%s is now a trap: logins with it are refused and counted on the Dashboard."
+msgstr "%s 现在是陷阱用户名：使用它的登录会被拒绝，并计入仪表盘统计。"
+
+#: includes/class-smartusername-admin.php:359
+msgid "An email with the new username was sent to them."
+msgstr "已向其发送包含新用户名的电子邮件。"
+
+#: includes/class-smartusername-admin.php:361
+msgid ""
+"The notification email could not be sent, so please tell them yourself."
+msgstr "无法发送通知邮件，请自行告知对方。"
+
+#: includes/class-smartusername-admin.php:375
+msgid "Rename log cleared."
+msgstr "重命名日志已清空。"
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-admin.php:390
+#, php-format
+msgid "%d author URL no longer shows a login name."
+msgid_plural "%d author URLs no longer show a login name."
+msgstr[0] "%d 个作者网址不再显示登录名。"
+
+#. translators: %s: username.
+#: includes/class-smartusername-admin.php:432
+#: includes/class-smartusername-cli.php:116
+#, php-format
+msgid "%s is available."
+msgstr "%s 可用。"
+
+#. translators: %s: author slug.
+#: includes/class-smartusername-admin.php:434
+#, php-format
+msgid "New slug: %s"
+msgstr "新别名：%s"
+
+#: includes/class-smartusername-admin.php:445
+#: includes/class-smartusername-admin.php:907
+msgid "Rename"
+msgstr "重命名"
+
+#: includes/class-smartusername-admin.php:446
+#: includes/class-smartusername-admin.php:563
+#: includes/class-smartusername-admin.php:920
+msgid "Protection"
+msgstr "保护"
+
+#: includes/class-smartusername-admin.php:447
+msgid "History"
+msgstr "历史记录"
+
+#: includes/class-smartusername-admin.php:448
+msgid "Settings"
+msgstr "设置"
+
+#: includes/class-smartusername-admin.php:460
+msgid ""
+"Pick a user, type the new name, done. Posts, roles and password stay the "
+"same."
+msgstr "选择用户，输入新名称，即可完成。文章、角色和密码均保持不变。"
+
+#: includes/class-smartusername-admin.php:461
+msgid "Where visitors can see login names, and the switches that hide them."
+msgstr "访客可以看到登录名的位置，以及用于隐藏它们的开关。"
+
+#: includes/class-smartusername-admin.php:462
+msgid "Every username change on this site."
+msgstr "本站的每一次用户名更改。"
+
+#: includes/class-smartusername-admin.php:463
+msgid "Let chosen roles change their own username."
+msgstr "允许所选角色更改自己的用户名。"
+
+#: includes/class-smartusername-admin.php:464
+msgid "An optional add-on. Everything in the free plugin stays free."
+msgstr "可选的附加组件。免费插件中的所有功能仍然免费。"
+
+#: includes/class-smartusername-admin.php:475
+msgid "Bulk rename"
+msgstr "批量重命名"
+
+#: includes/class-smartusername-admin.php:475
+msgid "Rename many users from a CSV, with a preview before anything changes."
+msgstr "通过 CSV 重命名多个用户，并在任何更改生效前提供预览。"
+
+#: includes/class-smartusername-admin.php:476
+msgid "Undo"
+msgstr "撤销"
+
+#: includes/class-smartusername-admin.php:476
+msgid "Reverse any rename in one click, with full searchable history."
+msgstr "一键撤销任何重命名，并提供完整的可搜索历史记录。"
+
+#: includes/class-smartusername-admin.php:477
+msgid "Monitor"
+msgstr "监控"
+
+#: includes/class-smartusername-admin.php:477
+msgid ""
+"Your site is checked from outside every week and after updates, with email "
+"alerts."
+msgstr "每周以及更新后从外部检查您的站点，并发送电子邮件提醒。"
+
+#: includes/class-smartusername-admin.php:478
+msgid "Lockout"
+msgstr "锁定"
+
+#: includes/class-smartusername-admin.php:478
+msgid "Block addresses that keep trying trap usernames."
+msgstr "屏蔽持续尝试陷阱用户名的地址。"
+
+#: includes/class-smartusername-admin.php:479
+msgid "Reports"
+msgstr "报告"
+
+#: includes/class-smartusername-admin.php:479
+msgid "A monthly attack report by email, and a PDF for clients."
+msgstr "每月通过电子邮件发送攻击报告，并提供面向客户的 PDF。"
+
+#: includes/class-smartusername-admin.php:480
+msgid "White label"
+msgstr "白标"
+
+#: includes/class-smartusername-admin.php:480
+msgid "Your agency brand on client sites."
+msgstr "在客户站点上展示您的机构品牌。"
+
+#: includes/class-smartusername-admin.php:551
+msgid "Renaming"
+msgstr "重命名"
+
+#: includes/class-smartusername-admin.php:553
+msgid ""
+"Posts, comments, roles and passwords stay the same. Only the login name "
+"changes."
+msgstr "文章、评论、角色和密码均保持不变。仅登录名会改变。"
+
+#: includes/class-smartusername-admin.php:554
+msgid ""
+"The user is signed out everywhere and logs in again with the new name. "
+"Logging in with the email address always works."
+msgstr "该用户会在所有设备上退出登录，并使用新名称重新登录。使用电子邮件地址登录始终有效。"
+
+#: includes/class-smartusername-admin.php:555
+msgid ""
+"The author URL has its own slug. Update it only if you want the new name in "
+"public URLs; the old URL redirects with a 301."
+msgstr "作者网址有自己的别名。仅当您希望公开网址中出现新名称时才更新它；旧网址会通过 301 重定向。"
+
+#: includes/class-smartusername-admin.php:556
+msgid ""
+"The display name is not changed. Edit it on the user profile if needed."
+msgstr "显示名称不会更改。如有需要，请在用户个人资料中编辑。"
+
+#: includes/class-smartusername-admin.php:564
+msgid ""
+"Hiding login names closes the REST API users list to visitors, sends "
+"?author=1 lookups to the home page, drops the users sitemap, removes the "
+"author URL from embeds and shows one login error for any wrong username or "
+"password. Logged-in authors and editors keep the block editor tools."
+msgstr ""
+"隐藏登录名会对访客关闭 REST API 用户列表，将 ?author=1 "
+"查询转到首页，移除用户站点地图，从嵌入内容中移除作者网址，并且无论用户名或密码哪个错误，都只显示同一条登录错误。已登录的作者和编辑仍可使用区块编辑器工具。"
+
+#: includes/class-smartusername-admin.php:565
+msgid ""
+"Trap usernames are names nobody uses, like admin, plus old names you kept. "
+"Every login with one is refused and counted. No IP addresses are stored."
+msgstr "陷阱用户名是无人使用的名称，例如 admin，以及您保留的旧名称。使用其中任何一个的登录都会被拒绝并计数。不会存储 IP 地址。"
+
+#: includes/class-smartusername-admin.php:568
+msgid "Documentation"
+msgstr "文档"
+
+#: includes/class-smartusername-admin.php:594
+msgid "Free"
+msgstr "免费版"
+
+#: includes/class-smartusername-admin.php:595
+msgid "Rename any user safely and keep login names private."
+msgstr "安全地重命名任何用户，并保持登录名私密。"
+
+#. translators: %d: number of places where login names show.
+#: includes/class-smartusername-admin.php:603
+#, php-format
+msgid "Exposed in %d place"
+msgid_plural "Exposed in %d places"
+msgstr[0] "在 %d 个位置暴露"
+
+#: includes/class-smartusername-admin.php:605
+msgid "Login names hidden"
+msgstr "登录名已隐藏"
+
+#: includes/class-smartusername-admin.php:618
+msgid "SmartUsername sections"
+msgstr "SmartUsername 分区"
+
+#: includes/class-smartusername-admin.php:624
+msgid "issues"
+msgstr "个问题"
+
+#: includes/class-smartusername-admin.php:643
+msgid "(Pro add-on)"
+msgstr "（Pro 附加组件）"
+
+#: includes/class-smartusername-admin.php:649
+msgid "(opens in a new tab)"
+msgstr "（在新标签页中打开）"
+
+#: includes/class-smartusername-admin.php:651
+msgid "Hide Pro items"
+msgstr "隐藏 Pro 项目"
+
+#: includes/class-smartusername-admin.php:669
+msgid "Did this save you time?"
+msgstr "这为您节省时间了吗？"
+
+#: includes/class-smartusername-admin.php:670
+msgid "Leave a quick review"
+msgstr "留下简短评价"
+
+#: includes/class-smartusername-admin.php:670
+msgid "(opens wordpress.org in a new tab)"
+msgstr "（在新标签页中打开 wordpress.org）"
+
+#: includes/class-smartusername-admin.php:671
+msgid "Do not ask again"
+msgstr "不再提示"
+
+#. translators: %s: comma separated usernames.
+#: includes/class-smartusername-admin.php:730
+#, php-format
+msgid "%s is the first username bots try. Rename it."
+msgid_plural "%s are the first usernames bots try. Rename them."
+msgstr[0] "%s 是机器人最先尝试的用户名。请重命名它。"
+
+#: includes/class-smartusername-admin.php:735
+msgid "Visitors can still see your login names."
+msgstr "访客仍然可以看到您的登录名。"
+
+#. translators: %s: username.
+#: includes/class-smartusername-admin.php:744
+#: includes/class-smartusername-security.php:277
+#, php-format
+msgid "Rename %s"
+msgstr "重命名 %s"
+
+#: includes/class-smartusername-admin.php:750
+msgid "Fix exposure"
+msgstr "修复暴露问题"
+
+#: includes/class-smartusername-admin.php:760
+msgid "User"
+msgstr "用户"
+
+#: includes/class-smartusername-admin.php:775
+#: includes/class-smartusername-self-service.php:206
+msgid "New username"
+msgstr "新用户名"
+
+#: includes/class-smartusername-admin.php:777
+#: includes/class-smartusername-self-service.php:208
+msgid "Current username"
+msgstr "当前用户名"
+
+#: includes/class-smartusername-admin.php:782
+#: includes/class-smartusername-self-service.php:213
+msgid "Letters, numbers, spaces and . - _ @"
+msgstr "字母、数字、空格以及 . - _ @"
+
+#: includes/class-smartusername-admin.php:787
+msgid "This is my own account. Sign me out after the change."
+msgstr "这是我自己的账户。更改后请将我退出登录。"
+
+#: includes/class-smartusername-admin.php:791
+msgid "Options"
+msgstr "选项"
+
+#: includes/class-smartusername-admin.php:795
+msgid "Update the author URL"
+msgstr "更新作者网址"
+
+#. translators: %s: current author slug.
+#: includes/class-smartusername-admin.php:800
+#, php-format
+msgid "Now %s. The old URL redirects."
+msgstr "现在是 %s。旧网址会重定向。"
+
+#: includes/class-smartusername-admin.php:811
+msgid "Block the old username"
+msgstr "屏蔽旧用户名"
+
+#: includes/class-smartusername-admin.php:812
+msgid "Logins with it are refused and counted as bots."
+msgstr "使用它的登录会被拒绝，并视为机器人。"
+
+#: includes/class-smartusername-admin.php:818
+msgid "Email the user their new username"
+msgstr "通过电子邮件告知用户其新用户名"
+
+#: includes/class-smartusername-admin.php:825
+msgid "Posts, roles and password stay the same."
+msgstr "文章、角色和密码均保持不变。"
+
+#. translators: %d: number of places.
+#: includes/class-smartusername-admin.php:854
+#, php-format
+msgid "Login names are visible in %d place"
+msgid_plural "Login names are visible in %d places"
+msgstr[0] "登录名在 %d 个位置可见"
+
+#: includes/class-smartusername-admin.php:856
+msgid "Login names are hidden"
+msgstr "登录名已隐藏"
+
+#. translators: 1: places hidden, 2: places checked.
+#: includes/class-smartusername-admin.php:861
+#: includes/class-smartusername-admin.php:867
+#, php-format
+msgid "%1$d of %2$d places hidden"
+msgstr "已隐藏 %2$d 个位置中的 %1$d 个"
+
+#: includes/class-smartusername-admin.php:881
+msgid "Hide login names now"
+msgstr "立即隐藏登录名"
+
+#. translators: %s: number of attempts.
+#: includes/class-smartusername-admin.php:888
+#, php-format
+msgid "%s bot login with a blocked username in the last 30 days."
+msgid_plural "%s bot logins with a blocked username in the last 30 days."
+msgstr[0] "过去 30 天内有 %s 次机器人使用被屏蔽的用户名登录。"
+
+#: includes/class-smartusername-admin.php:899
+msgid "Visible:"
+msgstr "可见："
+
+#: includes/class-smartusername-admin.php:899
+msgid "Hidden:"
+msgstr "已隐藏："
+
+#: includes/class-smartusername-admin.php:904
+msgid "Fix"
+msgstr "修复"
+
+#: includes/class-smartusername-admin.php:909
+msgid "Edit name"
+msgstr "编辑名称"
+
+#: includes/class-smartusername-admin.php:926
+msgid "Hide login names from visitors"
+msgstr "对访客隐藏登录名"
+
+#: includes/class-smartusername-admin.php:927
+msgid ""
+"Closes the user list, author lookups, users sitemap and login hints. "
+"Recommended."
+msgstr "关闭用户列表、作者查询、用户站点地图和登录提示。推荐开启。"
+
+#: includes/class-smartusername-admin.php:933
+msgid "Turn off author pages"
+msgstr "关闭作者页面"
+
+#: includes/class-smartusername-admin.php:934
+msgid "For sites that do not need them. Author links go to the home page."
+msgstr "适用于不需要作者页面的站点。作者链接将转到首页。"
+
+#: includes/class-smartusername-admin.php:940
+msgid "Count bot logins"
+msgstr "统计机器人登录"
+
+#: includes/class-smartusername-admin.php:941
+msgid ""
+"Logins with admin or a blocked old name are refused and counted. No IP "
+"addresses are stored."
+msgstr "使用 admin 或被屏蔽旧名称的登录会被拒绝并计数。不会存储 IP 地址。"
+
+#: includes/class-smartusername-admin.php:945
+#: includes/class-smartusername-admin.php:1105
+msgid "Save"
+msgstr "保存"
+
+#: includes/class-smartusername-admin.php:947
+msgid "Test from outside"
+msgstr "从外部测试"
+
+#: includes/class-smartusername-admin.php:947
+msgid ""
+"(opens the free Username Exposure Checker on digitalpritam.in in a new tab; "
+"nothing is sent until you click)"
+msgstr "（在新标签页中打开 digitalpritam.in 上的免费用户名暴露检查工具；点击之前不会发送任何内容）"
+
+#: includes/class-smartusername-admin.php:964
+msgid "Recent renames"
+msgstr "最近的重命名"
+
+#: includes/class-smartusername-admin.php:969
+msgid "Clear"
+msgstr "清空"
+
+#: includes/class-smartusername-admin.php:974
+msgid "No usernames have been changed yet."
+msgstr "尚未更改任何用户名。"
+
+#: includes/class-smartusername-admin.php:980
+msgid "Change"
+msgstr "更改"
+
+#: includes/class-smartusername-admin.php:981
+msgid "Author URL"
+msgstr "作者网址"
+
+#: includes/class-smartusername-admin.php:982
+msgid "By"
+msgstr "操作者"
+
+#: includes/class-smartusername-admin.php:983
+msgid "Date"
+msgstr "日期"
+
+#: includes/class-smartusername-admin.php:1004
+msgid "Deleted user"
+msgstr "已删除的用户"
+
+#: includes/class-smartusername-admin.php:1006
+msgid "WP-CLI"
+msgstr "WP-CLI"
+
+#: includes/class-smartusername-admin.php:1008
+msgid "The user"
+msgstr "该用户"
+
+#: includes/class-smartusername-admin.php:1020
+msgid "Unchanged"
+msgstr "未更改"
+
+#: includes/class-smartusername-admin.php:1024
+msgid "(email failed)"
+msgstr "（邮件发送失败）"
+
+#. translators: %d: number of entries kept.
+#: includes/class-smartusername-admin.php:1036
+#, php-format
+msgid "Keeps the latest %d change, on this site only."
+msgid_plural "Keeps the latest %d changes, on this site only."
+msgstr[0] "仅在本站保留最近 %d 次更改。"
+
+#: includes/class-smartusername-admin.php:1058
+msgid ""
+"Part of SmartUsername Pro, a separate paid add-on for agencies and busy "
+"sites. This free plugin keeps every feature it has today."
+msgstr "属于 SmartUsername Pro，这是面向机构和高流量站点的独立付费附加组件。此免费插件会保留其现有的所有功能。"
+
+#: includes/class-smartusername-admin.php:1059
+msgid "See Pro plans"
+msgstr "查看 Pro 方案"
+
+#: includes/class-smartusername-admin.php:1059
+msgid "(opens smartusername.com in a new tab)"
+msgstr "（在新标签页中打开 smartusername.com）"
+
+#: includes/class-smartusername-admin.php:1078
+msgid "Let users rename themselves"
+msgstr "允许用户自行重命名"
+
+#: includes/class-smartusername-admin.php:1084
+msgid "Allow it"
+msgstr "允许"
+
+#: includes/class-smartusername-admin.php:1085
+msgid "Adds Profile > Change Username for the roles below. Off by default."
+msgstr "为下列角色添加“个人资料 > 更改用户名”。默认关闭。"
+
+#: includes/class-smartusername-admin.php:1089
+msgid "Roles"
+msgstr "角色"
+
+#: includes/class-smartusername-admin.php:1100
+msgid "Days between changes"
+msgstr "两次更改之间的天数"
+
+#: includes/class-smartusername-admin.php:1102
+msgid "0 means no limit."
+msgstr "0 表示不限制。"
+
+#. translators: %s: user identifier.
+#: includes/class-smartusername-cli.php:41
+#, php-format
+msgid "User not found: %s"
+msgstr "未找到用户：%s"
+
+#. translators: 1: old author slug, 2: new author slug.
+#: includes/class-smartusername-cli.php:87
+#, php-format
+msgid "Author slug changed from %1$s to %2$s."
+msgstr "作者别名已从 %1$s 更改为 %2$s。"
+
+#: includes/class-smartusername-cli.php:90
+msgid "The notification email could not be sent."
+msgstr "无法发送通知邮件。"
+
+#. translators: 1: old username, 2: new username.
+#: includes/class-smartusername-cli.php:93
+#, php-format
+msgid "Username changed from %1$s to %2$s."
+msgstr "用户名已从 %1$s 更改为 %2$s。"
+
+#. translators: %s: verdict.
+#: includes/class-smartusername-cli.php:159
+#, php-format
+msgid "Verdict: %s"
+msgstr "结论：%s"
+
+#. translators: Do not translate USERNAME, OLD_USERNAME, NEW_USERNAME,
+#. SITENAME, LOGINURL, ADMIN_EMAIL: those are placeholders.
+#: includes/class-smartusername-notifier.php:32
+msgid ""
+"Hi ###USERNAME###,\n"
+"\n"
+"The username for your account on ###SITENAME### was changed by an administrator.\n"
+"\n"
+"Old username: ###OLD_USERNAME###\n"
+"New username: ###NEW_USERNAME###\n"
+"\n"
+"Your password has not changed. You can log in with the new username or with your email address:\n"
+"###LOGINURL###\n"
+"\n"
+"If you did not expect this change, please contact the site administrator at ###ADMIN_EMAIL###.\n"
+"\n"
+"Regards,\n"
+"###SITENAME###"
+msgstr ""
+"您好 ###USERNAME###，\n"
+"\n"
+"管理员已更改您在 ###SITENAME### 上的账户用户名。\n"
+"\n"
+"旧用户名：###OLD_USERNAME###\n"
+"新用户名：###NEW_USERNAME###\n"
+"\n"
+"您的密码没有改变。您可以使用新用户名或电子邮件地址登录：\n"
+"###LOGINURL###\n"
+"\n"
+"如果您没有预料到此更改，请联系站点管理员：###ADMIN_EMAIL###。\n"
+"\n"
+"此致，\n"
+"###SITENAME###"
+
+#. translators: %s: site title.
+#: includes/class-smartusername-notifier.php:59
+#, php-format
+msgid "[%s] Your username has been changed"
+msgstr "[%s] 您的用户名已更改"
+
+#: includes/class-smartusername-privacy.php:67
+msgid "Sorry, you are not allowed to list users."
+msgstr "抱歉，您无权列出用户。"
+
+#. translators: %s: lost password URL.
+#: includes/class-smartusername-privacy.php:115
+#, php-format
+msgid ""
+"<strong>Error:</strong> The username, email address or password is "
+"incorrect. <a href=\"%s\">Lost your password?</a>"
+msgstr "<strong>错误：</strong>用户名、电子邮件地址或密码不正确。<a href=\"%s\">忘记密码？</a>"
+
+#: includes/class-smartusername-redirects.php:66
+msgid ""
+"Your username was changed. Please log in with your new username or your "
+"email address."
+msgstr "您的用户名已更改。请使用新用户名或电子邮件地址登录。"
+
+#: includes/class-smartusername-renamer.php:47
+msgid "You are not allowed to edit this user."
+msgstr "您无权编辑此用户。"
+
+#: includes/class-smartusername-renamer.php:50
+#: includes/class-smartusername-renamer.php:176
+msgid "Network super admin usernames cannot be changed with this tool."
+msgstr "无法使用此工具更改网络超级管理员的用户名。"
+
+#: includes/class-smartusername-renamer.php:67
+msgid "Please enter a new username."
+msgstr "请输入新用户名。"
+
+#: includes/class-smartusername-renamer.php:70
+msgid ""
+"The new username has no valid characters. Use letters, numbers, spaces and ."
+" - _ @ only."
+msgstr "新用户名没有有效字符。仅可使用字母、数字、空格以及 . - _ @。"
+
+#: includes/class-smartusername-renamer.php:73
+msgid ""
+"The new username contains characters WordPress does not allow. Use letters, "
+"numbers, spaces and . - _ @ only."
+msgstr "新用户名包含 WordPress 不允许的字符。仅可使用字母、数字、空格以及 . - _ @。"
+
+#. translators: %d: maximum username length.
+#: includes/class-smartusername-renamer.php:79
+#, php-format
+msgid "The new username is too long. It can have at most %d characters."
+msgstr "新用户名太长。最多只能有 %d 个字符。"
+
+#: includes/class-smartusername-renamer.php:86
+msgid "Sorry, that username is not allowed."
+msgstr "抱歉，不允许使用该用户名。"
+
+#: includes/class-smartusername-renamer.php:89
+msgid "The new username is the same as the current one."
+msgstr "新用户名与当前用户名相同。"
+
+#: includes/class-smartusername-renamer.php:93
+msgid "Username already exists. Please choose a different username."
+msgstr "用户名已存在。请选择其他用户名。"
+
+#: includes/class-smartusername-renamer.php:246
+msgid "The username could not be saved. Nothing was changed."
+msgstr "无法保存用户名。未做任何更改。"
+
+#: includes/class-smartusername-security.php:147
+msgid "REST API users list"
+msgstr "REST API 用户列表"
+
+#: includes/class-smartusername-security.php:149
+msgid "Closed to visitors."
+msgstr "已对访客关闭。"
+
+#: includes/class-smartusername-security.php:149
+msgid "Anyone can read author slugs at /wp-json/wp/v2/users."
+msgstr "任何人都可以在 /wp-json/wp/v2/users 读取作者别名。"
+
+#: includes/class-smartusername-security.php:153
+msgid "Author lookups (?author=1)"
+msgstr "作者查询（?author=1）"
+
+#: includes/class-smartusername-security.php:155
+msgid "Lookups go to the home page."
+msgstr "查询会转到首页。"
+
+#: includes/class-smartusername-security.php:155
+msgid "Each lookup redirects to an author URL that shows the slug."
+msgstr "每次查询都会重定向到显示别名的作者网址。"
+
+#: includes/class-smartusername-security.php:159
+msgid "Users sitemap"
+msgstr "用户站点地图"
+
+#: includes/class-smartusername-security.php:161
+msgid "Not published."
+msgstr "未发布。"
+
+#: includes/class-smartusername-security.php:161
+msgid "wp-sitemap-users-1.xml lists every author URL."
+msgstr "wp-sitemap-users-1.xml 列出了每个作者网址。"
+
+#: includes/class-smartusername-security.php:165
+msgid "Embeds (oEmbed author)"
+msgstr "嵌入内容（oEmbed 作者）"
+
+#: includes/class-smartusername-security.php:167
+msgid "Author URL removed from embeds."
+msgstr "嵌入内容中已移除作者网址。"
+
+#: includes/class-smartusername-security.php:167
+msgid "Embed data includes the author URL."
+msgstr "嵌入数据包含作者网址。"
+
+#: includes/class-smartusername-security.php:171
+msgid "Public slugs that are logins"
+msgstr "属于登录名的公开别名"
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-security.php:175
+#, php-format
+msgid "%d author URL shows the login name."
+msgid_plural "%d author URLs show the login name."
+msgstr[0] "%d 个作者网址显示了登录名。"
+
+#: includes/class-smartusername-security.php:176
+msgid "Author URLs are public, but none is a login."
+msgstr "作者网址是公开的，但没有一个是登录名。"
+
+#: includes/class-smartusername-security.php:176
+msgid "Author archives are off."
+msgstr "作者归档已关闭。"
+
+#: includes/class-smartusername-security.php:181
+msgid "Login error messages"
+msgstr "登录错误消息"
+
+#: includes/class-smartusername-security.php:183
+msgid "One message for any wrong username or password."
+msgstr "无论用户名或密码哪个错误，都只显示同一条消息。"
+
+#: includes/class-smartusername-security.php:183
+msgid "The login form confirms which usernames exist."
+msgstr "登录表单会确认哪些用户名存在。"
+
+#: includes/class-smartusername-security.php:187
+msgid "Display names that are logins"
+msgstr "属于登录名的显示名称"
+
+#. translators: %d: number of authors.
+#: includes/class-smartusername-security.php:191
+#, php-format
+msgid "%d author shows the login as the public name on posts."
+msgid_plural "%d authors show the login as the public name on posts."
+msgstr[0] "%d 位作者在文章中以登录名作为公开名称。"
+
+#: includes/class-smartusername-security.php:192
+msgid "Bylines show real names."
+msgstr "署名显示的是真实姓名。"
+
+#: includes/class-smartusername-security.php:197
+msgid "Usernames attacks guess first"
+msgstr "攻击者最先猜测的用户名"
+
+#: includes/class-smartusername-security.php:199
+msgid "None in use."
+msgstr "没有在使用的。"
+
+#: includes/class-smartusername-security.php:256
+msgid "SmartUsername security check:"
+msgstr "SmartUsername 安全检查："
+
+#. translators: %s: comma separated usernames.
+#: includes/class-smartusername-security.php:261
+#, php-format
+msgid ""
+"This account uses a username that login attacks try first: %s. Renaming it "
+"means attackers have to guess the username as well as the password."
+msgid_plural ""
+"These accounts use usernames that login attacks try first: %s. Renaming them"
+" means attackers have to guess the username as well as the password."
+msgstr[0] "此账户使用了登录攻击最先尝试的用户名：%s。重命名后，攻击者除了密码之外还必须猜出用户名。"
+
+#: includes/class-smartusername-security.php:281
+msgid "Dismiss"
+msgstr "忽略"
+
+#: includes/class-smartusername-self-service.php:87
+msgid "You are not allowed to change your username."
+msgstr "您无权更改自己的用户名。"
+
+#. translators: %s: date.
+#: includes/class-smartusername-self-service.php:94
+#: includes/class-smartusername-self-service.php:195
+#, php-format
+msgid "You changed your username recently. You can change it again on %s."
+msgstr "您最近更改过用户名。您可以在 %s 再次更改。"
+
+#: includes/class-smartusername-self-service.php:130
+msgid "Tick the box to confirm that you will be signed out."
+msgstr "请勾选复选框，确认您将被退出登录。"
+
+#: includes/class-smartusername-self-service.php:179
+msgid "Pick a new username for your account."
+msgstr "为您的账户选择一个新用户名。"
+
+#: includes/class-smartusername-self-service.php:219
+msgid ""
+"Sign me out after the change. I will log in with the new username or my "
+"email."
+msgstr "更改后请将我退出登录。我将使用新用户名或电子邮件登录。"
+
+#. translators: %d: number of days.
+#: includes/class-smartusername-self-service.php:223
+#, php-format
+msgid "Next change possible in %d day."
+msgid_plural "Next change possible in %d days."
+msgstr[0] "下次可更改时间：%d 天后。"
+
+#: includes/class-smartusername-self-service.php:231
+msgid "Password, email and content stay the same."
+msgstr "密码、电子邮件和内容均保持不变。"
+
+#: includes/class-smartusername-self-service.php:255
+msgid "Username"
+msgstr "用户名"
+
+#: includes/class-smartusername-trap.php:138
+msgid "Login attacks caught"
+msgstr "已拦截的登录攻击"
+
+#: includes/class-smartusername-trap.php:164
+msgid "login attempts used a trap username in the last 30 days"
+msgstr "过去 30 天内使用陷阱用户名的登录尝试次数"
+
+#: includes/class-smartusername-trap.php:167
+msgid "Attempts per day, last 30 days"
+msgstr "每日尝试次数，最近 30 天"
+
+#: includes/class-smartusername-trap.php:179
+msgid "Usernames bots tried"
+msgstr "机器人尝试过的用户名"
+
+#: includes/class-smartusername-trap.php:186
+msgid ""
+"No attempts yet. Every login with a trap name such as admin is refused and "
+"counted here."
+msgstr "暂无尝试。每次使用 admin 等陷阱名称的登录都会被拒绝并在此计数。"
+
+#. translators: %s: total attempts since the trap was switched on.
+#: includes/class-smartusername-trap.php:192
+#, php-format
+msgid "All time: %s. No IP addresses are stored."
+msgstr "累计：%s。不会存储 IP 地址。"
+
+#: includes/class-smartusername-trap.php:196
+msgid "Exposure check"
+msgstr "暴露检查"

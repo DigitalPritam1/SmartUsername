@@ -1,1 +1,0 @@
-/* Admin scripts for SmartUsername plugin */

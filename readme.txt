@@ -5,7 +5,7 @@ Tags: username, change username, rename user, login security, author slug
 Requires at least: 5.3
 Tested up to: 7.1
 Requires PHP: 7.0
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,10 @@ SmartUsername does not send any data off your site and does not track anything. 
 * Filter `smartusername_notification_email` changes the email (to, subject, message, headers).
 * Filter `smartusername_risky_usernames` changes the list used by the security check.
 * WP-CLI: `wp smartusername rename <user> <new-username> [--slug] [--notify]`, `wp smartusername check <user> <new-username>`, `wp smartusername exposure`, `wp smartusername log [--format=<format>]`.
+
+= SmartUsername Pro =
+
+An optional paid add-on for agencies and busy sites adds a weekly exposure monitor, bulk renames, undo, full history, lockouts, reports and white label. Every feature in this free plugin stays free and complete. See https://smartusername.com/pro/
 
 == Installation ==
 
@@ -140,6 +144,11 @@ The rename log, the settings, the trap names and counts, the stored old author s
 
 == Changelog ==
 
+= 1.4.0 =
+* New: refreshed Change Username screen in the SmartUsername brand style, with clearer cards and buttons.
+* New: loading feedback on every button while a rename or setting is saved.
+* New: Docs link in the Plugins list, and an optional, dismissible card about the SmartUsername Pro add-on on this plugin's own screen only. No features were moved or limited.
+
 = 1.3.0 =
 * New: Exposure check card with a Hidden or Exposed verdict and a fix for each item.
 * New: Login name protection switch (REST users list, ?author=N lookups, users sitemap, oEmbed author, one login error message).
@@ -182,6 +191,9 @@ The rename log, the settings, the trap names and counts, the stored old author s
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Refreshed design and loading feedback on the Change Username screen.
 
 = 1.3.0 =
 Adds an exposure check, one-switch login name protection and trap usernames with an attack counter.

@@ -27,6 +27,8 @@ class SmartUsername_Admin {
 	 * Register hooks.
 	 */
 	public static function init() {
+		add_action( 'admin_post_smartusername_hide_pro', array( __CLASS__, 'hide_pro_card' ) );
+		add_filter( 'plugin_row_meta', array( __CLASS__, 'plugin_row_meta' ), 10, 2 );
 		add_action( 'admin_menu', array( __CLASS__, 'add_menu' ) );
 		add_action( 'admin_init', array( __CLASS__, 'handle_post' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
@@ -82,6 +84,8 @@ class SmartUsername_Admin {
 				'checking'      => __( 'Checking availability...', 'smartusername' ),
 				'checkFailed'   => __( 'Could not check right now. The name will be checked again when you save.', 'smartusername' ),
 				'confirmClear'  => __( 'Clear the rename log? This cannot be undone.', 'smartusername' ),
+				'renaming'      => __( 'Renaming...', 'smartusername' ),
+				'working'       => __( 'Saving...', 'smartusername' ),
 			)
 		);
 	}
@@ -104,6 +108,76 @@ class SmartUsername_Admin {
 			);
 		}
 		return $actions;
+	}
+
+	/**
+	 * Whether SmartUsername Pro is active.
+	 *
+	 * @return bool
+	 */
+	public static function pro_active() {
+		return defined( 'SUP_VERSION' );
+	}
+
+	/**
+	 * Pro add-on card, shown only on this screen. Hidden for good once dismissed, or when Pro is active.
+	 */
+	public static function render_pro_card() {
+		if ( self::pro_active() || get_user_meta( get_current_user_id(), 'smartusername_hide_pro_card', true ) ) {
+			return;
+		}
+		$url     = 'https://smartusername.com/pro/?utm_source=plugin&utm_medium=card&utm_campaign=free';
+		$dismiss = wp_nonce_url( admin_url( 'admin-post.php?action=smartusername_hide_pro' ), 'smartusername_hide_pro' );
+		$items   = array(
+			__( 'Weekly exposure monitor with email alerts', 'smartusername' ),
+			__( 'Bulk rename from CSV, with a preview', 'smartusername' ),
+			__( 'One-click undo and full history', 'smartusername' ),
+			__( 'Client reports and white label', 'smartusername' ),
+		);
+		?>
+		<section class="smartusername-card smartusername-pro-card" aria-labelledby="smartusername-pro-title">
+			<a class="smartusername-pro-close" href="<?php echo esc_url( $dismiss ); ?>" aria-label="<?php esc_attr_e( 'Hide this card', 'smartusername' ); ?>">&times;</a>
+			<span class="smartusername-pro-tag"><?php esc_html_e( 'Optional add-on', 'smartusername' ); ?></span>
+			<h2 class="smartusername-card-title" id="smartusername-pro-title"><?php esc_html_e( 'SmartUsername Pro', 'smartusername' ); ?></h2>
+			<p><?php esc_html_e( 'For agencies and busy sites. Everything on this screen stays free.', 'smartusername' ); ?></p>
+			<ul>
+				<?php foreach ( $items as $item ) : ?>
+					<li><span class="dashicons dashicons-yes" aria-hidden="true"></span><?php echo esc_html( $item ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+			<a class="smartusername-pro-btn" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'See Pro features', 'smartusername' ); ?><span class="screen-reader-text"><?php esc_html_e( '(opens smartusername.com in a new tab)', 'smartusername' ); ?></span></a>
+		</section>
+		<?php
+	}
+
+	/**
+	 * Hide the Pro card for the current user.
+	 */
+	public static function hide_pro_card() {
+		check_admin_referer( 'smartusername_hide_pro' );
+		if ( current_user_can( SmartUsername_Renamer::capability() ) ) {
+			update_user_meta( get_current_user_id(), 'smartusername_hide_pro_card', 1 );
+		}
+		wp_safe_redirect( self::page_url() );
+		exit;
+	}
+
+	/**
+	 * Docs and Pro links in the plugin row on the Plugins screen.
+	 *
+	 * @param string[] $meta Row meta.
+	 * @param string   $file Plugin file.
+	 * @return string[]
+	 */
+	public static function plugin_row_meta( $meta, $file ) {
+		if ( SMARTUSERNAME_BASENAME !== $file ) {
+			return $meta;
+		}
+		$meta[] = '<a href="https://smartusername.com/docs/" target="_blank" rel="noopener">' . esc_html__( 'Docs', 'smartusername' ) . '</a>';
+		if ( ! self::pro_active() ) {
+			$meta[] = '<a href="https://smartusername.com/pro/?utm_source=plugin&amp;utm_medium=plugins-list&amp;utm_campaign=free" target="_blank" rel="noopener">' . esc_html__( 'SmartUsername Pro', 'smartusername' ) . '</a>';
+		}
+		return $meta;
 	}
 
 	/**
@@ -356,11 +430,14 @@ class SmartUsername_Admin {
 		?>
 		<div class="wrap smartusername-wrap">
 			<div class="smartusername-header">
-				<span class="smartusername-mark dashicons dashicons-id-alt" aria-hidden="true"></span>
-				<div>
+				<img class="smartusername-logo" src="<?php echo esc_url( SMARTUSERNAME_URL . 'assets/img/icon.svg' ); ?>" width="44" height="44" alt="">
+				<div class="smartusername-header-text">
 					<h1><?php esc_html_e( 'Change Username', 'smartusername' ); ?></h1>
 					<p class="smartusername-lede"><?php esc_html_e( 'Rename any account without creating a new one. Posts, comments, roles and passwords stay the same.', 'smartusername' ); ?></p>
 				</div>
+				<?php if ( self::pro_active() ) : ?>
+					<a class="smartusername-head-link" href="<?php echo esc_url( admin_url( 'users.php?page=smartusername-pro' ) ); ?>"><?php esc_html_e( 'Open SmartUsername Pro', 'smartusername' ); ?></a>
+				<?php endif; ?>
 			</div>
 			<hr class="wp-header-end">
 
@@ -691,6 +768,7 @@ class SmartUsername_Admin {
 						</p>
 					</section>
 				<?php endif; ?>
+				<?php self::render_pro_card(); ?>
 				<aside class="smartusername-card" aria-labelledby="smartusername-tips-title">
 					<h2 class="smartusername-card-title" id="smartusername-tips-title"><?php esc_html_e( 'Good to know', 'smartusername' ); ?></h2>
 					<ul class="smartusername-tips">

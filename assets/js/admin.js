@@ -142,7 +142,17 @@
 			confirmBox.focus();
 			return;
 		}
-		form.querySelector( '[type="submit"]' ).disabled = true;
+		busy( form.querySelector( '[type="submit"]' ), settings.renaming );
+	} );
+
+	// Spinner and label on other forms on this screen.
+	document.querySelectorAll( '.smartusername-wrap form' ).forEach( function ( f ) {
+		if ( f === form || f.classList.contains( 'smartusername-clear-log' ) ) {
+			return;
+		}
+		f.addEventListener( 'submit', function () {
+			busy( f.querySelector( '[type="submit"]' ), settings.working );
+		} );
 	} );
 
 	var clearForm = document.querySelector( '.smartusername-clear-log' );
@@ -152,5 +162,21 @@
 				event.preventDefault();
 			}
 		} );
+	}
+
+	function busy( btn, label ) {
+		if ( ! btn ) {
+			return;
+		}
+		btn.classList.add( 'smartusername-busy' );
+		btn.setAttribute( 'aria-busy', 'true' );
+		if ( 'INPUT' === btn.tagName ) {
+			btn.value = label;
+		} else {
+			btn.textContent = label;
+		}
+		setTimeout( function () {
+			btn.disabled = true;
+		}, 0 );
 	}
 }() );

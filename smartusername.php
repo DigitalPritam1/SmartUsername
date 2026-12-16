@@ -3,7 +3,7 @@
  * Plugin Name:       SmartUsername – Secure Admin Login Renamer & Username Editor Tool
  * Plugin URI:        https://wordpress.org/plugins/smartusername/
  * Description:       Change WordPress usernames safely and hide login names from attackers: rename any user, exposure check, login name protection, trap usernames, author slug redirects, self-service and WP-CLI.
- * Version:           1.3.0
+ * Version:           1.4.0
  * Requires at least: 5.3
  * Requires PHP:      7.0
  * Author:            Pritam Sonone
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-define( 'SMARTUSERNAME_VERSION', '1.3.0' );
+define( 'SMARTUSERNAME_VERSION', '1.4.0' );
 define( 'SMARTUSERNAME_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SMARTUSERNAME_URL', plugin_dir_url( __FILE__ ) );
 define( 'SMARTUSERNAME_BASENAME', plugin_basename( __FILE__ ) );
